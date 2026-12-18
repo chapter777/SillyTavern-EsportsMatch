@@ -722,7 +722,7 @@ export class EsportsMatchApp {
             <button class="em-btn" data-act="toggle-bgm">${soundEngine.bgmEnabled ? '🎵 官方BP曲' : '🎵 音乐关'}</button>
             <button class="em-btn" data-act="import-bgm">📂 换本地BGM</button>
             <button class="em-btn" data-act="toggle-danmaku">${this.danmakuEnabled ? '💬 弹幕开' : '💬 弹幕关'}</button>
-            <button class="em-btn" data-act="close">✕ 收起</button>
+            <button class="em-btn em-btn-close-hl" data-act="close">✕ 收起</button>
           </div>
         </div>
 
@@ -762,7 +762,7 @@ export class EsportsMatchApp {
     const latestCaster = this.liveComments[0];
     const footerHtml = `
       <div class="em-footer-bar">
-        <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+        <div class="em-footer-caster" style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
           ${
             latestCaster
               ? `<span style="color:#ff4d5a;font-weight:900;margin-right:6px;">● LIVE</span><strong style="color:#dfc184;">${esc(latestCaster.speaker)}：</strong><span style="color:#dce5f2;">${esc(latestCaster.text)}</span>`
@@ -1013,9 +1013,9 @@ export class EsportsMatchApp {
 
       <div class="em-center-stage">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <div style="font-size:12.5px;color:#dfc184;">
+          <div style="font-size:12.5px;color:#dfc184;display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
             <strong>当前赛季机制（自动读变量锁定）：</strong>
-            ${mech.summaryTags.map((t) => `<span style="padding:2px 7px;margin-left:5px;border:1px solid #0ac8f9;color:#8ceaff;font-size:11px;border-radius:3px;">${esc(t)}</span>`).join('')}
+            ${mech.summaryTags.map((t) => `<span style="display:inline-block;white-space:nowrap;padding:2px 7px;border:1px solid #0ac8f9;color:#8ceaff;font-size:11px;border-radius:3px;">${esc(t)}</span>`).join('')}
           </div>
           <div style="display:flex;gap:8px;">
             <button class="em-btn" data-act="sync-card">↻ 同步角色卡变量</button>
@@ -1412,7 +1412,7 @@ export class EsportsMatchApp {
           ${flashGhosts}
           ${heroNodes}
           <div class="em-bt-footer">
-            <div style="padding:6px 12px;background:rgba(4,10,20,0.92);border-left:3px solid #dfc184;font-size:13px;color:#fff5dc;max-width:66%;font-weight:700;">
+            <div class="em-bt-caption" style="padding:6px 12px;background:rgba(4,10,20,0.92);border-left:3px solid #dfc184;font-size:13px;color:#fff5dc;max-width:66%;font-weight:700;">
               ${esc(frame.caption)}
             </div>
             <div style="display:flex;gap:8px;flex-shrink:0;">

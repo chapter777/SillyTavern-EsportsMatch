@@ -210,6 +210,19 @@
   border-color: #8ceaff;
   font-weight: 900;
 }
+.em-btn-close-hl {
+  background: linear-gradient(180deg, #dc2626 0%, #881337 100%);
+  color: #fff5f5;
+  border-color: #fda4af;
+  font-weight: 900;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+}
+.em-btn-close-hl:hover:not(:disabled) {
+  filter: brightness(1.15);
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 16px rgba(248, 113, 113, 0.8);
+}
 
 /* 1:1 三栏主舞台 (左蓝5人 | 中央主交互台 | 右红5人) */
 .em-three-col {
@@ -1295,17 +1308,65 @@
     font-size: 11px;
   }
   .em-battle-stage-wide {
-    min-height: 240px;
-    max-height: none;
+    flex: none;
+    min-height: 320px;
+    height: auto;
   }
   .em-map-overview-flex {
     flex-direction: column !important;
     gap: 10px !important;
-    padding: 10px 8px !important;
+    padding: 12px 10px !important;
+    height: auto !important;
   }
   .em-map-overview-flex .em-minimap-large {
-    width: min(230px, 72vw) !important;
+    width: min(210px, 64vw) !important;
     flex-shrink: 0;
+  }
+  .em-bt-hud-top {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    top: 6px !important;
+    left: 6px !important;
+    right: 6px !important;
+  }
+  .em-bt-pill {
+    font-size: 10px !important;
+    padding: 3px 7px !important;
+    line-height: 1.35 !important;
+  }
+  .em-bt-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 6px !important;
+  }
+  .em-bt-caption {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 11px !important;
+    padding: 5px 8px !important;
+    line-height: 1.4 !important;
+  }
+  .em-bt-footer > div:last-child {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .em-footer-bar {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+  }
+  .em-footer-caster {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.4 !important;
+    font-size: 11.5px !important;
   }
   .em-map-hero {
     width: 20px !important;
