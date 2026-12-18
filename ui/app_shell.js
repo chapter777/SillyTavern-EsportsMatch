@@ -890,7 +890,7 @@ export class EsportsMatchApp {
             (sel.types || []).includes('选手')
               ? `<div style="margin-bottom:8px;padding:8px;background:rgba(10,200,249,0.08);border:1px solid rgba(10,200,249,0.28);border-radius:4px;font-size:11.5px;">
                   <div style="color:#7ce6ff;font-weight:800;margin-bottom:4px;">当季十维属性（读取自原卡逐赛季十维表）：</div>
-                  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;color:#e6d5b2;">
+                  <div class="em-db-stats-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;color:#e6d5b2;">
                     ${Object.entries(prof.ability).map(([k, v]) => `<span>${k} <strong>${v}</strong></span>`).join('')}
                   </div>
                   <div style="margin-top:6px;color:#dfc184;">绝活英雄：${esc(sigText)}</div>
@@ -951,7 +951,7 @@ export class EsportsMatchApp {
           <span style="margin-left:auto;font-size:11px;color:#9ba7b8;">👁️ 本轮已静默注入 AI：人物[${esc(injPeople)}] · 俱乐部[${esc(injClubs)}]</span>
         </div>
 
-        <div style="display:grid;grid-template-columns:250px 1fr;gap:12px;flex:1;min-height:0;">
+        <div class="em-db-split" style="display:grid;grid-template-columns:250px 1fr;gap:12px;flex:1;min-height:0;">
           <div style="border:1px solid rgba(200,170,110,0.3);border-radius:4px;overflow-y:auto;background:rgba(6,14,28,0.85);">${listHtml}</div>
           <div style="border:1px solid rgba(200,170,110,0.3);border-radius:4px;padding:12px;overflow-y:auto;background:rgba(6,14,28,0.85);">${detailHtml}</div>
         </div>
@@ -994,7 +994,7 @@ export class EsportsMatchApp {
     };
 
     return `
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+      <div class="em-setup-rosters" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
         <div class="em-center-stage">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span style="font-size:14px;font-weight:900;color:#7ce6ff;">蓝方 ${esc(this.config.blueTeamTag)} 首发名单</span>
@@ -1024,7 +1024,7 @@ export class EsportsMatchApp {
         </div>
         ${
           this.showManualOverride
-            ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;">
+            ? `<div class="em-setup-cfg-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;">
                 <div><label style="font-size:11px;color:#9ba7b8;">赛季 (S1–S16)</label><select data-cfg="seasonId" class="em-textarea" style="padding:5px;">${seasonOpts}</select></div>
                 <div><label style="font-size:11px;color:#9ba7b8;">日期</label><input type="text" data-cfg="date" class="em-textarea" style="padding:5px;" value="${esc(this.config.date)}" /></div>
                 <div><label style="font-size:11px;color:#9ba7b8;">赛制 / 阵营</label>
@@ -1201,7 +1201,7 @@ export class EsportsMatchApp {
       const cl = lo.classic || {};
       return `
         ${topPlayerBar}
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="em-legacy-rune-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div class="em-rune-col">
             <div style="font-size:12.5px;font-weight:800;color:#dfc184;margin-bottom:8px;">老赛季三系基石天赋（S1–S7）</div>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
@@ -1425,7 +1425,7 @@ export class EsportsMatchApp {
 
       // 全景地图态势
       return `
-        <div style="display:flex;align-items:center;justify-content:center;gap:22px;width:100%;height:100%;padding:10px;box-sizing:border-box;">
+        <div class="em-map-overview-flex" style="display:flex;align-items:center;justify-content:center;gap:22px;width:100%;height:100%;padding:10px;box-sizing:border-box;">
           <div class="em-minimap-large" style="width:min(385px, 94%);">
             <img class="bg" src="${esc(mapUrl)}" alt="召唤师峡谷" />
             <img class="em-obj-icon" src="${esc(this.emAsset('icons/baron.png'))}" style="left:38.5%;top:34%;" title="纳什男爵坑" />

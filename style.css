@@ -1099,3 +1099,272 @@
   color: #e6d5b2;
   text-shadow: 0 2px 8px #000;
 }
+
+/* ============================================================================
+   手机端 & 窄屏完整响应式适配（<= 900px 竖屏/横屏手机友好，桌面端保持原样）
+   ============================================================================ */
+@media (max-width: 900px) {
+  .em-launcher {
+    right: 10px;
+    bottom: 14px;
+    padding: 7px 12px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .em-overlay {
+    padding: 0;
+  }
+  .em-shell {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .em-body {
+    padding: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 顶部转播条：上排蓝红双队+小图标Ban位，下排居中标题与工具栏 */
+  .em-top-broadcast {
+    grid-template-columns: 1fr 1fr;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .em-center-hdr {
+    grid-column: 1 / -1;
+    order: 3;
+    padding-top: 4px;
+    border-top: 1px solid rgba(200, 170, 110, 0.2);
+  }
+  .em-team-hdr { order: 1; gap: 3px; }
+  .em-team-hdr.right { order: 2; }
+  .em-team-line { font-size: 11px; gap: 4px; }
+  .em-team-pill { font-size: 10.5px; padding: 1px 6px; }
+  .em-top-bans { gap: 2px; flex-wrap: nowrap; }
+  .em-top-ban-slot { width: 22px; height: 22px; font-size: 8px; }
+  .em-meta-strip { font-size: 10px; }
+  .em-phase-title { font-size: 13px; }
+  .em-score-pill { font-size: 10.5px; padding: 2px 8px; }
+  .em-toolbar-row { gap: 4px; }
+  .em-btn { padding: 4px 8px; font-size: 11px; }
+
+  /* 流动弹幕字号缩小，不遮挡操作 */
+  .em-danmaku-layer { top: 108px; height: 90px; }
+  .em-danmaku-fly { font-size: 12px; }
+
+  /* BP & 整备三栏 -> 手机端上下流：蓝队5人横排条 + 红队5人横排条 + 全宽中央英雄池/符文 */
+  .em-three-col {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    flex: none;
+  }
+  .em-three-col > .em-roster-col:first-child { order: 1; }
+  .em-three-col > .em-roster-col:last-child { order: 2; }
+  .em-three-col > .em-center-stage { order: 3; }
+
+  .em-roster-col {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .em-player-card {
+    height: auto;
+    min-height: 76px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 5px 3px;
+    gap: 3px;
+  }
+  .em-player-card.red {
+    flex-direction: column !important;
+  }
+  .em-hero-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 9px;
+  }
+  .em-card-info {
+    width: 100%;
+    text-align: center !important;
+  }
+  .em-card-champ {
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .em-card-ign {
+    font-size: 9px;
+    margin-top: 1px;
+  }
+  .em-card-loadout {
+    justify-content: center !important;
+    gap: 2px;
+    margin-top: 2px;
+  }
+  .em-card-loadout img {
+    width: 13px;
+    height: 13px;
+  }
+  .em-swap-mini {
+    font-size: 8.5px;
+    padding: 1px 4px;
+  }
+
+  /* 中央英雄池 & 符文树全宽适配 */
+  .em-center-stage {
+    padding: 8px;
+    overflow-y: visible;
+  }
+  .em-champ-grid {
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 4px;
+    max-height: 300px;
+  }
+  .em-champ-tile img { width: 40px; height: 40px; }
+  .em-champ-name { font-size: 10px; }
+
+  .em-prep-players {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .em-prep-ptab {
+    flex-direction: column;
+    padding: 4px 2px;
+    gap: 2px;
+    text-align: center;
+    font-size: 9.5px;
+  }
+  .em-prep-ptab img { width: 24px; height: 24px; }
+  .em-tree-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding-bottom: 6px;
+  }
+  .em-tree-tab {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .em-rune-builder-grid,
+  .em-legacy-rune-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px;
+  }
+  .em-rune-node img { width: 30px; height: 30px; }
+  .em-rune-node.keystone img { width: 38px; height: 38px; }
+  .em-keystone-sanctuary img { width: 62px; height: 62px; }
+
+  /* 赛前大厅 & 活数据库弹窗手机端竖排 */
+  .em-setup-rosters,
+  .em-setup-cfg-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .em-db-split {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .em-db-split > div:first-child {
+    max-height: 175px;
+    overflow-y: auto;
+  }
+  .em-db-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  #em-db-search {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 局内全景地图 + V8.0 战斗舞台手机端适配 */
+  .em-sim-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .em-battle-topbar {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .em-battle-stage-wide {
+    min-height: 240px;
+    max-height: none;
+  }
+  .em-map-overview-flex {
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 10px 8px !important;
+  }
+  .em-map-overview-flex .em-minimap-large {
+    width: min(230px, 72vw) !important;
+    flex-shrink: 0;
+  }
+  .em-map-hero {
+    width: 20px !important;
+    height: 20px !important;
+    border-width: 1.5px !important;
+  }
+  .em-tower-img {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .em-obj-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .em-bt-hero img,
+  .em-bt-avatar {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .em-cutin-banner {
+    width: 92%;
+    left: 4%;
+    margin-left: 0;
+    top: 10px;
+    height: 56px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .em-cutin-spell-ico { width: 36px; height: 36px; }
+  .em-bt-hp { width: 52px; height: 7px; }
+  .em-battle-deck {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .em-my5-cell img { width: 28px; height: 28px; }
+  .em-tactic-cards-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .em-tactic-card {
+    padding: 8px 10px;
+  }
+  .em-stats-drawer {
+    width: 100%;
+    padding: 10px 8px;
+  }
+
+  /* 水晶枢纽爆炸 + VICTORY / DEFEAT 终局特效手机端居中不溢屏 */
+  .em-nexus-crest {
+    padding: 16px 20px;
+    width: 92%;
+    box-sizing: border-box;
+  }
+  .em-nexus-emblem {
+    font-size: 36px;
+    letter-spacing: 5px;
+  }
+  .em-nexus-sub {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+}
