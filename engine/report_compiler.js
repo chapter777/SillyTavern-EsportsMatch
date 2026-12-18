@@ -1,0 +1,179 @@
+/**
+ * 两段式导演战报编译器 V2.0
+ * 第 1 轮：compileBpDirective  -> 输出 [前端 BP 战报 · 唯一事实源]，要求 AI 写完 BP 与教练握手后停笔
+ * 第 2 轮：compileMatchDirective -> 输出 [前端比赛战报 · 唯一事实源]，要求 AI 承接 BP 写局内高光、虎扑评分与赛后剧情
+ */
+
+import { ROLE_CN } from './match_rules.js';
+import { formatPlayerFullName } from './sim_engine.js';
+import { SUMMONER_SPELLS, formatLoadoutSummary } from './loadout_data.js';
+import { detectTeamCombos } from './tactics_engine.js';
+import { pickDailyBroadcastTeam } from './live_db.js';
+
+function resolveSpellName(id) {
+  return SUMMONER_SPELLS.find((s) => s.id === id)?.name || id || '闪现';
+}
+
+/**
+ * 第 1 轮：BP 与赛前符文整备导演指令（发给 AI 后必须停笔于进入召唤师峡谷前）
+ */
+export function compileBpDirective({
+  bp,
+  loadouts,
+  matchMeta,
+  mechanics,
+  championsById,
+  seasonInfo = null,
+  extraNote = '',
+}) {
+  const champName = (id) => championsById?.[id]?.name || id || '未选';
+  const fmtBans = (arr) => arr.filter(Boolean).map(champName).join('、') || '无';
+  const blueTag = matchMeta.blueTag || 'BLUE';
+  const redTag = matchMeta.redTag || 'RED';
+
+  const fmtSideLineup = (side, tag) =>
+    bp.picks[side]
+      .map((s) => {
+        const full = formatPlayerFullName(tag, s.player.ign);
+        const lo = loadouts?.[side]?.[s.role];
+        const loText = lo
+          ? `｜${formatLoadoutSummary(lo, mechanics.seasonNum)}｜召唤师技能：${resolveSpellName(lo.spellD)}+${resolveSpellName(lo.spellF)}`
+          : '';
+        return `- ${ROLE_CN[s.role]} **${full}**${s.player.isProtagonist ? '【主角】' : ''}：${champName(s.champId)}${loText}`;
+      })
+      .join('\n');
+
+  const dailyCast = pickDailyBroadcastTeam(seasonInfo, (typeof mechanics !== 'undefined' ? mechanics : sim?.mechanics)?.date || '');
+  const castHint = dailyCast.casters.join('、') + (dailyCast.host ? ` ｜ 赛后采访主持：${dailyCast.host}` : '');
+
+  const lines = [
+    `[前端 BP 战报 · 唯一事实源]`,
+    `本局 BP 与赛前符文整备已由独立赛场模拟器完成。请严格以以下阵容为唯一事实源，描写本局 BP 博弈、队内语音、解说锐评、教练握手与进入加载界面的赛前氛围。`,
+    ``,
+    `### 一、赛事与版本红线`,
+    `- **赛事**：${matchMeta.tournament || 'LPL 常规赛'}｜${matchMeta.round || '第 1 局'}（${matchMeta.bo || 'BO3'}）｜**蓝方 ${blueTag} vs 红方 ${redTag}**`,
+    `- **赛季与规则**：${mechanics.seasonId}（${mechanics.date}）｜${mechanics.summaryTags.join(' / ')}${bp.fearless ? '（全局无畏征召已生效）' : ''}`,
+    ``,
+    `### 二、禁用与最终阵容（含基石符文与召唤师技能）`,
+    `- **蓝方 ${blueTag} Ban**：${fmtBans(bp.bans.BLUE)}`,
+    `- **红方 ${redTag} Ban**：${fmtBans(bp.bans.RED)}`,
+    ``,
+    `**蓝方 ${blueTag} 首发阵容**：`,
+    fmtSideLineup('BLUE', blueTag),
+    ``,
+    `**红方 ${redTag} 首发阵容**：`,
+    fmtSideLineup('RED', redTag),
+    ``,
+    `### 三、正文描写与强制停笔要求（铁律）`,
+    `- 正文叙事遵循角色卡原命名规则（直接写选手 ID 或对话中的真名/昵称，不必在正文里反复加战队前缀）。`,
+    `- 解说席参考当季解说（${castHint}），可附带一段赛前 \`<live_panel>\` 直播弹幕热议双方阵容优劣。`,
+    `- **【强制停笔门禁】本轮回复必须在「教练握手下台 / 双方进入召唤师峡谷加载界面」处立即停笔！严禁提前编造一血、对线结果、团战过程或比赛胜负！** 停笔后提示玩家回到模拟器完成局内比赛。`,
+  ];
+
+  if (extraNote && extraNote.trim()) {
+    lines.push(`- **玩家补充剧情要求**：${extraNote.trim()}`);
+  }
+  return lines.join('\n');
+}
+
+/**
+ * 第 2 轮：比赛进程与赛后结算导演指令
+ */
+export function compileMatchDirective({ sim, bp, championsById, seasonInfo = null, extraNote = '', genderBendMode = '关闭' }) {
+  const m = sim.matchMeta;
+  const mech = sim.mechanics;
+  const blue = sim.teams.BLUE;
+  const red = sim.teams.RED;
+  const winnerTag = sim.winner === 'BLUE' ? blue.tag : red.tag;
+  const loserTag = sim.winner === 'BLUE' ? red.tag : blue.tag;
+  const userWon = sim.winner === sim.userSide;
+
+  const fmtStatsTable = (team) =>
+    team.players
+      .map((p) => {
+        const itemText = (p.items || []).length ? `｜出装：${p.items.map((it) => it.name).join('+')}` : '';
+        return `- ${p.roleCn} **${p.fullName}**${p.isProtagonist ? '★' : ''}｜${p.champName}｜KDA ${p.k}/${p.d}/${p.a}｜参团 ${p.kp ?? 0}%｜补刀 ${p.cs}｜经济 ${(p.gold / 1000).toFixed(1)}k｜伤害 ${p.damage}｜评分 ${p.rating ?? '-'}${itemText}`;
+      })
+      .join('\n');
+
+  const blueCombos = detectTeamCombos(blue.players).map((c) => c.name);
+  const redCombos = detectTeamCombos(red.players).map((c) => c.name);
+  const comboLine =
+    blueCombos.length || redCombos.length
+      ? `- **触发经典羁绊**：蓝方 ${blueCombos.join('、') || '无'} ｜ 红方 ${redCombos.join('、') || '无'}`
+      : '';
+
+  const timelineText = sim.events
+    .map((ev, idx) => `${idx + 1}. ${ev.summary}${ev.kills.length ? `\n   · 关键击杀：${ev.kills.slice(0, 3).join('；')}` : ''}`)
+    .join('\n');
+
+  const dailyCast = pickDailyBroadcastTeam(seasonInfo, (typeof mechanics !== 'undefined' ? mechanics : sim?.mechanics)?.date || '');
+  const castHint = dailyCast.casters.join('、') + (dailyCast.host ? ` ｜ 赛后采访主持：${dailyCast.host}` : '');
+
+  const lines = [
+    `[前端比赛战报 · 唯一事实源]`,
+    `本局局内进程与赛后数据已由独立模拟引擎精确结算。请承接上轮 BP 画面，严格以下方时间线与 KDA/MVP 为唯一事实源续写本局赛场高光、解说反应、虎扑评分与赛后剧情，严禁篡改胜负与数据。`,
+    ``,
+    `### 一、赛事与终局概览`,
+    `- **对阵与胜负**：${m.tournament || 'LPL 常规赛'}｜${m.round || '第 1 局'}（${m.bo || 'BO3'}）｜**${winnerTag} 击败 ${loserTag}**（时长 ${sim.minute} 分钟，主角方${userWon ? '获胜' : '落败'}）`,
+    `- **版本红线**：${mech.seasonId}（${mech.date}）｜${mech.hasAtakhan ? '有厄塔汗' : '无厄塔汗'}｜${mech.hasGrubs ? '有巢虫' : '无巢虫'}｜${mech.hasDragonSoul ? '有龙魂' : '无龙魂'}`,
+    `- **团队数据**：蓝方 ${blue.tag}（人头 ${blue.kills}｜推塔 ${blue.towers}｜小龙 ${blue.dragons}｜大龙 ${blue.barons}｜经济 ${(blue.gold / 1000).toFixed(1)}k） vs 红方 ${red.tag}（人头 ${red.kills}｜推塔 ${red.towers}｜小龙 ${red.dragons}｜大龙 ${red.barons}｜经济 ${(red.gold / 1000).toFixed(1)}k）`,
+    comboLine,
+    sim.mvp
+      ? `- **本局 MVP**：**${sim.mvp.fullName}**（${sim.mvp.roleCn} · ${sim.mvp.champName}）｜KDA ${sim.mvp.kda}｜参团 ${sim.mvp.kp}%｜伤害 ${sim.mvp.damage}｜评分 ${sim.mvp.rating}`
+      : '',
+    ``,
+    `### 二、关键比赛时间线`,
+    timelineText,
+    ``,
+    `### 三、十人完整赛后数据`,
+    `**蓝方 ${blue.tag}**：`,
+    fmtStatsTable(blue),
+    ``,
+    `**红方 ${red.tag}**：`,
+    fmtStatsTable(red),
+    ``,
+    `### 四、正文描写与输出要求`,
+    `- 正文叙事遵循角色卡原命名规则（直接写选手 ID 或对话中的真名/昵称，不必在正文里反复加战队前缀）。`,
+    `- 围绕关键转折团战与主角（${ROLE_CN[sim.userRole] || sim.userRole}）第一视角操作描写，不要流水账复读全部数字。`,
+    `- 解说席参考（${castHint}），正文无需再输出 \`<live_panel>\`、\`<bp_board>\`、\`<map_tracker>\`、\`<game_scoreboard>\`、\`<mvp_board>\`、\`<announcement>\`。`,
+    `- 赛后请同时输出 \`<hupu_rating>\`（**虎扑老哥语料**：重操作/数据/金句玩梗/神评风格）和 \`<tieba_rating>\`（**抗压背锅吧老哥语料**：尖锐拷打/分锅/黑称/串子/逆天锐评风格），两者均须严格使用竖线方括号格式（\`[赛事|...]\`、\`[对阵|${sim.teams.BLUE.tag}|${sim.teams.RED.tag}]\`、\`[比分|${sim.winner === 'BLUE' ? '1|0' : '0|1'}]\`、\`[MVP|...]\` 及 \`[蓝上|ID|英雄|评分|短评|K/D/A|伤害|补刀|承伤|经济|参团率]\` 共10行，严禁自创 XML 子标签，严禁与上方 KDA/胜负矛盾）。`,
+  ];
+
+  if (String(genderBendMode || '').includes('战败')) {
+    const loserTeam = sim.winner === 'BLUE' ? red : blue;
+    const loserTarget = [...loserTeam.players].sort((a, b) => (b.ovr || 0) - (a.ovr || 0))[0];
+    lines.push(`- **⚡ 战败性转惩罚已触发**：本局 **${loserTag}** 落败（主角方${userWon ? '获胜' : '落败'}）！请按【战败性转惩罚】规则，在赛后剧情中触发败方核心（优先 **${loserTarget?.ign || loserTag}** 或败方关键选手）的性转转化与赛后战败惩罚桥段（保留其原性格与反差羞耻感，并可同步写入世界.蝴蝶效应/关系记录）。`);
+  }
+
+  if (extraNote && extraNote.trim()) {
+    lines.push(`- **玩家补充剧情要求**：${extraNote.trim()}`);
+  }
+
+  return lines.filter((l) => l !== undefined).join('\n');
+}
+
+export function buildMvuSyncPatch(sim) {
+  const userWon = sim.winner === sim.userSide;
+  const userTeam = sim.teams[sim.userSide];
+  const enemyTeam = sim.teams[sim.userSide === 'BLUE' ? 'RED' : 'BLUE'];
+  const protagonist = userTeam.players.find((p) => p.isProtagonist) || userTeam.players[0];
+
+  return {
+    deltas: {
+      体能: sim.minute >= 30 ? -12 : -8,
+      心态: userWon ? 5 : -6,
+      手感: protagonist && protagonist.rating >= 8.5 ? 5 : userWon ? 2 : -3,
+    },
+    matchSnapshot: {
+      赛事: sim.matchMeta.tournament || 'LPL 常规赛',
+      轮次: sim.matchMeta.round || '第 1 局',
+      对手: enemyTeam.tag,
+      结果: `${userWon ? '胜' : '负'}（${userTeam.tag} ${userTeam.kills}:${enemyTeam.kills} ${enemyTeam.tag}，${sim.minute}分钟）`,
+      主角数据: protagonist
+        ? `${protagonist.fullName}(${protagonist.champName}) ${protagonist.k}/${protagonist.d}/${protagonist.a}（评分 ${protagonist.rating}）`
+        : '',
+      MVP: sim.mvp ? `${sim.mvp.fullName}（${sim.mvp.champName}）` : '',
+    },
+  };
+}

@@ -1,0 +1,6473 @@
+{
+  "S1": {
+    "season": "S1",
+    "year": 2011,
+    "name": "2011 前LPL",
+    "identity": "远古开荒",
+    "stages": [
+      "城市赛",
+      "国际赛",
+      "休赛期"
+    ],
+    "patches": [
+      {
+        "id": "S1",
+        "dates": "2011",
+        "op": [
+          "安妮",
+          "火男",
+          "武器大师",
+          "蛮王"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "全球流",
+          "分推",
+          "双 AP"
+        ],
+        "bpPriority": [
+          "先抢版本 OP",
+          "下路组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "全球流/运营",
+        "result": "前LPL 代表",
+        "roster": {
+          "TOP": "YMS",
+          "JUG": "YJTM",
+          "MID": "Misaya",
+          "ADC": "Weixiao",
+          "SUP": "if"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌俱乐部",
+        "style": "上中野/团战",
+        "result": "前LPL 代表",
+        "roster": {
+          "TOP": "XiaoXiao",
+          "JUG": "illuSioN",
+          "MID": "Wh1t3zZ",
+          "ADC": "Tabe",
+          "SUP": "Chr1s"
+        }
+      },
+      {
+        "tag": "EHOME",
+        "tier": "早期豪门",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "MAX",
+          "JUG": "ILY",
+          "MID": "PDD",
+          "ADC": "CR",
+          "SUP": "Lucky"
+        }
+      },
+      {
+        "tag": "Tyloo",
+        "tier": "早期俱乐部",
+        "style": "上中野",
+        "result": "",
+        "roster": null
+      },
+      {
+        "tag": "CCM",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "未登记",
+          "JUG": "Luffy",
+          "MID": "Wh1t3zZ",
+          "ADC": "knob",
+          "SUP": "XiaoXiao"
+        }
+      },
+      {
+        "tag": "Fnatic",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Shushei",
+          "JUG": "Cyanide",
+          "MID": "xPeke",
+          "ADC": "LamiaZealot",
+          "SUP": "Mellisan"
+        }
+      },
+      {
+        "tag": "aAa",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "sOAZ",
+          "JUG": "Linak",
+          "MID": "MoMa",
+          "ADC": "Yellowstar",
+          "SUP": "kujaa"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "TheRainMan",
+          "JUG": "TheOddOne",
+          "MID": "Reginald",
+          "ADC": "Chaox",
+          "SUP": "Xpecial"
+        }
+      },
+      {
+        "tag": "CLG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "HotshotGG",
+          "JUG": "Saintvicious",
+          "MID": "bigfatlp",
+          "ADC": "Chauster",
+          "SUP": "Elementz"
+        }
+      },
+      {
+        "tag": "Xanadu",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Vech",
+          "JUG": "Radeon6870",
+          "MID": "Axion",
+          "ADC": "d4rkness",
+          "SUP": "iNtrigueD"
+        }
+      }
+    ],
+    "cast": [
+      "小苍"
+    ],
+    "hosts": []
+  },
+  "S2": {
+    "season": "S2",
+    "year": 2012,
+    "name": "2012 前LPL",
+    "identity": "TPA 与全球流",
+    "stages": [
+      "城市赛",
+      "国际赛",
+      "休赛期"
+    ],
+    "patches": [
+      {
+        "id": "S2",
+        "dates": "2012",
+        "op": [
+          "皎月",
+          "杰斯",
+          "蜘蛛",
+          "EZ"
+        ],
+        "trap": [
+          "纯发育阵容"
+        ],
+        "meta": [
+          "全球流",
+          "分推",
+          "双 AP"
+        ],
+        "bpPriority": [
+          "支援型中单",
+          "下路稳定组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "全球流/运营",
+        "result": "IPL5 冠军",
+        "roster": {
+          "TOP": "Caomei",
+          "JUG": "YJTM",
+          "MID": "Misaya",
+          "ADC": "Weixiao",
+          "SUP": "if"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌俱乐部",
+        "style": "上中野/团战",
+        "result": "国内强队",
+        "roster": {
+          "TOP": "PDD",
+          "JUG": "illuSioN",
+          "MID": "Zz1tai",
+          "ADC": "Kid",
+          "SUP": "Xiaoxiao"
+        }
+      },
+      {
+        "tag": "Royal",
+        "tier": "资本新贵",
+        "style": "四保一/团战",
+        "result": "国内新军",
+        "roster": {
+          "TOP": "MR",
+          "JUG": "Lucky",
+          "MID": "XiaoWeiXiao",
+          "ADC": "Uzi",
+          "SUP": "Tabe"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "个人能力/团战",
+        "result": "国内队伍",
+        "roster": {
+          "TOP": "Senou",
+          "JUG": "Bug",
+          "MID": "Ayaya",
+          "ADC": "Victor",
+          "SUP": "Zw"
+        }
+      },
+      {
+        "tag": "EHOME",
+        "tier": "早期豪门",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "MAX",
+          "JUG": "IMBA",
+          "MID": "MM",
+          "ADC": "TS",
+          "SUP": "Lucky"
+        }
+      },
+      {
+        "tag": "Tyloo",
+        "tier": "早期俱乐部",
+        "style": "上中野",
+        "result": "",
+        "roster": null
+      },
+      {
+        "tag": "TPA",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Stanley",
+          "JUG": "Lilballz",
+          "MID": "Toyz",
+          "ADC": "Bebe",
+          "SUP": "MiSTakE"
+        }
+      },
+      {
+        "tag": "M5",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Darien",
+          "JUG": "Diamondprox",
+          "MID": "Alex Ich",
+          "ADC": "Genja",
+          "SUP": "GoSu"
+        }
+      },
+      {
+        "tag": "CLG.EU",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wickd",
+          "JUG": "Snoopeh",
+          "MID": "Froggen",
+          "ADC": "Yellowpete",
+          "SUP": "Krepo"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Dyrus",
+          "JUG": "TheOddOne",
+          "MID": "Reginald",
+          "ADC": "Chaox",
+          "SUP": "Xpecial"
+        }
+      }
+    ],
+    "cast": [
+      "小苍",
+      "小米",
+      "Joker"
+    ],
+    "hosts": []
+  },
+  "S3": {
+    "season": "S3",
+    "year": 2013,
+    "name": "2013 LPL",
+    "identity": "LPL 元年",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "资格赛",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "S3",
+        "dates": "2013",
+        "op": [
+          "劫",
+          "狐狸",
+          "慎",
+          "琴女"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "全球流",
+          "分推",
+          "双 AP"
+        ],
+        "bpPriority": [
+          "支援型中单",
+          "下路稳定组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "OMG",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "Gogoing",
+          "JUG": "bigpomelo",
+          "MID": "Cool",
+          "ADC": "San",
+          "SUP": "LoveLin"
+        }
+      },
+      {
+        "tag": "Royal",
+        "tier": "资本新贵",
+        "style": "四保一/团战",
+        "result": "S3 亚军",
+        "roster": {
+          "TOP": "Godlike",
+          "JUG": "Lucky",
+          "MID": "Wh1t3zZ",
+          "ADC": "Uzi",
+          "SUP": "Tabe"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "全球流/运营",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Caomei",
+          "JUG": "诺言",
+          "MID": "Misaya",
+          "ADC": "Weixiao",
+          "SUP": "Fzzf"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌俱乐部",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "PDD",
+          "JUG": "illuSioN",
+          "MID": "Zz1tai",
+          "ADC": "Kid",
+          "SUP": "Xiaoxiao"
+        }
+      },
+      {
+        "tag": "PE",
+        "tier": "老牌俱乐部",
+        "style": "稳健/团战",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "Yi",
+          "JUG": "Hensen",
+          "MID": "Mortred",
+          "ADC": "youmeng",
+          "SUP": "HaoKai"
+        }
+      },
+      {
+        "tag": "华义Spider",
+        "tier": "台湾资本",
+        "style": "运营/稳健",
+        "result": "",
+        "roster": null
+      },
+      {
+        "tag": "WOA黎明之翼",
+        "tier": "早期俱乐部",
+        "style": "团战/敢打",
+        "result": "",
+        "roster": null
+      },
+      {
+        "tag": "LM",
+        "tier": "早期俱乐部",
+        "style": "上中野",
+        "result": "",
+        "roster": null
+      },
+      {
+        "tag": "Livemore",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "Dreams",
+          "JUG": "Wayoff",
+          "MID": "Snowy",
+          "ADC": "F1sh",
+          "SUP": "Dragon"
+        }
+      },
+      {
+        "tag": "EP.HK",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "LaoPi",
+          "JUG": "BuPingS",
+          "MID": "SuperCatt",
+          "ADC": "kane4357",
+          "SUP": "DomhoXz"
+        }
+      },
+      {
+        "tag": "YG",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "Dreams",
+          "JUG": "NoName",
+          "MID": "Wayoff",
+          "ADC": "Avenger",
+          "SUP": "Mor"
+        }
+      },
+      {
+        "tag": "SKT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "Bengi",
+          "MID": "Faker",
+          "ADC": "Piglet",
+          "SUP": "PoohManDu；教练"
+        }
+      },
+      {
+        "tag": "Fnatic",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "sOAZ",
+          "JUG": "Cyanide",
+          "MID": "xPeke",
+          "ADC": "Puszu",
+          "SUP": "YellOwStaR"
+        }
+      },
+      {
+        "tag": "Gambit",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Darien",
+          "JUG": "Diamondprox",
+          "MID": "Alex Ich",
+          "ADC": "Genja",
+          "SUP": "Voidle"
+        }
+      },
+      {
+        "tag": "Lemondogs",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "zorozero",
+          "JUG": "dexter",
+          "MID": "Nukeduck",
+          "ADC": "Tabzz",
+          "SUP": "mithy"
+        }
+      },
+      {
+        "tag": "Cloud9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Balls",
+          "JUG": "Meteos",
+          "MID": "Hai",
+          "ADC": "Sneaky",
+          "SUP": "LemonNation"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Dyrus",
+          "JUG": "TheOddOne",
+          "MID": "Reginald",
+          "ADC": "WildTurtle",
+          "SUP": "Xpecial"
+        }
+      },
+      {
+        "tag": "Vulcun",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Sycho",
+          "JUG": "Xmithie",
+          "MID": "mancloud",
+          "ADC": "Zuna",
+          "SUP": "BloodWater"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "小苍",
+      "小米",
+      "Joker",
+      "苏小妍"
+    ],
+    "hosts": [
+      "宝宝",
+      "任栋",
+      "小悠"
+    ]
+  },
+  "S4": {
+    "season": "S4",
+    "year": 2014,
+    "name": "2014 LPL",
+    "identity": "三星王朝与韩援潮",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "资格赛",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "S4",
+        "dates": "2014",
+        "op": [
+          "大树",
+          "兰博",
+          "螳螂",
+          "老鼠",
+          "锤石"
+        ],
+        "trap": [
+          "纯打架阵容"
+        ],
+        "meta": [
+          "运营",
+          "换线",
+          "四保一"
+        ],
+        "bpPriority": [
+          "上单坦度",
+          "下路组合",
+          "中野节奏"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "EDG",
+        "tier": "顶级豪门",
+        "style": "运营/团战",
+        "result": "LPL 春夏双冠",
+        "roster": {
+          "TOP": "Koro1",
+          "JUG": "Clearlove",
+          "MID": "U",
+          "ADC": "NaMei",
+          "SUP": "Fzzf"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Cola",
+          "JUG": "inSec",
+          "MID": "corn",
+          "ADC": "Uzi",
+          "SUP": "Zero"
+        }
+      },
+      {
+        "tag": "Royal",
+        "tier": "资本新贵",
+        "style": "四保一/团战",
+        "result": "S4 亚军",
+        "roster": {
+          "TOP": "Cola",
+          "JUG": "inSec",
+          "MID": "Corn",
+          "ADC": "Uzi",
+          "SUP": "Zero"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "全球流/运营",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "CaoMei",
+          "JUG": "Ruo",
+          "MID": "suk1M",
+          "ADC": "Wx",
+          "SUP": "Conan"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌俱乐部",
+        "style": "上中野/团战",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "PDD",
+          "JUG": "illuSioN",
+          "MID": "Zz1tai",
+          "ADC": "Kid",
+          "SUP": "Kitties"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "个人能力/团战",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "Star",
+          "JUG": "Quan",
+          "MID": "Rena",
+          "ADC": "Styz",
+          "SUP": "Pyl"
+        }
+      },
+      {
+        "tag": "PE",
+        "tier": "老牌劲旅",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Aluk0",
+          "JUG": "Crazy",
+          "MID": "Face",
+          "ADC": "lovC",
+          "SUP": "DaDa7"
+        }
+      },
+      {
+        "tag": "EP",
+        "tier": "早期俱乐部",
+        "style": "稳健",
+        "result": "",
+        "roster": null
+      },
+      {
+        "tag": "EP.HK",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "AmazingJ",
+          "JUG": "BuPingZ",
+          "MID": "SuperC4t",
+          "ADC": "k4ne",
+          "SUP": "DomhoXz"
+        }
+      },
+      {
+        "tag": "WE.A",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "Khan",
+          "JUG": "Soist",
+          "MID": "xiye",
+          "ADC": "Smlz",
+          "SUP": "YuZhe"
+        }
+      },
+      {
+        "tag": "YG",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "熊孩子",
+          "JUG": "音符",
+          "MID": "稳健棍",
+          "ADC": "真龙",
+          "SUP": "言Sir"
+        }
+      },
+      {
+        "tag": "SSW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Looper",
+          "JUG": "Dandy",
+          "MID": "PawN",
+          "ADC": "imp",
+          "SUP": "Mata；教练"
+        }
+      },
+      {
+        "tag": "SSB",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Acorn",
+          "JUG": "Spirit",
+          "MID": "Dade",
+          "ADC": "Deft",
+          "SUP": "Heart"
+        }
+      },
+      {
+        "tag": "Fnatic",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "sOAZ",
+          "JUG": "Cyanide",
+          "MID": "xPeke",
+          "ADC": "Rekkles",
+          "SUP": "YellOwStaR"
+        }
+      },
+      {
+        "tag": "Alliance",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wickd",
+          "JUG": "Shook",
+          "MID": "Froggen",
+          "ADC": "Tabzz",
+          "SUP": "Nyph"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Dyrus",
+          "JUG": "Amazing",
+          "MID": "Bjergsen",
+          "ADC": "WildTurtle",
+          "SUP": "Lustboy"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Balls",
+          "JUG": "Meteos",
+          "MID": "Hai",
+          "ADC": "Sneaky",
+          "SUP": "LemonNation"
+        }
+      },
+      {
+        "tag": "LMQ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "ackerman",
+          "JUG": "NoName",
+          "MID": "XiaoWeiXiao",
+          "ADC": "Vasilii",
+          "SUP": "Mor"
+        }
+      },
+      {
+        "tag": "TPA",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Achie",
+          "JUG": "Winds",
+          "MID": "Morning",
+          "ADC": "BeBe",
+          "SUP": "Jay"
+        }
+      },
+      {
+        "tag": "ahq",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Prydz",
+          "JUG": "NAZ",
+          "MID": "westdoor",
+          "ADC": "GarnetDevil",
+          "SUP": "GreenTea"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "小苍",
+      "小米",
+      "Joker",
+      "苏小妍",
+      "长毛",
+      "贝拉"
+    ],
+    "hosts": [
+      "宝宝",
+      "任栋",
+      "小悠"
+    ]
+  },
+  "S5": {
+    "season": "S5",
+    "year": 2015,
+    "name": "2015 LPL",
+    "identity": "MSI 冠军与韩援时代",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "资格赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "S5",
+        "dates": "2015",
+        "op": [
+          "船长",
+          "金属大师",
+          "雷克塞",
+          "维克托",
+          "牛头"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "运营",
+          "换线",
+          "团战"
+        ],
+        "bpPriority": [
+          "上单优先级",
+          "打野节奏",
+          "下路组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "EDG",
+        "tier": "顶级豪门",
+        "style": "运营/团战",
+        "result": "MSI 冠军",
+        "roster": {
+          "TOP": "Koro1",
+          "JUG": "Clearlove",
+          "MID": "PawN",
+          "ADC": "Deft",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "顶级豪门",
+        "style": "个人能力/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "Acorn",
+          "JUG": "TBQ",
+          "MID": "GodV",
+          "ADC": "imp",
+          "SUP": "Pyl"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌俱乐部",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Zz1tai",
+          "JUG": "KaKAO",
+          "MID": "Rookie",
+          "ADC": "Kid",
+          "SUP": "Kitties"
+        }
+      },
+      {
+        "tag": "QG",
+        "tier": "资本新贵",
+        "style": "中野辅/四保一",
+        "result": "LPL 黑马",
+        "roster": {
+          "TOP": "V",
+          "JUG": "Swift",
+          "MID": "Doinb",
+          "ADC": "TnT",
+          "SUP": "TcT"
+        }
+      },
+      {
+        "tag": "Snake",
+        "tier": "资本新贵",
+        "style": "上野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Beast",
+          "MID": "BAKA",
+          "ADC": "kRYST4L",
+          "SUP": "Ella"
+        }
+      },
+      {
+        "tag": "VG",
+        "tier": "资本新贵",
+        "style": "运营/视野",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "Carry",
+          "JUG": "DanDy",
+          "MID": "Hetong",
+          "ADC": "Vasilii",
+          "SUP": "Mata"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "Gogoing",
+          "JUG": "Loveling",
+          "MID": "Cool",
+          "ADC": "Uzi",
+          "SUP": "Cloud"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Aluka",
+          "JUG": "Spirit",
+          "MID": "Ninja",
+          "ADC": "Mystic",
+          "SUP": "Conan"
+        }
+      },
+      {
+        "tag": "King",
+        "tier": "资本新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Skye",
+          "JUG": "Mlxg",
+          "MID": "AssassIn",
+          "ADC": "Wuxx",
+          "SUP": "LeyM"
+        }
+      },
+      {
+        "tag": "M3",
+        "tier": "资本新军",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "Looper",
+          "JUG": "Condi",
+          "MID": "Dade",
+          "ADC": "Smlz",
+          "SUP": "LoveCD"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "老牌豪门",
+        "style": "四保一/团战",
+        "result": "",
+        "roster": {
+          "TOP": "LetMe",
+          "JUG": "Mlxg",
+          "MID": "Xiaohu",
+          "ADC": "Wuxx",
+          "SUP": "LeY"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Loong",
+          "JUG": "Eimy",
+          "MID": "Jiaoyang",
+          "ADC": "Skatch",
+          "SUP": "Heart"
+        }
+      },
+      {
+        "tag": "EPA",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "AmazingJ",
+          "JUG": "Captain57",
+          "MID": "luo",
+          "ADC": "kane",
+          "SUP": "x1u"
+        }
+      },
+      {
+        "tag": "GT",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "LetMe",
+          "JUG": "hu1",
+          "MID": "leo",
+          "ADC": "Tale",
+          "SUP": "SinkDream"
+        }
+      },
+      {
+        "tag": "SHRC",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "Cola",
+          "JUG": "inSec",
+          "MID": "corn",
+          "ADC": "NaMei",
+          "SUP": "Zero"
+        }
+      },
+      {
+        "tag": "SKT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Marin",
+          "JUG": "Bengi",
+          "MID": "Faker",
+          "ADC": "Easyhoon",
+          "SUP": "Bang"
+        }
+      },
+      {
+        "tag": "KT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ssumday",
+          "JUG": "Score",
+          "MID": "Nagne",
+          "ADC": "Arrow",
+          "SUP": "Piccaboo"
+        }
+      },
+      {
+        "tag": "Fnatic",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Huni",
+          "JUG": "Reignover",
+          "MID": "Febiven",
+          "ADC": "Rekkles",
+          "SUP": "YellOwStaR"
+        }
+      },
+      {
+        "tag": "Origen",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "sOAZ",
+          "JUG": "Amazing",
+          "MID": "xPeke",
+          "ADC": "Niels",
+          "SUP": "Mithy"
+        }
+      },
+      {
+        "tag": "CLG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "ZionSpartan",
+          "JUG": "Xmithie",
+          "MID": "Pobelter",
+          "ADC": "Doublelift",
+          "SUP": "Aphromoo"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Dyrus",
+          "JUG": "Santorin",
+          "MID": "Bjergsen",
+          "ADC": "WildTurtle",
+          "SUP": "Lustboy"
+        }
+      },
+      {
+        "tag": "FW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Steak",
+          "JUG": "Karsa",
+          "MID": "Maple",
+          "ADC": "NL",
+          "SUP": "SwordArt"
+        }
+      },
+      {
+        "tag": "AHQ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ziv",
+          "JUG": "Mountain",
+          "MID": "Westdoor",
+          "ADC": "AN",
+          "SUP": "Albis"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "长毛",
+      "Joker",
+      "苏小妍",
+      "贝拉",
+      "泽元",
+      "致幻",
+      "昊凯"
+    ],
+    "hosts": [
+      "宝宝",
+      "任栋",
+      "小悠"
+    ]
+  },
+  "S6": {
+    "season": "S6",
+    "year": 2016,
+    "name": "2016 LPL",
+    "identity": "SKT 三冠与 LPL 韩援",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "资格赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "S6",
+        "dates": "2016",
+        "op": [
+          "沙皇",
+          "瑞兹",
+          "雷克塞",
+          "烬",
+          "卡尔玛"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "运营",
+          "换线",
+          "元素龙"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合",
+          "上单坦度"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "EDG",
+        "tier": "顶级豪门",
+        "style": "运营/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "Koro1",
+          "JUG": "Clearlove",
+          "MID": "PawN",
+          "ADC": "Deft",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "顶级豪门",
+        "style": "中野辅/四保一",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "V",
+          "JUG": "Swift",
+          "MID": "Doinb",
+          "ADC": "Uzi",
+          "SUP": "Mor"
+        }
+      },
+      {
+        "tag": "IM",
+        "tier": "资本新贵",
+        "style": "上中野/团战",
+        "result": "LPL 黑马",
+        "roster": {
+          "TOP": "AmazingJ",
+          "JUG": "Avoidless",
+          "MID": "Athena",
+          "ADC": "Jinjiao",
+          "SUP": "Road"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "中野辅/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "957",
+          "JUG": "Condi",
+          "MID": "xiye",
+          "ADC": "Mystic",
+          "SUP": "Zero"
+        }
+      },
+      {
+        "tag": "Snake",
+        "tier": "资本新贵",
+        "style": "上野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Zzr",
+          "MID": "TANK",
+          "ADC": "kRYST4L",
+          "SUP": "Ella"
+        }
+      },
+      {
+        "tag": "VG",
+        "tier": "资本新贵",
+        "style": "运营/视野",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "Loong",
+          "JUG": "DanDy",
+          "MID": "Easyhoon",
+          "ADC": "Endless",
+          "SUP": "Caveman"
+        }
+      },
+      {
+        "tag": "QG",
+        "tier": "资本新军",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "V",
+          "JUG": "Swift",
+          "MID": "Doinb",
+          "ADC": "Peco",
+          "SUP": "Mor"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "MaRin",
+          "JUG": "Eimy",
+          "MID": "We1less",
+          "ADC": "imp",
+          "SUP": "Pyl"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "上中野打架",
+        "result": "",
+        "roster": {
+          "TOP": "Zz1tai",
+          "JUG": "Kid",
+          "MID": "Rookie",
+          "ADC": "Rain",
+          "SUP": "Kitties"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "Xiyang",
+          "JUG": "Juejue",
+          "MID": "icon",
+          "ADC": "Smlz",
+          "SUP": "Five"
+        }
+      },
+      {
+        "tag": "SAT",
+        "tier": "保级队",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "ss17God",
+          "JUG": "Chimin",
+          "MID": "Gosu",
+          "ADC": "xQ",
+          "SUP": "X1u"
+        }
+      },
+      {
+        "tag": "GT",
+        "tier": "保级队",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "GimGoon",
+          "JUG": "wushuang",
+          "MID": "republiC",
+          "ADC": "PentaQ",
+          "SUP": "Savoki"
+        }
+      },
+      {
+        "tag": "SKT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Duke",
+          "JUG": "Bengi",
+          "MID": "Blank",
+          "ADC": "Faker",
+          "SUP": "Bang"
+        }
+      },
+      {
+        "tag": "SSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "CuVee",
+          "JUG": "Ambition",
+          "MID": "Crown",
+          "ADC": "Ruler",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Expect",
+          "JUG": "Trick",
+          "MID": "Perkz",
+          "ADC": "Zven",
+          "SUP": "Mithy"
+        }
+      },
+      {
+        "tag": "H2K",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Odoamne",
+          "JUG": "Jankos",
+          "MID": "Ryu",
+          "ADC": "FORG1VEN",
+          "SUP": "Vander"
+        }
+      },
+      {
+        "tag": "SPY",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wunder",
+          "JUG": "Trashy",
+          "MID": "Sencux",
+          "ADC": "Kobbe",
+          "SUP": "Mikyx"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hauntzer",
+          "JUG": "Svenskeren",
+          "MID": "Bjergsen",
+          "ADC": "Doublelift",
+          "SUP": "Biofrost"
+        }
+      },
+      {
+        "tag": "CLG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Darshan",
+          "JUG": "Xmithie",
+          "MID": "Huhi",
+          "ADC": "Stixxay",
+          "SUP": "Aphromoo"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "Meteos",
+          "MID": "Jensen",
+          "ADC": "Sneaky",
+          "SUP": "Smoothie"
+        }
+      },
+      {
+        "tag": "FW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "MMD",
+          "JUG": "Karsa",
+          "MID": "Maple",
+          "ADC": "NL",
+          "SUP": "SwordArt"
+        }
+      },
+      {
+        "tag": "AHQ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ziv",
+          "JUG": "Mountain",
+          "MID": "Westdoor",
+          "ADC": "AN",
+          "SUP": "Albis"
+        }
+      },
+      {
+        "tag": "INTZ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Yang",
+          "JUG": "Revolta",
+          "MID": "Tockers",
+          "ADC": "micaO",
+          "SUP": "Jockster"
+        }
+      },
+      {
+        "tag": "ANX",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Smurf",
+          "JUG": "PvPStejos",
+          "MID": "Kira",
+          "ADC": "aMiracle",
+          "SUP": "Likkrit"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "长毛",
+      "记得",
+      "泽元",
+      "致幻",
+      "Joker",
+      "苏小妍"
+    ],
+    "hosts": [
+      "任栋",
+      "余霜"
+    ]
+  },
+  "S7": {
+    "season": "S7",
+    "year": 2017,
+    "name": "2017 LPL",
+    "identity": "香炉版本与鸟巢",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "洲际赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "7.1",
+        "dates": "2017-01",
+        "op": [
+          "卡莉丝塔",
+          "璐璐",
+          "风女",
+          "猪妹"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "香炉四保一",
+          "运营",
+          "团战"
+        ],
+        "bpPriority": [
+          "下路优先级",
+          "香炉辅助"
+        ]
+      },
+      {
+        "id": "7.14",
+        "dates": "2017-07",
+        "op": [
+          "卡莉丝塔",
+          "璐璐",
+          "风女",
+          "猪妹",
+          "皇子"
+        ],
+        "trap": [
+          "无香炉体系"
+        ],
+        "meta": [
+          "香炉四保一",
+          "换线",
+          "团战"
+        ],
+        "bpPriority": [
+          "ADC 保护",
+          "开团辅助"
+        ]
+      },
+      {
+        "id": "7.18",
+        "dates": "2017-09",
+        "op": [
+          "加里奥",
+          "皇子",
+          "猪妹",
+          "卡莉丝塔",
+          "璐璐"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "香炉四保一",
+          "中野辅游走"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "RNG",
+        "tier": "顶级豪门",
+        "style": "四保一/团战",
+        "result": "S7 四强",
+        "roster": {
+          "TOP": "Letme",
+          "JUG": "Mlxg",
+          "MID": "Xiaohu",
+          "ADC": "Uzi",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "顶级豪门",
+        "style": "运营/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "Mouse",
+          "JUG": "Clearlove7",
+          "MID": "Scout",
+          "ADC": "Zet",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "中野辅/团战",
+        "result": "S7 四强",
+        "roster": {
+          "TOP": "957",
+          "JUG": "Condi",
+          "MID": "xiye",
+          "ADC": "Mystic",
+          "SUP": "Ben"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌俱乐部",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Duke",
+          "JUG": "Ning",
+          "MID": "Rookie",
+          "ADC": "Marge",
+          "SUP": "Megan"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌俱乐部",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Xiyang",
+          "JUG": "World6",
+          "MID": "icon",
+          "ADC": "Smlz",
+          "SUP": "Five"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "个人能力/团战",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "Jinoo",
+          "JUG": "Eimy",
+          "MID": "GodV",
+          "ADC": "imp",
+          "SUP": "Pyl"
+        }
+      },
+      {
+        "tag": "Snake",
+        "tier": "中游",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "V",
+          "JUG": "Swift",
+          "MID": "Coco",
+          "ADC": "Lwx",
+          "SUP": "Mor"
+        }
+      },
+      {
+        "tag": "NB",
+        "tier": "中游",
+        "style": "中野",
+        "result": "",
+        "roster": {
+          "TOP": "中野",
+          "JUG": "Swift",
+          "MID": "Corn",
+          "ADC": "Lwx",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "VG",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Loong",
+          "JUG": "Bengi",
+          "MID": "Easyhoon",
+          "ADC": "Endless",
+          "SUP": "Caveman"
+        }
+      },
+      {
+        "tag": "IM",
+        "tier": "中游",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "团战",
+          "JUG": "Flawless",
+          "MID": "Athena",
+          "ADC": "Jinjiao",
+          "SUP": "Starlight"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "资本新贵",
+        "style": "上中野/中期团战",
+        "result": "",
+        "roster": {
+          "TOP": "Kabe",
+          "JUG": "Clid",
+          "MID": "Doinb",
+          "ADC": "LokeN",
+          "SUP": "LvMao"
+        }
+      },
+      {
+        "tag": "SNG",
+        "tier": "资本新贵",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "XiaoAL谢镇营",
+          "JUG": "H4cker",
+          "MID": "fenfen",
+          "ADC": "Fury",
+          "SUP": "Yoon"
+        }
+      },
+      {
+        "tag": "DAN",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "上中野",
+          "JUG": "Karin",
+          "MID": "Ggoong",
+          "ADC": "QiuQiu",
+          "SUP": "Cat"
+        }
+      },
+      {
+        "tag": "SSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "CuVee",
+          "JUG": "Ambition",
+          "MID": "Crown",
+          "ADC": "Ruler",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "SKT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Huni",
+          "JUG": "Peanut",
+          "MID": "Blank",
+          "ADC": "Faker",
+          "SUP": "Bang"
+        }
+      },
+      {
+        "tag": "LZ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Khan",
+          "JUG": "Cuzz",
+          "MID": "Bdd",
+          "ADC": "PraY",
+          "SUP": "GorillA"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Expect",
+          "JUG": "Trick",
+          "MID": "Perkz",
+          "ADC": "Zven",
+          "SUP": "Mithy"
+        }
+      },
+      {
+        "tag": "Misfits",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Alphari",
+          "JUG": "Maxlore",
+          "MID": "PowerOfEvil",
+          "ADC": "Hans sama",
+          "SUP": "IgNar"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hauntzer",
+          "JUG": "Svenskeren",
+          "MID": "Bjergsen",
+          "ADC": "Doublelift",
+          "SUP": "Biofrost"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ray",
+          "JUG": "Impact",
+          "MID": "Contractz",
+          "ADC": "Jensen",
+          "SUP": "Sneaky"
+        }
+      },
+      {
+        "tag": "FW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "MMD",
+          "JUG": "Karsa",
+          "MID": "Maple",
+          "ADC": "Betty",
+          "SUP": "SwordArt"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "记得",
+      "泽元",
+      "长毛",
+      "致幻",
+      "CoLiN",
+      "王多多",
+      "苏小妍"
+    ],
+    "hosts": [
+      "任栋",
+      "漠寒",
+      "余霜",
+      "骆歆"
+    ]
+  },
+  "S8": {
+    "season": "S8",
+    "year": 2018,
+    "name": "2018 LPL",
+    "identity": "符文重铸与 LPL 首冠",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "洲际赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "8.1",
+        "dates": "2018-01-10 ~ 2018-02-20",
+        "op": [
+          "伊泽瑞尔",
+          "佐伊",
+          "青钢影",
+          "瑟庄妮"
+        ],
+        "trap": [
+          "旧版符文思路",
+          "纯保护型辅助"
+        ],
+        "meta": [
+          "下路抢线权",
+          "中野辅联动",
+          "镀层经济"
+        ],
+        "bpPriority": [
+          "中野强势英雄",
+          "下路对线组合",
+          "上单坦度"
+        ]
+      },
+      {
+        "id": "8.11",
+        "dates": "2018-05-30 ~ 2018-07-10",
+        "op": [
+          "剑魔",
+          "刀妹",
+          "亚托克斯",
+          "卢锡安"
+        ],
+        "trap": [
+          "纯后期 ADC",
+          "四保一"
+        ],
+        "meta": [
+          "中野辅游走",
+          "下路四包二",
+          "上中野打架"
+        ],
+        "bpPriority": [
+          "摇摆位",
+          "开团辅助",
+          "中期战力"
+        ]
+      },
+      {
+        "id": "8.19",
+        "dates": "2018-09-26 ~ 2018-11-03",
+        "op": [
+          "剑魔",
+          "阿卡丽",
+          "刀妹",
+          "厄加特",
+          "塞恩",
+          "卡莎",
+          "霞",
+          "洛"
+        ],
+        "trap": [
+          "过度依赖单核",
+          "慢节奏运营"
+        ],
+        "meta": [
+          "中野辅游走",
+          "上单单带/坦克",
+          "下路功能型 ADC",
+          "视野压制"
+        ],
+        "bpPriority": [
+          "上中摇摆",
+          "开团辅助",
+          "中期资源团"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "IG",
+        "tier": "顶级豪门",
+        "style": "上中野打架/个人能力",
+        "result": "S8 世界冠军",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "Ning",
+          "MID": "Rookie",
+          "ADC": "JackeyLove",
+          "SUP": "Baolan"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "顶级豪门",
+        "style": "四保一/团战",
+        "result": "MSI 冠军 / 世界赛八强",
+        "roster": {
+          "TOP": "Letme",
+          "JUG": "Mlxg",
+          "MID": "Xiaohu",
+          "ADC": "Uzi",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "季后赛常客",
+        "style": "运营/中野",
+        "result": "世界赛八强",
+        "roster": {
+          "TOP": "Ray",
+          "JUG": "Haro",
+          "MID": "Scout",
+          "ADC": "iBoy",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "RW",
+        "tier": "资本新贵",
+        "style": "中野辅游走/四包二",
+        "result": "LPL 季军",
+        "roster": {
+          "TOP": "Mouse",
+          "JUG": "Flawless",
+          "MID": "Doinb",
+          "ADC": "Smlz",
+          "SUP": "Killua"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "资本新贵",
+        "style": "上中野/中期团战",
+        "result": "LPL 八强",
+        "roster": {
+          "TOP": "Zoom",
+          "JUG": "Clid",
+          "MID": "Yagao",
+          "ADC": "LokeN",
+          "SUP": "LvMao"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/老将",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "957",
+          "JUG": "Condi",
+          "MID": "xiye",
+          "ADC": "Mystic",
+          "SUP": "Ben"
+        }
+      },
+      {
+        "tag": "SNG",
+        "tier": "资本新贵",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "XiaoAL",
+          "JUG": "H4cker",
+          "MID": "Knight",
+          "ADC": "Fury",
+          "SUP": "Yoon"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "Jinoo",
+          "JUG": "1ntruder",
+          "MID": "Yuuki",
+          "ADC": "Fdy",
+          "SUP": "Pyl"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "Xiyang",
+          "JUG": "world6",
+          "MID": "icon",
+          "ADC": "Chelly",
+          "SUP": "Five"
+        }
+      },
+      {
+        "tag": "Snake",
+        "tier": "中游",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "SofM",
+          "MID": "Guoguo",
+          "ADC": "kRYST4L",
+          "SUP": "Hudie"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "资本新贵",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "GimGoon",
+          "JUG": "Pepper",
+          "MID": "bing",
+          "ADC": "Lwx",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "BLG",
+        "tier": "资本新贵",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "AmazingJ",
+          "JUG": "Chieftain",
+          "MID": "Athena",
+          "ADC": "Jinjiao",
+          "SUP": "Road"
+        }
+      },
+      {
+        "tag": "VG",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Meow",
+          "JUG": "Swift",
+          "MID": "Easyhoon",
+          "ADC": "Martin",
+          "SUP": "Caveman"
+        }
+      },
+      {
+        "tag": "TOP",
+        "tier": "新军",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "MaRin",
+          "JUG": "Karin",
+          "MID": "Corn",
+          "ADC": "QiuQiu",
+          "SUP": "Cat"
+        }
+      },
+      {
+        "tag": "KT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Smeb",
+          "JUG": "Rush",
+          "MID": "Score",
+          "ADC": "Ucal",
+          "SUP": "PawN"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "CuVee",
+          "JUG": "Ambition",
+          "MID": "Crown",
+          "ADC": "Ruler",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "AFs",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiin",
+          "JUG": "Spirit",
+          "MID": "Kuro",
+          "ADC": "Kramer",
+          "SUP": "Tusin"
+        }
+      },
+      {
+        "tag": "KZ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Khan",
+          "JUG": "Peanut",
+          "MID": "Bdd",
+          "ADC": "PraY",
+          "SUP": "GorillA"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "sOAZ",
+          "JUG": "Bwipo",
+          "MID": "Broxah",
+          "ADC": "Caps",
+          "SUP": "Rekkles"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wunder",
+          "JUG": "Jankos",
+          "MID": "Perkz",
+          "ADC": "Hjarnan",
+          "SUP": "Wadid"
+        }
+      },
+      {
+        "tag": "Vitality",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Cabochard",
+          "JUG": "Kikis",
+          "MID": "Jiizuke",
+          "ADC": "Attila",
+          "SUP": "Jactroll"
+        }
+      },
+      {
+        "tag": "TL",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "Xmithie",
+          "MID": "Pobelter",
+          "ADC": "Doublelift",
+          "SUP": "Olleh"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Licorice",
+          "JUG": "Svenskeren",
+          "MID": "Jensen",
+          "ADC": "Sneaky",
+          "SUP": "Zeyzal"
+        }
+      },
+      {
+        "tag": "100T",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ssumday",
+          "JUG": "Anda",
+          "MID": "Ryu",
+          "ADC": "Cody Sun",
+          "SUP": "Aphromoo"
+        }
+      },
+      {
+        "tag": "FW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hanabi",
+          "JUG": "Moojin",
+          "MID": "Maple",
+          "ADC": "Betty",
+          "SUP": "SwordArt"
+        }
+      },
+      {
+        "tag": "MAD",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Liang",
+          "JUG": "Kongyue",
+          "MID": "Uniboy",
+          "ADC": "Breeze",
+          "SUP": "K"
+        }
+      },
+      {
+        "tag": "GRX",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "PK",
+          "JUG": "baybay",
+          "MID": "Candy",
+          "ADC": "Stitch",
+          "SUP": "Koala"
+        }
+      },
+      {
+        "tag": "PVB",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeros",
+          "JUG": "XuHao",
+          "MID": "Naul",
+          "ADC": "BigKoro",
+          "SUP": "Palette"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "记得",
+      "泽元",
+      "长毛",
+      "致幻",
+      "昊凯",
+      "周淑怡",
+      "Rita",
+      "王多多",
+      "小伞",
+      "雨童",
+      "十一"
+    ],
+    "hosts": [
+      "希然",
+      "任栋",
+      "余霜",
+      "骆歆",
+      "小钰"
+    ]
+  },
+  "S9": {
+    "season": "S9",
+    "year": 2019,
+    "name": "2019 LPL",
+    "identity": "FPX 夺冠与 G2 年",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "洲际赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "9.1",
+        "dates": "2019-01",
+        "op": [
+          "塞拉斯",
+          "阿卡丽",
+          "剑魔",
+          "霞"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "中野辅游走",
+          "四包二"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      },
+      {
+        "id": "9.14",
+        "dates": "2019-07",
+        "op": [
+          "剑魔",
+          "阿卡丽",
+          "塞拉斯",
+          "卡莎"
+        ],
+        "trap": [
+          "单核体系"
+        ],
+        "meta": [
+          "中野辅游走",
+          "团战"
+        ],
+        "bpPriority": [
+          "摇摆位",
+          "开团辅助"
+        ]
+      },
+      {
+        "id": "9.19",
+        "dates": "2019-09",
+        "op": [
+          "霞",
+          "卡莎",
+          "泰坦",
+          "盲僧",
+          "瑞兹"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "中野辅游走",
+          "四包二",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "FPX",
+        "tier": "顶级豪门",
+        "style": "中野辅/四包二",
+        "result": "S9 世界冠军",
+        "roster": {
+          "TOP": "GimGoon",
+          "JUG": "Tian",
+          "MID": "Doinb",
+          "ADC": "Lwx",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "S9 四强",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "Ning",
+          "MID": "Rookie",
+          "ADC": "JackeyLove",
+          "SUP": "Baolan"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "顶级豪门",
+        "style": "四保一/团战",
+        "result": "LPL 亚军",
+        "roster": {
+          "TOP": "AmazingJ",
+          "JUG": "Karsa",
+          "MID": "Xiaohu",
+          "ADC": "Uzi",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "资本新贵",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Xx",
+          "MID": "Knight9",
+          "ADC": "LokeN",
+          "SUP": "Ben"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "资本新贵",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Zoom",
+          "JUG": "Flawless",
+          "MID": "Yagao",
+          "ADC": "imp",
+          "SUP": "LvMao"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "老牌俱乐部",
+        "style": "运营/团战",
+        "result": "LPL 队伍",
+        "roster": {
+          "TOP": "Ray",
+          "JUG": "Clearlove",
+          "MID": "Scout",
+          "ADC": "iBoy",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "BLG",
+        "tier": "资本新贵",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "ADD",
+          "JUG": "Meteor",
+          "MID": "Kuro",
+          "ADC": "Jinjiao",
+          "SUP": "Mni"
+        }
+      },
+      {
+        "tag": "SN",
+        "tier": "资本新贵",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "XiaoAL",
+          "JUG": "H4cker",
+          "MID": "Maple",
+          "ADC": "Smlz",
+          "SUP": "SwordArT"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "中游",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "SofM",
+          "MID": "Mala",
+          "ADC": "Asura",
+          "SUP": "Maestro"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "Lies",
+          "JUG": "Condi",
+          "MID": "Ian",
+          "ADC": "Kramer",
+          "SUP": "Pyl"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Poss",
+          "JUG": "beishang",
+          "MID": "xiye",
+          "ADC": "Mystic",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "Ale",
+          "JUG": "Penguin",
+          "MID": "icon",
+          "ADC": "kRYST4L",
+          "SUP": "Hudie"
+        }
+      },
+      {
+        "tag": "VG",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Chelizi",
+          "JUG": "Aix",
+          "MID": "Jay",
+          "ADC": "Puff",
+          "SUP": "Southwind"
+        }
+      },
+      {
+        "tag": "RW",
+        "tier": "资本新贵",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "Jiangqiao",
+          "JUG": "Xuzhu",
+          "MID": "HuaTian",
+          "ADC": "ZWuJi",
+          "SUP": "Killua"
+        }
+      },
+      {
+        "tag": "DMO",
+        "tier": "新军",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "Changhong",
+          "JUG": "Xiaopeng",
+          "MID": "Twila",
+          "ADC": "GALA",
+          "SUP": "Mark"
+        }
+      },
+      {
+        "tag": "V5",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Jinoo",
+          "JUG": "Ben4",
+          "MID": "Corn",
+          "ADC": "y4",
+          "SUP": "LeY"
+        }
+      },
+      {
+        "tag": "SKT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Khan",
+          "JUG": "Clid",
+          "MID": "Faker",
+          "ADC": "Teddy",
+          "SUP": "Effort"
+        }
+      },
+      {
+        "tag": "Griffin",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Sword",
+          "JUG": "Doran",
+          "MID": "Tarzan",
+          "ADC": "Chovy",
+          "SUP": "Viper"
+        }
+      },
+      {
+        "tag": "DWG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Nuguri",
+          "JUG": "Canyon",
+          "MID": "ShowMaker",
+          "ADC": "Nuclear",
+          "SUP": "BeryL"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wunder",
+          "JUG": "Jankos",
+          "MID": "Caps",
+          "ADC": "Perkz",
+          "SUP": "Mikyx"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Bwipo",
+          "JUG": "Broxah",
+          "MID": "Nemesis",
+          "ADC": "Rekkles",
+          "SUP": "Hylissang"
+        }
+      },
+      {
+        "tag": "SPY",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Vizicsacsi",
+          "JUG": "Xerxe",
+          "MID": "Humanoid",
+          "ADC": "Kobbe",
+          "SUP": "Norskeren"
+        }
+      },
+      {
+        "tag": "TL",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "Xmithie",
+          "MID": "Jensen",
+          "ADC": "Doublelift",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Licorice",
+          "JUG": "Svenskeren",
+          "MID": "Nisqy",
+          "ADC": "Sneaky",
+          "SUP": "Zeyzal"
+        }
+      },
+      {
+        "tag": "CG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Huni",
+          "JUG": "Lira",
+          "MID": "Damonte",
+          "ADC": "Cody Sun",
+          "SUP": "Vulcan"
+        }
+      },
+      {
+        "tag": "JT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rest",
+          "JUG": "Kongyue",
+          "MID": "FoFo",
+          "ADC": "Lilv",
+          "SUP": "Koala"
+        }
+      },
+      {
+        "tag": "AHQ",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ziv",
+          "JUG": "HuSha",
+          "MID": "Rainbow",
+          "ADC": "Wako",
+          "SUP": "Ysera"
+        }
+      },
+      {
+        "tag": "HKA",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "3z",
+          "JUG": "Crash",
+          "MID": "M1ssion",
+          "ADC": "Unified",
+          "SUP": "Kaiwing"
+        }
+      },
+      {
+        "tag": "FW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hanabi",
+          "JUG": "Bugi",
+          "MID": "Rather",
+          "ADC": "Betty",
+          "SUP": "ShiauC"
+        }
+      },
+      {
+        "tag": "GAM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeros",
+          "JUG": "Levi",
+          "MID": "Kiaya",
+          "ADC": "Zin",
+          "SUP": "Slay"
+        }
+      },
+      {
+        "tag": "LK",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hani",
+          "JUG": "DNK",
+          "MID": "Artifact",
+          "ADC": "Celebrity",
+          "SUP": "Venus"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "记得",
+      "泽元",
+      "长毛",
+      "周淑怡",
+      "Rita",
+      "瞳夕",
+      "王多多",
+      "马海威",
+      "十一",
+      "小伞",
+      "Fireloli",
+      "Cat",
+      "雨童"
+    ],
+    "hosts": [
+      "任栋",
+      "余霜",
+      "希然",
+      "骆歆",
+      "小钰",
+      "刘航"
+    ]
+  },
+  "S10": {
+    "season": "S10",
+    "year": 2020,
+    "name": "2020 LPL",
+    "identity": "DWG 王朝与 LPL 主场",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "10.1",
+        "dates": "2020-01",
+        "op": [
+          "男枪",
+          "豹女",
+          "卡牌",
+          "烬"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "野核",
+          "中野辅"
+        ],
+        "bpPriority": [
+          "打野优先级",
+          "中野联动"
+        ]
+      },
+      {
+        "id": "10.10",
+        "dates": "2020-05",
+        "op": [
+          "男枪",
+          "豹女",
+          "卡牌",
+          "厄斐琉斯"
+        ],
+        "trap": [
+          "单核体系"
+        ],
+        "meta": [
+          "野核",
+          "团战"
+        ],
+        "bpPriority": [
+          "打野优先级",
+          "下路组合"
+        ]
+      },
+      {
+        "id": "10.19",
+        "dates": "2020-09",
+        "op": [
+          "男枪",
+          "豹女",
+          "烬",
+          "潘森",
+          "卡牌"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "野核",
+          "中野辅",
+          "团战"
+        ],
+        "bpPriority": [
+          "打野优先级",
+          "中野联动"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Karsa",
+          "MID": "Knight",
+          "ADC": "Photic",
+          "SUP": "yuyanjia"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "顶级豪门",
+        "style": "野核/运营",
+        "result": "LPL 亚军",
+        "roster": {
+          "TOP": "Zoom",
+          "JUG": "Kanavi",
+          "MID": "Yagao",
+          "ADC": "LokeN",
+          "SUP": "LvMao"
+        }
+      },
+      {
+        "tag": "SN",
+        "tier": "资本新贵",
+        "style": "上野/团战",
+        "result": "S10 亚军",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "SofM",
+          "MID": "Angel",
+          "ADC": "huanfeng",
+          "SUP": "SwordArT"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中野/团战",
+        "result": "S10 参赛",
+        "roster": {
+          "TOP": "Cult",
+          "JUG": "Peanut",
+          "MID": "Yuuki",
+          "ADC": "Kramer",
+          "SUP": "Killua"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "Ning",
+          "MID": "Rookie",
+          "ADC": "Puff",
+          "SUP": "Southwind"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "顶级豪门",
+        "style": "中野辅/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "GimGoon",
+          "JUG": "Tian",
+          "MID": "Doinb",
+          "ADC": "Lwx",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "老牌豪门",
+        "style": "运营/中野",
+        "result": "",
+        "roster": {
+          "TOP": "Jinoo",
+          "JUG": "Jiejie",
+          "MID": "Scout",
+          "ADC": "Hope",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "老牌豪门",
+        "style": "四保一/团战",
+        "result": "",
+        "roster": {
+          "TOP": "Langx",
+          "JUG": "XLB",
+          "MID": "Xiaohu",
+          "ADC": "Betty",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Morgan",
+          "JUG": "beishang",
+          "MID": "Plex",
+          "ADC": "Jiumeng",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "BLG",
+        "tier": "资本新贵",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Kingen",
+          "JUG": "Meteor",
+          "MID": "FoFo",
+          "ADC": "Jinjiao",
+          "SUP": "XinMo"
+        }
+      },
+      {
+        "tag": "VG",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Aix",
+          "MID": "Forge",
+          "ADC": "iBoy",
+          "SUP": "Maestro"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "Curse",
+          "JUG": "H4cker",
+          "MID": "icon",
+          "ADC": "Smlz",
+          "SUP": "COLD"
+        }
+      },
+      {
+        "tag": "RW",
+        "tier": "资本新贵",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "Crazy",
+          "JUG": "Haro",
+          "MID": "Ruby",
+          "ADC": "ZWuJi",
+          "SUP": "Ley"
+        }
+      },
+      {
+        "tag": "DMO",
+        "tier": "新军",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "Natural",
+          "JUG": "Xiaopeng",
+          "MID": "xiye",
+          "ADC": "GALA",
+          "SUP": "Mark"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "中游",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Xx",
+          "MID": "Maple",
+          "ADC": "Asura",
+          "SUP": "Duan"
+        }
+      },
+      {
+        "tag": "V5",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Aliez",
+          "JUG": "xiaohan",
+          "MID": "Mole",
+          "ADC": "y4",
+          "SUP": "Max"
+        }
+      },
+      {
+        "tag": "ES",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Xiaobai",
+          "JUG": "Wei",
+          "MID": "Cryin",
+          "ADC": "Wink",
+          "SUP": "ShiauC"
+        }
+      },
+      {
+        "tag": "DWG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Nuguri",
+          "JUG": "Canyon",
+          "MID": "ShowMaker",
+          "ADC": "Ghost",
+          "SUP": "BeryL"
+        }
+      },
+      {
+        "tag": "DRX",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Doran",
+          "JUG": "Pyosik",
+          "MID": "Chovy",
+          "ADC": "Deft",
+          "SUP": "Keria"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rascal",
+          "JUG": "Clid",
+          "MID": "Bdd",
+          "ADC": "Ruler",
+          "SUP": "Life"
+        }
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Canna",
+          "JUG": "Cuzz",
+          "MID": "Faker",
+          "ADC": "Teddy",
+          "SUP": "Effort"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wunder",
+          "JUG": "Jankos",
+          "MID": "Caps",
+          "ADC": "Perkz",
+          "SUP": "Mikyx"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Bwipo",
+          "JUG": "Selfmade",
+          "MID": "Nemesis",
+          "ADC": "Rekkles",
+          "SUP": "Hylissang"
+        }
+      },
+      {
+        "tag": "Rogue",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Finn",
+          "JUG": "Inspired",
+          "MID": "Larssen",
+          "ADC": "Hans sama",
+          "SUP": "Vander"
+        }
+      },
+      {
+        "tag": "MAD",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Orome",
+          "JUG": "Shad0w",
+          "MID": "Humanoid",
+          "ADC": "Carzzy",
+          "SUP": "Kaiser"
+        }
+      },
+      {
+        "tag": "TSM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Broken",
+          "JUG": "Spica",
+          "MID": "Bjergsen",
+          "ADC": "Doublelift",
+          "SUP": "Biofrost"
+        }
+      },
+      {
+        "tag": "FLY",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Solo",
+          "JUG": "Santorin",
+          "MID": "PowerOfEvil",
+          "ADC": "WildTurtle",
+          "SUP": "IgNar"
+        }
+      },
+      {
+        "tag": "TL",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "Broxah",
+          "MID": "Jensen",
+          "ADC": "Tactical",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "MCX",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "PK",
+          "JUG": "Gemini",
+          "MID": "Mission",
+          "ADC": "Bruce",
+          "SUP": "Koala"
+        }
+      },
+      {
+        "tag": "PSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hanabi",
+          "JUG": "Kongyue",
+          "MID": "Tank",
+          "ADC": "Unified",
+          "SUP": "Kaiwing"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "记得",
+      "泽元",
+      "长毛",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "周淑怡",
+      "鼓鼓",
+      "赵俊日",
+      "957",
+      "MacT",
+      "小伞",
+      "PYL",
+      "Fireloli",
+      "十一",
+      "柯基",
+      "Cat",
+      "雨童"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航"
+    ]
+  },
+  "S11": {
+    "season": "S11",
+    "year": 2021,
+    "name": "2021 LPL",
+    "identity": "EDG 不破不立",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "11.1",
+        "dates": "2021-01",
+        "op": [
+          "盲僧",
+          "赵信",
+          "格温",
+          "卡莎"
+        ],
+        "trap": [
+          "旧版出装"
+        ],
+        "meta": [
+          "中野辅",
+          "神话装"
+        ],
+        "bpPriority": [
+          "打野优先级",
+          "中野联动"
+        ]
+      },
+      {
+        "id": "11.10",
+        "dates": "2021-05",
+        "op": [
+          "盲僧",
+          "赵信",
+          "格温",
+          "璐璐"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "中野辅",
+          "软辅",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      },
+      {
+        "id": "11.19",
+        "dates": "2021-09",
+        "op": [
+          "盲僧",
+          "赵信",
+          "格温",
+          "厄斐琉斯",
+          "璐璐"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "中野辅",
+          "软辅",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "EDG",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "S11 世界冠军",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Jiejie",
+          "MID": "Scout",
+          "ADC": "Viper",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "顶级豪门",
+        "style": "四保一/团战",
+        "result": "MSI 冠军",
+        "roster": {
+          "TOP": "Xiaohu",
+          "JUG": "Wei",
+          "MID": "Cryin",
+          "ADC": "GALA",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "顶级豪门",
+        "style": "中野辅/团战",
+        "result": "LPL 亚军",
+        "roster": {
+          "TOP": "Nuguri",
+          "JUG": "Beichuan",
+          "MID": "Doinb",
+          "ADC": "Lwx",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "资本新贵",
+        "style": "上野/团战",
+        "result": "S11 参赛",
+        "roster": {
+          "TOP": "M1kuya",
+          "JUG": "Tarzan",
+          "MID": "icon",
+          "ADC": "Light",
+          "SUP": "Iwandy"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Breathe",
+          "JUG": "beishang",
+          "MID": "Shanks",
+          "ADC": "Jiumeng",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "RA",
+        "tier": "资本新贵",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Aix",
+          "MID": "FoFo",
+          "ADC": "iBoy",
+          "SUP": "Hang"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Karsa",
+          "MID": "Knight",
+          "ADC": "JackeyLove",
+          "SUP": "Zhuo"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "顶级豪门",
+        "style": "上中野/中期团战",
+        "result": "",
+        "roster": {
+          "TOP": "Zoom",
+          "JUG": "Kanavi",
+          "MID": "Yagao",
+          "ADC": "LokeN",
+          "SUP": "LvMao"
+        }
+      },
+      {
+        "tag": "SN",
+        "tier": "资本新贵",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "SofM",
+          "MID": "Angel",
+          "ADC": "huanfeng",
+          "SUP": "ON"
+        }
+      },
+      {
+        "tag": "BLG",
+        "tier": "资本新贵",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Biubiu",
+          "JUG": "Meteor",
+          "MID": "Zeka",
+          "ADC": "Aiming",
+          "SUP": "Mark"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "上中野打架",
+        "result": "",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "XUN",
+          "MID": "Rookie",
+          "ADC": "Wink",
+          "SUP": "Baolan"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "Cult",
+          "JUG": "Kui",
+          "MID": "Uniboy",
+          "ADC": "Kramer",
+          "SUP": "Peace"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "New",
+          "JUG": "Aki",
+          "MID": "Wuming",
+          "ADC": "Eric",
+          "SUP": "cold"
+        }
+      },
+      {
+        "tag": "RW",
+        "tier": "资本新贵",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "Ziv",
+          "JUG": "Haro",
+          "MID": "Forge",
+          "ADC": "Betty",
+          "SUP": "QiuQiu"
+        }
+      },
+      {
+        "tag": "TT",
+        "tier": "新军",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "Chelizi",
+          "JUG": "bless",
+          "MID": "Captain",
+          "ADC": "SamD",
+          "SUP": "Teeen"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "zs",
+          "JUG": "H4cker",
+          "MID": "irma",
+          "ADC": "Smlz",
+          "SUP": "ShiauC"
+        }
+      },
+      {
+        "tag": "V5",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "LANGX",
+          "JUG": "Weiwei",
+          "MID": "Mole",
+          "ADC": "y4",
+          "SUP": "ppgod"
+        }
+      },
+      {
+        "tag": "ES",
+        "tier": "中游",
+        "style": "均衡运营",
+        "result": "LPL 战队",
+        "roster": {
+          "TOP": "zs",
+          "JUG": "H4cker",
+          "MID": "irma",
+          "ADC": "rat",
+          "SUP": "ShiauC"
+        }
+      },
+      {
+        "tag": "DK",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Khan",
+          "JUG": "Canyon",
+          "MID": "Malrang",
+          "ADC": "ShowMaker",
+          "SUP": "Ghost"
+        }
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Canna",
+          "JUG": "Zeus",
+          "MID": "Cuzz",
+          "ADC": "Oner",
+          "SUP": "Faker"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rascal",
+          "JUG": "Clid",
+          "MID": "Bdd",
+          "ADC": "Ruler",
+          "SUP": "Life"
+        }
+      },
+      {
+        "tag": "HLE",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Morgan",
+          "JUG": "Willer",
+          "MID": "Chovy",
+          "ADC": "Deft",
+          "SUP": "Vsta"
+        }
+      },
+      {
+        "tag": "MAD",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Armut",
+          "JUG": "Elyoya",
+          "MID": "Humanoid",
+          "ADC": "Carzzy",
+          "SUP": "Kaiser"
+        }
+      },
+      {
+        "tag": "Rogue",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Odoamne",
+          "JUG": "Inspired",
+          "MID": "Larssen",
+          "ADC": "Hans sama",
+          "SUP": "Trymbi"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Bwipo",
+          "JUG": "Selfmade",
+          "MID": "Nisqy",
+          "ADC": "Upset",
+          "SUP": "Hylissang"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Fudge",
+          "JUG": "Blaber",
+          "MID": "Perkz",
+          "ADC": "Zven",
+          "SUP": "Vulcan"
+        }
+      },
+      {
+        "tag": "100T",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ssumday",
+          "JUG": "Closer",
+          "MID": "Abbedagge",
+          "ADC": "FBI",
+          "SUP": "Huhi"
+        }
+      },
+      {
+        "tag": "PSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Hanabi",
+          "JUG": "River",
+          "MID": "Maple",
+          "ADC": "Unified",
+          "SUP": "Kaiwing"
+        }
+      }
+    ],
+    "cast": [
+      "娃娃",
+      "米勒",
+      "记得",
+      "泽元",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "鼓鼓",
+      "957",
+      "赵俊日",
+      "马海威",
+      "小伞",
+      "Cat",
+      "雨童",
+      "毛毛",
+      "怀南",
+      "天舒",
+      "MacT",
+      "乘风儿",
+      "Mage",
+      "PYL"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航",
+      "夏安",
+      "松琪",
+      "宸宇"
+    ]
+  },
+  "S12": {
+    "season": "S12",
+    "year": 2022,
+    "name": "2022 LPL",
+    "identity": "DRX 黑马与耐久度",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "12.1",
+        "dates": "2022-01",
+        "op": [
+          "泽丽",
+          "希维尔",
+          "沙皇",
+          "猴子"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "软辅",
+          "中野",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      },
+      {
+        "id": "12.10",
+        "dates": "2022-05",
+        "op": [
+          "泽丽",
+          "希维尔",
+          "沙皇",
+          "娜美"
+        ],
+        "trap": [
+          "爆发阵容"
+        ],
+        "meta": [
+          "软辅",
+          "中野",
+          "团战"
+        ],
+        "bpPriority": [
+          "下路组合",
+          "中野联动"
+        ]
+      },
+      {
+        "id": "12.18",
+        "dates": "2022-09",
+        "op": [
+          "泽丽",
+          "希维尔",
+          "沙皇",
+          "娜美",
+          "剑魔"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "软辅",
+          "中野",
+          "团战"
+        ],
+        "bpPriority": [
+          "下路组合",
+          "中野联动"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "JDG",
+        "tier": "顶级豪门",
+        "style": "上野/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Kanavi",
+          "MID": "Yagao",
+          "ADC": "Hope",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "LPL 亚军",
+        "roster": {
+          "TOP": "Zoom",
+          "JUG": "Tian",
+          "MID": "Knight",
+          "ADC": "JackeyLove",
+          "SUP": "Zhuo"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "S12 参赛",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Jiejie",
+          "MID": "Scout",
+          "ADC": "Viper",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "顶级豪门",
+        "style": "四保一/团战",
+        "result": "MSI 冠军",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "Wei",
+          "MID": "Xiaohu",
+          "ADC": "GALA",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "WBG",
+        "tier": "资本新贵",
+        "style": "上中野/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "SofM",
+          "MID": "Angel",
+          "ADC": "huanfeng",
+          "SUP": "ON"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "资本新贵",
+        "style": "中野辅/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Ale",
+          "JUG": "Tarzan",
+          "MID": "Doinb",
+          "ADC": "Light",
+          "SUP": "Iwandy"
+        }
+      },
+      {
+        "tag": "BLG",
+        "tier": "资本新贵",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Breathe",
+          "JUG": "Weiwei",
+          "MID": "FoFo",
+          "ADC": "Doggo",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "V5",
+        "tier": "新军",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "Rich",
+          "JUG": "Karsa",
+          "MID": "Rookie",
+          "ADC": "Photic",
+          "SUP": "ppgod"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "shanji",
+          "JUG": "Aki",
+          "MID": "Creme",
+          "ADC": "Able",
+          "SUP": "cold"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "老牌强队",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "Xiaolaohu",
+          "JUG": "Beichuan",
+          "MID": "Gori",
+          "ADC": "Lwx",
+          "SUP": "Hang"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Biubiu",
+          "JUG": "beishang",
+          "MID": "xiye",
+          "ADC": "Smlz",
+          "SUP": "heal"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "上中野打架",
+        "result": "",
+        "roster": {
+          "TOP": "neny",
+          "JUG": "XUN",
+          "MID": "Yuekai",
+          "ADC": "xiaoyueji",
+          "SUP": "Lucas"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "Fearness",
+          "JUG": "Shad0w",
+          "MID": "YeG",
+          "ADC": "Eric",
+          "SUP": "Jinjiao"
+        }
+      },
+      {
+        "tag": "AL",
+        "tier": "资本新贵",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Zdz",
+          "JUG": "Xiaohao",
+          "MID": "Maple",
+          "ADC": "Betty",
+          "SUP": "QiuQiu"
+        }
+      },
+      {
+        "tag": "TT",
+        "tier": "新军",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "New",
+          "JUG": "Frigid",
+          "MID": "Captain",
+          "ADC": "Puff",
+          "SUP": "Southwind"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "zs",
+          "JUG": "H4cker",
+          "MID": "Cryin",
+          "ADC": "Elk",
+          "SUP": "ShiauC"
+        }
+      },
+      {
+        "tag": "RA",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Leyan",
+          "MID": "Strive",
+          "ADC": "iBoy",
+          "SUP": "Zorah"
+        }
+      },
+      {
+        "tag": "DRX",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kingen",
+          "JUG": "Pyosik",
+          "MID": "Zeka",
+          "ADC": "Deft",
+          "SUP": "BeryL"
+        }
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeus",
+          "JUG": "Oner",
+          "MID": "Faker",
+          "ADC": "Gumayusi",
+          "SUP": "Keria"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Doran",
+          "JUG": "Peanut",
+          "MID": "Chovy",
+          "ADC": "Ruler",
+          "SUP": "Lehends"
+        }
+      },
+      {
+        "tag": "Rogue",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Odoamne",
+          "JUG": "Malrang",
+          "MID": "Larssen",
+          "ADC": "Comp",
+          "SUP": "Trymbi"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "BrokenBlade",
+          "JUG": "Jankos",
+          "MID": "Caps",
+          "ADC": "Flakked",
+          "SUP": "Targamas"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Wunder",
+          "JUG": "Razork",
+          "MID": "Humanoid",
+          "ADC": "Upset",
+          "SUP": "Hylissang"
+        }
+      },
+      {
+        "tag": "MAD",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Armut",
+          "JUG": "Elyoya",
+          "MID": "Nisqy",
+          "ADC": "UNF0RGIVEN",
+          "SUP": "Kaiser"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Fudge",
+          "JUG": "Blaber",
+          "MID": "Jensen",
+          "ADC": "Berserker",
+          "SUP": "Zven"
+        }
+      },
+      {
+        "tag": "100T",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Ssumday",
+          "JUG": "Closer",
+          "MID": "Abbedagge",
+          "ADC": "FBI",
+          "SUP": "Huhi"
+        }
+      },
+      {
+        "tag": "EG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "Inspired",
+          "MID": "Jojopyun",
+          "ADC": "Danny",
+          "SUP": "Vulcan"
+        }
+      },
+      {
+        "tag": "CFO",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rest",
+          "JUG": "Gemini",
+          "MID": "Mission",
+          "ADC": "Shunn",
+          "SUP": "Koala"
+        }
+      },
+      {
+        "tag": "GAM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiaya",
+          "JUG": "Levi",
+          "MID": "Kati",
+          "ADC": "Sty1e",
+          "SUP": "Bie"
+        }
+      }
+    ],
+    "cast": [
+      "米勒",
+      "记得",
+      "泽元",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "鼓鼓",
+      "957",
+      "娃娃",
+      "赵俊日",
+      "马海威",
+      "小伞",
+      "毛毛",
+      "怀南",
+      "天舒",
+      "MacT",
+      "乘风儿",
+      "Cat",
+      "雨童"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航",
+      "夏安",
+      "松琪",
+      "宸宇"
+    ]
+  },
+  "S13": {
+    "season": "S13",
+    "year": 2023,
+    "name": "2023 LPL",
+    "identity": "T1 回归与 JDG 王朝",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "MSI",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "13.1",
+        "dates": "2023-01",
+        "op": [
+          "卡莎",
+          "霞",
+          "洛",
+          "蔚"
+        ],
+        "trap": [
+          "纯后期阵容"
+        ],
+        "meta": [
+          "中野辅",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      },
+      {
+        "id": "13.10",
+        "dates": "2023-05",
+        "op": [
+          "卡莎",
+          "霞",
+          "洛",
+          "蔚",
+          "阿狸"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "中野辅",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      },
+      {
+        "id": "13.19",
+        "dates": "2023-09",
+        "op": [
+          "卡莎",
+          "霞",
+          "洛",
+          "蔚",
+          "奎桑提"
+        ],
+        "trap": [
+          "单核体系"
+        ],
+        "meta": [
+          "中野辅",
+          "团战"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "JDG",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "MSI 冠军",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Kanavi",
+          "MID": "Knight",
+          "ADC": "Ruler",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "BLG",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "LPL 亚军",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "Xun",
+          "MID": "Yagao",
+          "ADC": "Elk",
+          "SUP": "ON"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "资本新贵",
+        "style": "中下双核/团战",
+        "result": "S13 参赛",
+        "roster": {
+          "TOP": "Zika",
+          "JUG": "Tarzan",
+          "MID": "Scout",
+          "ADC": "LP",
+          "SUP": "Hang"
+        }
+      },
+      {
+        "tag": "WBG",
+        "tier": "资本新贵",
+        "style": "上中野/团战",
+        "result": "S13 亚军",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "Karsa",
+          "MID": "Xiaohu",
+          "ADC": "Light",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Qingtian",
+          "JUG": "Tian",
+          "MID": "Rookie",
+          "ADC": "JackeyLove",
+          "SUP": "Mark"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "老牌俱乐部",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Ale",
+          "JUG": "Jiejie",
+          "MID": "FoFo",
+          "ADC": "Leave",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "shanji",
+          "JUG": "Aki",
+          "MID": "Creme",
+          "ADC": "Able",
+          "SUP": "ppgod"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "老牌豪门",
+        "style": "四保一/团战",
+        "result": "",
+        "roster": {
+          "TOP": "Breathe",
+          "JUG": "Wei",
+          "MID": "Angel",
+          "ADC": "GALA",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Biubiu",
+          "JUG": "Heng",
+          "MID": "Shanks",
+          "ADC": "Hope",
+          "SUP": "Iwandy"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "老牌强队",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "Xiaolaohu",
+          "JUG": "H4cker",
+          "MID": "Care",
+          "ADC": "Lwx",
+          "SUP": "QiuQiu"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "上中野打架",
+        "result": "",
+        "roster": {
+          "TOP": "YSKM",
+          "JUG": "GIDEON",
+          "MID": "Dove",
+          "ADC": "Ahn",
+          "SUP": "Wink"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "Xiaoxu",
+          "JUG": "Meteor",
+          "MID": "haichao",
+          "ADC": "Lpc",
+          "SUP": "Jinjiao"
+        }
+      },
+      {
+        "tag": "AL",
+        "tier": "资本新贵",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Zdz",
+          "JUG": "Xiaohao",
+          "MID": "pinz",
+          "ADC": "Betty",
+          "SUP": "SwordArT"
+        }
+      },
+      {
+        "tag": "TT",
+        "tier": "新军",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "HOYA",
+          "JUG": "Beichuan",
+          "MID": "ucal",
+          "ADC": "huanfeng",
+          "SUP": "yaoyao"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Hery",
+          "JUG": "Ning",
+          "MID": "Forge",
+          "ADC": "Doggo",
+          "SUP": "Baolan"
+        }
+      },
+      {
+        "tag": "RA",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Leyan",
+          "MID": "Strive",
+          "ADC": "Assum",
+          "SUP": "Southwind"
+        }
+      },
+      {
+        "tag": "NIP",
+        "tier": "资本新贵",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "Invincible",
+          "JUG": "shad0w",
+          "MID": "Dream",
+          "ADC": "Photic",
+          "SUP": "Zhuo"
+        }
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeus",
+          "JUG": "Oner",
+          "MID": "Faker",
+          "ADC": "Gumayusi",
+          "SUP": "Keria"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Doran",
+          "JUG": "Peanut",
+          "MID": "Chovy",
+          "ADC": "Peyz",
+          "SUP": "Delight"
+        }
+      },
+      {
+        "tag": "KT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiin",
+          "JUG": "Cuzz",
+          "MID": "Bdd",
+          "ADC": "Aiming",
+          "SUP": "Lehends"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "BrokenBlade",
+          "JUG": "Yike",
+          "MID": "Caps",
+          "ADC": "Hans sama",
+          "SUP": "Mikyx"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Oscarinin",
+          "JUG": "Razork",
+          "MID": "Humanoid",
+          "ADC": "Noah",
+          "SUP": "Trymbi"
+        }
+      },
+      {
+        "tag": "NRG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Dhokla",
+          "JUG": "Contractz",
+          "MID": "Palafox",
+          "ADC": "FBI",
+          "SUP": "IgNar"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Fudge",
+          "JUG": "Blaber",
+          "MID": "EMENES",
+          "ADC": "Berserker",
+          "SUP": "Zven"
+        }
+      },
+      {
+        "tag": "TL",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Summit",
+          "JUG": "Pyosik",
+          "MID": "APA",
+          "ADC": "Yeon",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "PSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Azhi",
+          "JUG": "JunJia",
+          "MID": "Maple",
+          "ADC": "Wako",
+          "SUP": "Woody"
+        }
+      },
+      {
+        "tag": "CFO",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rest",
+          "JUG": "Gemini",
+          "MID": "Mission",
+          "ADC": "Shunn",
+          "SUP": "Koala"
+        }
+      },
+      {
+        "tag": "GAM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiaya",
+          "JUG": "Levi",
+          "MID": "Kati",
+          "ADC": "Slayder",
+          "SUP": "Palette"
+        }
+      }
+    ],
+    "cast": [
+      "米勒",
+      "记得",
+      "泽元",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "鼓鼓",
+      "957",
+      "赵俊日",
+      "娃娃",
+      "马海威",
+      "小伞",
+      "毛毛",
+      "怀南",
+      "天舒",
+      "MacT",
+      "乘风儿",
+      "Mage",
+      "PYL"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航",
+      "夏安",
+      "松琪",
+      "宸宇",
+      "宝宝"
+    ]
+  },
+  "S14": {
+    "season": "S14",
+    "year": 2024,
+    "name": "2024 LPL",
+    "identity": "换线与潮虫",
+    "stages": [
+      "转会期",
+      "春季赛",
+      "夏季赛",
+      "MSI",
+      "EWC",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "14.1",
+        "dates": "2024-01",
+        "op": [
+          "卡莉丝塔",
+          "艾希",
+          "兰博",
+          "蝎子"
+        ],
+        "trap": [
+          "纯对线阵容"
+        ],
+        "meta": [
+          "换线",
+          "潮虫",
+          "团战"
+        ],
+        "bpPriority": [
+          "下路组合",
+          "上单优先级"
+        ]
+      },
+      {
+        "id": "14.10",
+        "dates": "2024-05",
+        "op": [
+          "卡莉丝塔",
+          "艾希",
+          "兰博",
+          "蝎子",
+          "小炮"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "换线",
+          "潮虫",
+          "团战"
+        ],
+        "bpPriority": [
+          "下路组合",
+          "上单优先级"
+        ]
+      },
+      {
+        "id": "14.18",
+        "dates": "2024-09",
+        "op": [
+          "卡莉丝塔",
+          "艾希",
+          "兰博",
+          "蝎子",
+          "小炮"
+        ],
+        "trap": [
+          "单核体系"
+        ],
+        "meta": [
+          "换线",
+          "潮虫",
+          "团战"
+        ],
+        "bpPriority": [
+          "下路组合",
+          "上单优先级"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "BLG",
+        "tier": "顶级豪门",
+        "style": "上中野/团战",
+        "result": "LPL 冠军",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "Xun",
+          "MID": "Knight",
+          "ADC": "Elk",
+          "SUP": "ON"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "LPL 亚军",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Tian",
+          "MID": "Creme",
+          "ADC": "JackeyLove",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "顶级豪门",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Kanavi",
+          "MID": "Yagao",
+          "ADC": "Ruler",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "WBG",
+        "tier": "资本新贵",
+        "style": "上中野/团战",
+        "result": "S14 四强",
+        "roster": {
+          "TOP": "Zdz",
+          "JUG": "Xiaohao",
+          "MID": "Xiaohu",
+          "ADC": "Light",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "资本新贵",
+        "style": "中下双核/团战",
+        "result": "S14 参赛",
+        "roster": {
+          "TOP": "Zika",
+          "JUG": "Weiwei",
+          "MID": "Scout",
+          "ADC": "GALA",
+          "SUP": "Hang"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "老牌俱乐部",
+        "style": "中下双核/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "Ale",
+          "JUG": "Jiejie",
+          "MID": "Fisher",
+          "ADC": "Leave",
+          "SUP": "Vampire"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Xiaofang",
+          "MID": "Angel",
+          "ADC": "Able",
+          "SUP": "ppgod"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "老牌豪门",
+        "style": "四保一/团战",
+        "result": "",
+        "roster": {
+          "TOP": "Breathe",
+          "JUG": "Wei",
+          "MID": "Tangyuan",
+          "ADC": "Lwx",
+          "SUP": "Ming"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "",
+        "roster": {
+          "TOP": "Wayward",
+          "JUG": "Heng",
+          "MID": "FoFo",
+          "ADC": "Stay",
+          "SUP": "Iwandy"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "老牌强队",
+        "style": "中野辅",
+        "result": "",
+        "roster": {
+          "TOP": "Xiaolaohu",
+          "JUG": "milkyway",
+          "MID": "Care",
+          "ADC": "deokdam",
+          "SUP": "Life"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "上中野打架",
+        "result": "",
+        "roster": {
+          "TOP": "YSKM",
+          "JUG": "Leyan",
+          "MID": "Cryin",
+          "ADC": "Ahn",
+          "SUP": "Wink"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "",
+        "roster": {
+          "TOP": "Burdol",
+          "JUG": "Meteor",
+          "MID": "haichao",
+          "ADC": "Kepler",
+          "SUP": "Jinjiao"
+        }
+      },
+      {
+        "tag": "AL",
+        "tier": "资本新贵",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Hery",
+          "JUG": "Croco",
+          "MID": "Shanks",
+          "ADC": "Hope",
+          "SUP": "Kael"
+        }
+      },
+      {
+        "tag": "TT",
+        "tier": "新军",
+        "style": "团战",
+        "result": "",
+        "roster": {
+          "TOP": "HOYA",
+          "JUG": "Beichuan",
+          "MID": "ucal",
+          "ADC": "1xn",
+          "SUP": "QiuQiu"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "",
+        "roster": {
+          "TOP": "Decade",
+          "JUG": "H4cker",
+          "MID": "Yuekai",
+          "ADC": "Doggo",
+          "SUP": "Jwei"
+        }
+      },
+      {
+        "tag": "RA",
+        "tier": "中游",
+        "style": "运营",
+        "result": "",
+        "roster": {
+          "TOP": "Xiaoxu",
+          "JUG": "naiyou",
+          "MID": "VicLa",
+          "ADC": "Assum",
+          "SUP": "Zorah"
+        }
+      },
+      {
+        "tag": "NIP",
+        "tier": "资本新贵",
+        "style": "上中野",
+        "result": "",
+        "roster": {
+          "TOP": "shanji",
+          "JUG": "Aki",
+          "MID": "Rookie",
+          "ADC": "Photic",
+          "SUP": "Zhuo"
+        }
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeus",
+          "JUG": "Oner",
+          "MID": "Faker",
+          "ADC": "Gumayusi",
+          "SUP": "Keria"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiin",
+          "JUG": "Canyon",
+          "MID": "Chovy",
+          "ADC": "Peyz",
+          "SUP": "Lehends"
+        }
+      },
+      {
+        "tag": "HLE",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Doran",
+          "JUG": "Peanut",
+          "MID": "Zeka",
+          "ADC": "Viper",
+          "SUP": "Delight"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "BrokenBlade",
+          "JUG": "Yike",
+          "MID": "Caps",
+          "ADC": "Hans sama",
+          "SUP": "Mikyx"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Oscarinin",
+          "JUG": "Razork",
+          "MID": "Humanoid",
+          "ADC": "Noah",
+          "SUP": "Jun"
+        }
+      },
+      {
+        "tag": "TL",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Impact",
+          "JUG": "UmTi",
+          "MID": "APA",
+          "ADC": "Yeon",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "FLY",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Bwipo",
+          "JUG": "Inspired",
+          "MID": "Quad",
+          "ADC": "Massu",
+          "SUP": "Busio"
+        }
+      },
+      {
+        "tag": "PSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Azhi",
+          "JUG": "JunJia",
+          "MID": "Maple",
+          "ADC": "Betty",
+          "SUP": "Woody"
+        }
+      },
+      {
+        "tag": "GAM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiaya",
+          "JUG": "Levi",
+          "MID": "Emo",
+          "ADC": "EasyLove",
+          "SUP": "Elio"
+        }
+      }
+    ],
+    "cast": [
+      "米勒",
+      "记得",
+      "泽元",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "鼓鼓",
+      "957",
+      "赵俊日",
+      "马海威",
+      "娃娃",
+      "小伞",
+      "毛毛",
+      "怀南",
+      "天舒",
+      "MacT",
+      "乘风儿",
+      "Mage",
+      "PYL"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航",
+      "泱泱",
+      "夏安",
+      "松琪",
+      "宸宇",
+      "宝宝",
+      "小悠"
+    ]
+  },
+  "S15": {
+    "season": "S15",
+    "year": 2025,
+    "name": "2025 LPL",
+    "identity": "全局BP元年",
+    "stages": [
+      "转会期",
+      "第一赛段",
+      "第二赛段",
+      "MSI",
+      "EWC",
+      "第三赛段",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "25.01",
+        "dates": "2025-01-09 ~ 2025-02-25",
+        "op": [
+          "兰博",
+          "斯卡纳",
+          "卡莉丝塔",
+          "艾希"
+        ],
+        "trap": [
+          "纯后期大核",
+          "慢节奏四保一"
+        ],
+        "meta": [
+          "换线开局",
+          "潮虫优先",
+          "下路强对线",
+          "前 15 分钟资源团"
+        ],
+        "bpPriority": [
+          "上单/打野摇摆",
+          "下路抢线权",
+          "中野辅联动"
+        ]
+      },
+      {
+        "id": "25.05",
+        "dates": "2025-03-05 ~ 2025-04-29",
+        "op": [
+          "阿萝拉",
+          "安蓓萨",
+          "韦鲁斯"
+        ],
+        "trap": [
+          "过度依赖单核",
+          "只会一套体系"
+        ],
+        "meta": [
+          "全局 BP 迫使英雄池扩张",
+          "多核阵容",
+          "中野辅节奏"
+        ],
+        "bpPriority": [
+          "一抢摇摆位",
+          "消耗对方英雄池",
+          "红蓝方策略"
+        ]
+      },
+      {
+        "id": "25.10",
+        "dates": "2025-05-14 ~ 2025-06-24",
+        "op": [
+          "阿狸",
+          "蔚",
+          "卡莎"
+        ],
+        "trap": [
+          "慢节奏运营",
+          "单线程打野"
+        ],
+        "meta": [
+          "前 15 分钟资源团",
+          "中野辅游走",
+          "下路工具人"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "下路组合",
+          "开团辅助"
+        ]
+      },
+      {
+        "id": "25.15",
+        "dates": "2025-07-09 ~ 2025-08-26",
+        "op": [
+          "永恩",
+          "瑟庄妮",
+          "洛"
+        ],
+        "trap": [
+          "英雄池浅的选手",
+          "只会绝活"
+        ],
+        "meta": [
+          "无畏征召",
+          "换线/反换线",
+          "厄塔汗争夺",
+          "多位置摇摆"
+        ],
+        "bpPriority": [
+          "英雄池深度",
+          "多位置摇摆",
+          "系列赛体能"
+        ]
+      },
+      {
+        "id": "25.20",
+        "dates": "2025-09-10 ~ 2025-11-09",
+        "op": [
+          "T1 偏好体系",
+          "版本强势中野",
+          "功能型下路"
+        ],
+        "trap": [
+          "旧版本答案",
+          "单套阵容"
+        ],
+        "meta": [
+          "BO5 全局 BP",
+          "资源置换",
+          "视野战",
+          "边线压力"
+        ],
+        "bpPriority": [
+          "系列赛英雄池",
+          "红蓝方策略",
+          "选手绝活保留"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "BLG",
+        "tier": "顶级豪门",
+        "style": "上中野节奏/对线压制",
+        "result": "LPL 冠军/S 赛争冠",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "Wei",
+          "MID": "Knight",
+          "ADC": "Elk",
+          "SUP": "ON"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "中野节奏/下路输出",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "369",
+          "JUG": "Kanavi",
+          "MID": "Creme",
+          "ADC": "JackeyLove",
+          "SUP": "Crisp"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "资本新贵",
+        "style": "中下双核/运营",
+        "result": "LPL 季后赛",
+        "roster": {
+          "TOP": "Ale",
+          "JUG": "Xun",
+          "MID": "Scout",
+          "ADC": "Peyz",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "WBG",
+        "tier": "季后赛常客",
+        "style": "运营/团战",
+        "result": "LPL 季后赛",
+        "roster": {
+          "TOP": "Breathe",
+          "JUG": "Tian",
+          "MID": "Xiaohu",
+          "ADC": "Light",
+          "SUP": "Hang"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "全神班/团战",
+        "result": "LPL 前列",
+        "roster": {
+          "TOP": "TheShy",
+          "JUG": "Jiejie",
+          "MID": "Rookie",
+          "ADC": "GALA",
+          "SUP": "Meiko"
+        }
+      },
+      {
+        "tag": "AL",
+        "tier": "资本新贵",
+        "style": "上半区/团战",
+        "result": "LPL 冠军争夺",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Tarzan",
+          "MID": "Shanks",
+          "ADC": "Hope",
+          "SUP": "Kael"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "资本新贵",
+        "style": "中野辅",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "Zika",
+          "JUG": "Weiwei",
+          "MID": "haichao",
+          "ADC": "Photic",
+          "SUP": "Zhuo"
+        }
+      },
+      {
+        "tag": "NIP",
+        "tier": "资本新贵",
+        "style": "上中野",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "shanji",
+          "JUG": "Aki",
+          "MID": "Doinb",
+          "ADC": "Leave",
+          "SUP": "ppgod"
+        }
+      },
+      {
+        "tag": "TT",
+        "tier": "新军",
+        "style": "团战",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "HOYA",
+          "JUG": "Beichuan",
+          "MID": "SeTab",
+          "ADC": "1xn",
+          "SUP": "Feather"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "老牌豪门",
+        "style": "运营/中野",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "Zdz",
+          "JUG": "Xiaohao",
+          "MID": "Angel",
+          "ADC": "Assum",
+          "SUP": "Wink"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "sasi",
+          "JUG": "Climber",
+          "MID": "xqw",
+          "ADC": "Shaoye",
+          "SUP": "Ycx"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Tianzhen",
+          "MID": "Karis",
+          "ADC": "Taeyoon",
+          "SUP": "Vampire"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "Hery",
+          "JUG": "Heng",
+          "MID": "Linfeng",
+          "ADC": "Starry",
+          "SUP": "Moham"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "LPL 下游",
+        "roster": {
+          "TOP": "1Jiang",
+          "JUG": "Junhao",
+          "MID": "Saber",
+          "ADC": "Wako",
+          "SUP": "Rosielove"
+        }
+      },
+      {
+        "tag": "FPX",
+        "tier": "老牌强队",
+        "style": "中野辅",
+        "result": "LPL 下游",
+        "roster": {
+          "TOP": "sheer",
+          "JUG": "sorrow",
+          "MID": "Care",
+          "ADC": "bat",
+          "SUP": "Jwei"
+        }
+      },
+      {
+        "tag": "RNG",
+        "tier": "老牌豪门",
+        "style": "四保一/团战",
+        "result": "LPL 下游",
+        "roster": null
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Doran",
+          "JUG": "Oner",
+          "MID": "Faker",
+          "ADC": "Gumayusi",
+          "SUP": "Keria"
+        }
+      },
+      {
+        "tag": "Gen.G",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiin",
+          "JUG": "Canyon",
+          "MID": "Chovy",
+          "ADC": "Ruler",
+          "SUP": "Duro"
+        }
+      },
+      {
+        "tag": "HLE",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeus",
+          "JUG": "Peanut",
+          "MID": "Zeka",
+          "ADC": "Viper",
+          "SUP": "Delight"
+        }
+      },
+      {
+        "tag": "KT",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "PerfecT",
+          "JUG": "Cuzz",
+          "MID": "Bdd",
+          "ADC": "deokdam",
+          "SUP": "Peter"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "BrokenBlade",
+          "JUG": "SkewMond",
+          "MID": "Caps",
+          "ADC": "Hans sama",
+          "SUP": "Labrov"
+        }
+      },
+      {
+        "tag": "FNC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Oscarinin",
+          "JUG": "Razork",
+          "MID": "Poby",
+          "ADC": "Upset",
+          "SUP": "Mikyx"
+        }
+      },
+      {
+        "tag": "MKOI",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Myrwn",
+          "JUG": "Elyoya",
+          "MID": "Fresskowy",
+          "ADC": "Supa",
+          "SUP": "Alvaro"
+        }
+      },
+      {
+        "tag": "FLY",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Bwipo",
+          "JUG": "Inspired",
+          "MID": "Quad",
+          "ADC": "Massu",
+          "SUP": "Busio"
+        }
+      },
+      {
+        "tag": "PSG",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Azhi",
+          "JUG": "Karsa",
+          "MID": "Maple",
+          "ADC": "Betty",
+          "SUP": "Woody"
+        }
+      },
+      {
+        "tag": "CFO",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rest",
+          "JUG": "JunJia",
+          "MID": "HongQ",
+          "ADC": "Doggo",
+          "SUP": "Kaiwing"
+        }
+      },
+      {
+        "tag": "GAM",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiaya",
+          "JUG": "Levi",
+          "MID": "Emo",
+          "ADC": "Easylove",
+          "SUP": "Elio"
+        }
+      }
+    ],
+    "cast": [
+      "米勒",
+      "记得",
+      "泽元",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "鼓鼓",
+      "957",
+      "赵俊日",
+      "马海威",
+      "娃娃",
+      "小伞",
+      "毛毛",
+      "怀南",
+      "天舒",
+      "MacT",
+      "乘风儿",
+      "Mage",
+      "PYL"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航",
+      "泱泱",
+      "夏安",
+      "松琪",
+      "宸宇",
+      "宝宝",
+      "小悠"
+    ]
+  },
+  "S16": {
+    "season": "S16",
+    "year": 2026,
+    "name": "2026 LPL",
+    "identity": "LPL 破咒之年",
+    "stages": [
+      "转会期",
+      "第一赛段",
+      "第二赛段",
+      "MSI",
+      "EWC",
+      "第三赛段",
+      "全球总决赛"
+    ],
+    "patches": [
+      {
+        "id": "26.01",
+        "dates": "2026-01-08 ~ 2026-02-24",
+        "op": [
+          "兰博",
+          "蔚",
+          "卡莉丝塔",
+          "阿萝拉"
+        ],
+        "trap": [
+          "纯后期单核",
+          "旧版本答案"
+        ],
+        "meta": [
+          "换线开局",
+          "潮虫优先",
+          "中野辅联动"
+        ],
+        "bpPriority": [
+          "上野摇摆",
+          "下路抢线权",
+          "英雄池深度"
+        ]
+      },
+      {
+        "id": "26.05",
+        "dates": "2026-03-04 ~ 2026-04-28",
+        "op": [
+          "安蓓萨",
+          "韦鲁斯",
+          "阿狸"
+        ],
+        "trap": [
+          "单套阵容",
+          "过度依赖绝活"
+        ],
+        "meta": [
+          "多核阵容",
+          "资源置换",
+          "边线压力"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "红蓝方策略"
+        ]
+      },
+      {
+        "id": "26.10",
+        "dates": "2026-05-13 ~ 2026-06-23",
+        "op": [
+          "卡莎",
+          "洛",
+          "永恩"
+        ],
+        "trap": [
+          "慢节奏运营"
+        ],
+        "meta": [
+          "前 15 分钟资源团",
+          "中野辅游走",
+          "下路工具人"
+        ],
+        "bpPriority": [
+          "中野优先级",
+          "开团辅助"
+        ]
+      },
+      {
+        "id": "26.15",
+        "dates": "2026-07-08 ~ 2026-08-25",
+        "op": [
+          "猪妹",
+          "岩雀",
+          "艾希"
+        ],
+        "trap": [
+          "英雄池浅",
+          "只会一套体系"
+        ],
+        "meta": [
+          "无畏征召",
+          "换线/反换线",
+          "厄塔汗争夺"
+        ],
+        "bpPriority": [
+          "英雄池深度",
+          "多位置摇摆",
+          "系列赛体能"
+        ]
+      },
+      {
+        "id": "26.20",
+        "dates": "2026-09-09 ~ 2026-11-08",
+        "op": [
+          "版本强势中野",
+          "功能型下路"
+        ],
+        "trap": [
+          "旧版本答案",
+          "单套阵容"
+        ],
+        "meta": [
+          "BO5 全局 BP",
+          "资源置换",
+          "视野战"
+        ],
+        "bpPriority": [
+          "系列赛英雄池",
+          "红蓝方策略",
+          "选手绝活保留"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "tag": "BLG",
+        "tier": "顶级豪门",
+        "style": "上中野节奏/对线压制",
+        "result": "FST 2026 冠军、LPL 第一/第二赛段冠军、S16 世界冠军",
+        "roster": {
+          "TOP": "Bin",
+          "JUG": "Xun",
+          "MID": "Knight",
+          "ADC": "Viper",
+          "SUP": "ON"
+        }
+      },
+      {
+        "tag": "AL",
+        "tier": "顶级豪门",
+        "style": "上半区/团战",
+        "result": "LPL 第三赛段冠军（3-1 BLG）、S16 一号种子、瑞士轮 0-3",
+        "roster": {
+          "TOP": "Flandre",
+          "JUG": "Tarzan",
+          "MID": "Shanks",
+          "ADC": "Hope",
+          "SUP": "Kael"
+        }
+      },
+      {
+        "tag": "TES",
+        "tier": "顶级豪门",
+        "style": "中野节奏/下路输出",
+        "result": "S16 三号种子、八强",
+        "roster": {
+          "TOP": "369",
+          "JUG": "naiyou",
+          "MID": "Creme",
+          "ADC": "JiaQi",
+          "SUP": "fengyue"
+        }
+      },
+      {
+        "tag": "IG",
+        "tier": "老牌豪门",
+        "style": "上中野/团战",
+        "result": "S16 四号种子、四强（0-3 GEN）",
+        "roster": {
+          "TOP": "Soboro",
+          "JUG": "Wei",
+          "MID": "Rookie",
+          "ADC": "Photic",
+          "SUP": "Jwei"
+        }
+      },
+      {
+        "tag": "JDG",
+        "tier": "资本新贵",
+        "style": "中下双核/运营",
+        "result": "LPL 第一赛段亚军（1-3 BLG）",
+        "roster": {
+          "TOP": "Xiaoxu",
+          "JUG": "JunJia",
+          "MID": "HongQ",
+          "ADC": "GALA",
+          "SUP": "Vampire"
+        }
+      },
+      {
+        "tag": "WBG",
+        "tier": "季后赛常客",
+        "style": "运营/团战",
+        "result": "LPL 季后赛",
+        "roster": {
+          "TOP": "Zika",
+          "JUG": "Jiejie",
+          "MID": "Xiaohu",
+          "ADC": "Elk",
+          "SUP": "Erha"
+        }
+      },
+      {
+        "tag": "LNG",
+        "tier": "资本新贵",
+        "style": "中野辅",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "sheer",
+          "JUG": "Croco",
+          "MID": "BuLLDoG",
+          "ADC": "1xn",
+          "SUP": "MISSING"
+        }
+      },
+      {
+        "tag": "NIP",
+        "tier": "资本新贵",
+        "style": "上中野",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "HOYA",
+          "JUG": "Guwon",
+          "MID": "Care",
+          "ADC": "Assum",
+          "SUP": "Zhuo"
+        }
+      },
+      {
+        "tag": "TT",
+        "tier": "新军",
+        "style": "团战",
+        "result": "LPL 中游",
+        "roster": {
+          "TOP": "Keshi",
+          "JUG": "Junhao",
+          "MID": "Heru",
+          "ADC": "Ryan3",
+          "SUP": "Feather"
+        }
+      },
+      {
+        "tag": "EDG",
+        "tier": "老牌豪门",
+        "style": "运营/中野",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "Zdz",
+          "JUG": "Xiaohao",
+          "MID": "Angel",
+          "ADC": "Leave",
+          "SUP": "Parukia"
+        }
+      },
+      {
+        "tag": "LGD",
+        "tier": "老牌俱乐部",
+        "style": "中下双核",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "sasi",
+          "JUG": "Heng",
+          "MID": "Tangyuan",
+          "ADC": "Shaoye",
+          "SUP": "ycx"
+        }
+      },
+      {
+        "tag": "WE",
+        "tier": "老牌俱乐部",
+        "style": "团战/运营",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "Cube",
+          "JUG": "Monki",
+          "MID": "Karis",
+          "ADC": "About",
+          "SUP": "Yaoyao"
+        }
+      },
+      {
+        "tag": "OMG",
+        "tier": "老牌豪门",
+        "style": "打架/前期节奏",
+        "result": "LPL 中下游",
+        "roster": {
+          "TOP": "Hery",
+          "JUG": "Juhan",
+          "MID": "haichao",
+          "ADC": "Starry",
+          "SUP": "Moham"
+        }
+      },
+      {
+        "tag": "UP",
+        "tier": "新军",
+        "style": "稳健",
+        "result": "LPL 下游",
+        "roster": {
+          "TOP": "Liangchen",
+          "JUG": "Grizzly",
+          "MID": "Saber",
+          "ADC": "Hena",
+          "SUP": "Xiaoxia"
+        }
+      },
+      {
+        "tag": "GEN",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kiin",
+          "JUG": "Canyon",
+          "MID": "Chovy",
+          "ADC": "Ruler",
+          "SUP": "Duro"
+        }
+      },
+      {
+        "tag": "HLE",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zeus",
+          "JUG": "Kanavi",
+          "MID": "Zeka",
+          "ADC": "Gumayusi",
+          "SUP": "Delight"
+        }
+      },
+      {
+        "tag": "T1",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Doran",
+          "JUG": "Oner",
+          "MID": "Faker",
+          "ADC": "Peyz",
+          "SUP": "Keria"
+        }
+      },
+      {
+        "tag": "DK",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Siwoo",
+          "JUG": "Lucid",
+          "MID": "ShowMaker",
+          "ADC": "Smash",
+          "SUP": "Career"
+        }
+      },
+      {
+        "tag": "G2",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "BrokenBlade",
+          "JUG": "SkewMond",
+          "MID": "Caps",
+          "ADC": "Hans sama",
+          "SUP": "Labrov"
+        }
+      },
+      {
+        "tag": "KC",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Canna",
+          "JUG": "Yike",
+          "MID": "kyeahoo",
+          "ADC": "Caliste",
+          "SUP": "Busio"
+        }
+      },
+      {
+        "tag": "MKOI",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Myrwn",
+          "JUG": "Elyoya",
+          "MID": "Jojopyun",
+          "ADC": "Supa",
+          "SUP": "Alvaro"
+        }
+      },
+      {
+        "tag": "LYON",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Dhokla",
+          "JUG": "Inspired",
+          "MID": "Saint",
+          "ADC": "Berserker",
+          "SUP": "Isles"
+        }
+      },
+      {
+        "tag": "TL",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Morgan",
+          "JUG": "Josedeodo",
+          "MID": "Quid",
+          "ADC": "Yeon",
+          "SUP": "CoreJJ"
+        }
+      },
+      {
+        "tag": "C9",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Thanatos",
+          "JUG": "Blaber",
+          "MID": "Loki",
+          "ADC": "Tactical",
+          "SUP": "Vulcan"
+        }
+      },
+      {
+        "tag": "TSW",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Pun",
+          "JUG": "Hizto",
+          "MID": "Dire",
+          "ADC": "Eddie",
+          "SUP": "Bie"
+        }
+      },
+      {
+        "tag": "CFO",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Rest",
+          "JUG": "Shad0w",
+          "MID": "POUT",
+          "ADC": "Doggo",
+          "SUP": "Kino"
+        }
+      },
+      {
+        "tag": "MVK",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Kratos",
+          "JUG": "Gury",
+          "MID": "Chika",
+          "ADC": "Harky",
+          "SUP": "SiuLoong"
+        }
+      },
+      {
+        "tag": "LOS",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Zest",
+          "JUG": "Curse",
+          "MID": "Feisty",
+          "ADC": "Duduhh",
+          "SUP": "Ackerman"
+        }
+      },
+      {
+        "tag": "FURIA",
+        "tier": "顶级豪门",
+        "style": "海外赛区劲旅",
+        "result": "国际赛强队",
+        "roster": {
+          "TOP": "Guigo",
+          "JUG": "Tatu",
+          "MID": "Tutsz",
+          "ADC": "Ayu",
+          "SUP": "Jojo"
+        }
+      }
+    ],
+    "cast": [
+      "米勒",
+      "记得",
+      "泽元",
+      "瞳夕",
+      "Rita",
+      "王多多",
+      "鼓鼓",
+      "957",
+      "张博恒",
+      "赵俊日",
+      "马海威",
+      "娃娃",
+      "小伞",
+      "毛毛",
+      "怀南",
+      "天舒",
+      "MacT",
+      "乘风儿",
+      "Mage",
+      "PYL"
+    ],
+    "hosts": [
+      "余霜",
+      "希然",
+      "小钰",
+      "骆歆",
+      "刘航",
+      "泱泱",
+      "夏安",
+      "松琪",
+      "宸宇",
+      "宝宝",
+      "小悠"
+    ]
+  }
+}

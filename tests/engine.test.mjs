@@ -1,0 +1,520 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { resolveSeasonMechanics, buildRosterStats, ROLES } from '../engine/match_rules.js';
+import { createBpState, applyBpAction, undoBpAction, swapPickRoles, pickAiBpMove, canSelectChampion } from '../engine/bp_engine.js';
+import { createSimState, stepSimNode, getProficiencyFactor } from '../engine/sim_engine.js';
+import { compileBpDirective, compileMatchDirective, buildMvuSyncPatch } from '../engine/report_compiler.js';
+import { getDefaultLoadout } from '../engine/loadout_data.js';
+import { computePlayerItems, detectTeamCombos, evaluateTeamTacticalBonus, resolveBuildProfile, ITEM_BUILDS } from '../engine/tactics_engine.js';
+import { parseLiveRosterOverrides, parseHeroProficiencyMap } from '../ui/st_bridge.js';
+import { buildLiveDbIndex, resolvePlayerSeasonProfile, filterProfileByDivergence, buildAiContextInjection, pickDailyBroadcastTeam, evaluateCareerEventTimer } from '../engine/live_db.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const champions = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/champions.json'), 'utf8'));
+const seasons = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/seasons.json'), 'utf8'));
+const championsById = Object.fromEntries(champions.map((c) => [c.id, c]));
+
+test('S1-S16 赛季机制开关精确到日期（含 S15/S16 厄塔汗边界）', () => {
+  const s6 = resolveSeasonMechanics('S6', '2016-08-01');
+  assert.equal(s6.banCountPerTeam, 3);
+  assert.equal(s6.hasPlates, false);
+  assert.equal(s6.hasGrubs, false);
+  assert.equal(s6.hasAtakhan, false);
+
+  const s15 = resolveSeasonMechanics('S15', '2025-05-10');
+  assert.equal(s15.banCountPerTeam, 5);
+  assert.equal(s15.fearlessDefault, true);
+  assert.equal(s15.hasGrubs, true);
+  assert.equal(s15.hasAtakhan, true);
+
+  const s16 = resolveSeasonMechanics('S16', '2026-01-08');
+  assert.equal(s16.banCountPerTeam, 5);
+  assert.equal(s16.hasAtakhan, false);
+  assert.equal(s16.hasRoleQuests, true);
+});
+
+test('5-Ban BP 完整流程、撤销、换位与全局无畏征召锁定', () => {
+  const lockedFromGame1 = ['Aatrox', 'Ahri', 'LeeSin'];
+  const bp = createBpState({
+    banCountPerTeam: 5,
+    fearless: true,
+    fearlessUsedIds: lockedFromGame1,
+    userSide: 'BLUE',
+  });
+
+  assert.equal(canSelectChampion(bp, 'Aatrox'), false);
+  const blocked = applyBpAction(bp, 'Aatrox', championsById);
+  assert.equal(blocked.ok, false);
+
+  // Run 20 steps via AI move picker
+  let steps = 0;
+  while (!bp.finished) {
+    const move = pickAiBpMove(bp, champions);
+    assert.ok(move, 'AI must pick a valid champion');
+    const res = applyBpAction(bp, move, championsById);
+    assert.equal(res.ok, true);
+    steps++;
+  }
+  assert.equal(steps, 20);
+  assert.equal(bp.bans.BLUE.filter(Boolean).length, 5);
+  assert.equal(bp.bans.RED.filter(Boolean).length, 5);
+  assert.equal(bp.picks.BLUE.filter((s) => s.champId).length, 5);
+  assert.equal(bp.picks.RED.filter((s) => s.champId).length, 5);
+
+  // Undo & redo
+  assert.equal(undoBpAction(bp), true);
+  assert.equal(bp.finished, false);
+  const lastMove = pickAiBpMove(bp, champions);
+  assert.equal(applyBpAction(bp, lastMove, championsById).ok, true);
+  assert.equal(bp.finished, true);
+
+  // Swap roles
+  const beforeTop = bp.picks.BLUE[0].champId;
+  const beforeMid = bp.picks.BLUE[2].champId;
+  assert.equal(swapPickRoles(bp, 'BLUE', 'TOP', 'MID'), true);
+  assert.equal(bp.picks.BLUE[0].champId, beforeMid);
+  assert.equal(bp.picks.BLUE[2].champId, beforeTop);
+});
+
+test('局内半自动 6 节点模拟：KDA/经济/资源/版本机制 100% 数学自洽', () => {
+  const mech = resolveSeasonMechanics('S16', '2026-03-15');
+  const bp = createBpState({ banCountPerTeam: 5, fearless: true, userSide: 'BLUE' });
+  while (!bp.finished) {
+    applyBpAction(bp, pickAiBpMove(bp, champions), championsById);
+  }
+
+  const mkPlayers = (slots, tier, isBlue) =>
+    slots.map((s, idx) => ({
+      role: s.role,
+      ign: isBlue ? ['Bin', 'Wei', 'Knight', 'Elk', 'ON'][idx] : ['369', 'Kanavi', 'Creme', 'JackeyLove', 'Crisp'][idx],
+      isProtagonist: isBlue && s.role === 'MID',
+      champId: s.champId,
+      champName: championsById[s.champId]?.name || s.champId,
+      champArchetype: championsById[s.champId]?.archetype || 'balanced',
+      ability: buildRosterStats(tier, s.role),
+      proficiency: 92,
+      condition: 95,
+    }));
+
+  const sim = createSimState({
+    matchMeta: { tournament: 'LPL 第一赛段', round: '第 1 局', bo: 'BO3', blueTag: 'BLG', redTag: 'TES' },
+    mechanics: mech,
+    bluePlayers: mkPlayers(bp.picks.BLUE, '顶级豪门', true),
+    redPlayers: mkPlayers(bp.picks.RED, '顶级豪门', false),
+    userSide: 'BLUE',
+    userRole: 'MID',
+    seed: 20260315,
+  });
+
+  while (!sim.finished) {
+    const curNode = sim.nodes[sim.nodeIndex];
+    const res = stepSimNode(sim, curNode.choices[0].id);
+    assert.equal(res.ok, true);
+  }
+
+  // Zero-contradiction invariants
+  const b = sim.teams.BLUE;
+  const r = sim.teams.RED;
+  assert.equal(b.kills, b.players.reduce((s, p) => s + p.k, 0), 'Blue kills === sum of player K');
+  assert.equal(b.kills, r.players.reduce((s, p) => s + p.d, 0), 'Blue kills === sum of Red D');
+  assert.equal(r.kills, r.players.reduce((s, p) => s + p.k, 0), 'Red kills === sum of player K');
+  assert.equal(r.kills, b.players.reduce((s, p) => s + p.d, 0), 'Red kills === sum of Blue D');
+  assert.equal(b.gold, b.players.reduce((s, p) => s + p.gold, 0), 'Blue gold === sum of player gold');
+  assert.equal(r.gold, r.players.reduce((s, p) => s + p.gold, 0), 'Red gold === sum of player gold');
+  assert.equal(b.atakhan, 0, 'S16 must have 0 Atakhan');
+  assert.equal(r.atakhan, 0, 'S16 must have 0 Atakhan');
+  assert.ok(sim.mvp && sim.mvp.side === sim.winner, 'MVP must belong to winning team');
+
+  // Verify team-prefixed full names & animation banner
+  assert.equal(b.players[0].fullName, 'BLG Bin');
+  assert.equal(r.players[3].fullName, 'TES JackeyLove');
+  assert.ok(sim.lastBanner && sim.lastBanner.headline.length > 0, 'Must emit decision feedback banner');
+
+  // Two-turn directive compilation (Turn 1: BP + hard-stop; Turn 2: Match result)
+  const loadouts = { BLUE: {}, RED: {} };
+  for (const role of ROLES) {
+    loadouts.BLUE[role] = getDefaultLoadout(role, 'balanced', 16);
+    loadouts.RED[role] = getDefaultLoadout(role, 'balanced', 16);
+  }
+  const bpDir = compileBpDirective({
+    bp,
+    loadouts,
+    matchMeta: { tournament: 'LPL 第一赛段', round: '第 1 局', bo: 'BO3', blueTag: 'BLG', redTag: 'TES' },
+    mechanics: mech,
+    championsById,
+    seasonInfo: seasons.S16,
+  });
+  assert.ok(bpDir.includes('[前端 BP 战报 · 唯一事实源]'));
+  assert.ok(bpDir.includes('强制停笔门禁'));
+  assert.ok(bpDir.includes('主系'));
+  assert.equal(sim.mapAsset.file, 'rift_map_2.jpg', 'S16 must use modern v923 Rift map');
+
+  const directive = compileMatchDirective({ sim, bp, championsById, seasonInfo: seasons.S16, extraNote: '赛后安排握手环节' });
+  assert.ok(directive.includes('[前端比赛战报 · 唯一事实源]'));
+  assert.ok(directive.includes('BLG Bin'));
+  assert.ok(directive.includes('无厄塔汗'));
+  assert.ok(directive.includes('赛后安排握手环节'));
+
+  const patch = buildMvuSyncPatch(sim);
+  assert.ok(typeof patch.deltas.体能 === 'number');
+  assert.ok(patch.matchSnapshot.MVP.length > 0);
+});
+
+test('V6.0 全要素数值联动：版本 OP、经典羁绊、符文/召唤师技能与实时出装', () => {
+  const team = {
+    players: [
+      { role: 'TOP', champId: 'Aatrox', champArchetype: 'bruiser', gold: 9200 },
+      { role: 'JUG', champId: 'Vi', champArchetype: 'engage', gold: 8400 },
+      { role: 'MID', champId: 'Orianna', champArchetype: 'balanced', gold: 9600 },
+      { role: 'ADC', champId: 'Xayah', champArchetype: 'hypercarry', gold: 10500 },
+      { role: 'SUP', champId: 'Rakan', champArchetype: 'engage', gold: 5200 },
+    ],
+  };
+
+  // 检测霞洛双飞 + 经典带球进场双羁绊
+  const combos = detectTeamCombos(team.players);
+  assert.ok(combos.some((c) => c.id === 'xayah_rakan'), 'Must detect 霞洛双飞');
+  assert.ok(combos.some((c) => c.id === 'ball_delivery'), 'Must detect 经典带球进场');
+
+  // 实时经济自动出装
+  const adcItems = computePlayerItems(team.players[3]);
+  assert.ok(adcItems.length >= 3, '10.5k gold ADC should have boots + 2+ completed items');
+
+  // 综合战术加分（带惩戒 + 双 TP + 持续团战符文）
+  const loadouts = {
+    TOP: { spellD: 'Flash', spellF: 'Teleport', keystoneId: 'Conqueror' },
+    JUG: { spellD: 'Flash', spellF: 'Smite', keystoneId: 'Conqueror' },
+    MID: { spellD: 'Flash', spellF: 'Teleport', keystoneId: 'PhaseRush' },
+    ADC: { spellD: 'Flash', spellF: 'Barrier', keystoneId: 'LethalTempo' },
+    SUP: { spellD: 'Flash', spellF: 'Ignite', keystoneId: 'Aftershock' },
+  };
+  const evalRes = evaluateTeamTacticalBonus({
+    team,
+    nodeIndex: 3,
+    choiceId: 'FORCE_BARON',
+    opChampIds: ['Orianna', 'Vi'],
+    loadouts,
+  });
+  assert.ok(evalRes.bonus > 10, 'Full combo + OP + engage + items should give strong tactical bonus');
+  assert.ok(evalRes.tags.some((t) => t.includes('霞洛双飞')));
+});
+
+test('全 172 英雄出装流派校验：法刺/物理刺客/法师/软硬辅绝不串装', () => {
+  // 1. 妖姬、阿卡丽、小鱼人必须走纯 AP 法刺出装，不能出幽梦/星蚀/无尽等 AD 装
+  for (const apAssassinId of ['Leblanc', 'Akali', 'Fizz', 'Ahri', 'Katarina', 'Ekko']) {
+    const profile = resolveBuildProfile({ champId: apAssassinId, role: 'MID', champArchetype: 'assassin' });
+    assert.equal(profile, 'ap_assassin', `${apAssassinId} must be ap_assassin`);
+    const items = computePlayerItems({ champId: apAssassinId, role: 'MID', champArchetype: 'assassin', gold: 14500 });
+    assert.ok(items.some((x) => x.name === '卢登的伙伴' || x.name === '影焰'), `${apAssassinId} must build AP items`);
+    assert.ok(!items.some((x) => ['幽梦之灵', '星蚀', '无尽之刃', '三相之力'].includes(x.name)), `${apAssassinId} must NOT build AD items`);
+  }
+
+  // 2. 劫、泰隆、奇亚娜、杰斯必须走 AD 穿甲刺客，不能出法穿鞋/中娅
+  for (const adAssassinId of ['Zed', 'Talon', 'Qiyana', 'Jayce']) {
+    const profile = resolveBuildProfile({ champId: adAssassinId, role: 'MID', champArchetype: 'assassin' });
+    assert.equal(profile, 'ad_assassin', `${adAssassinId} must be ad_assassin`);
+    const items = computePlayerItems({ champId: adAssassinId, role: 'MID', champArchetype: 'assassin', gold: 14500 });
+    assert.ok(items.some((x) => x.name === '幽梦之灵'), `${adAssassinId} must build Youmuu`);
+    assert.ok(!items.some((x) => ['法师之靴', '中娅沙漏', '卢登的伙伴'].includes(x.name)), `${adAssassinId} must NOT build AP items`);
+  }
+
+  // 3. 沙皇、维克托、兰博、格温不能出暴击/AD战士装
+  assert.equal(resolveBuildProfile({ champId: 'Azir', role: 'MID', champArchetype: 'hypercarry' }), 'ap_mage');
+  assert.equal(resolveBuildProfile({ champId: 'Rumble', role: 'TOP', champArchetype: 'balanced' }), 'ap_bruiser');
+
+  // 4. 硬辅与软辅走辅助低价出装（且包含出门装/散件/真眼/药水，严格不超过 6 格）
+  const leonaItems = computePlayerItems({ champId: 'Leona', role: 'SUP', champArchetype: 'engage', gold: 7600 });
+  assert.equal(leonaItems.filter((x) => x.isCompleted).length, 3, '7.6k gold Leona should have 3 completed items');
+  assert.ok(leonaItems.length <= 6 && leonaItems.length >= 4, 'Leona should fill leftover slots with starter/components/wards up to 6');
+  const startItems = computePlayerItems({ champId: 'Leblanc', role: 'MID', champArchetype: 'assassin', gold: 500 });
+  assert.ok(startItems.some((x) => x.name === '多兰之戒') && startItems.some((x) => x.name === '生命药水'), '500g MID should start with Doran Ring + Health Potion');
+  const earlyItems = computePlayerItems({ champId: 'Leblanc', role: 'MID', champArchetype: 'assassin', gold: 2400 });
+  assert.ok(earlyItems.some((x) => x.kind === 'component'), '2.4k gold MID should show components (e.g. Lost Chapter / Boots)');
+  assert.equal(resolveBuildProfile({ champId: 'Lulu', role: 'SUP', champArchetype: 'balanced' }), 'support_enchanter');
+
+  // 5. 全 172 名英雄均显式覆盖且落入合法装备池，且第一件必须为核心大件而非鞋子
+  const tacticsSrc = fs.readFileSync(path.join(__dirname, '../engine/tactics_engine.js'), 'utf8');
+  const unmapped = champions.filter((c) => !tacticsSrc.includes(`'${c.id}'`));
+  assert.deepEqual(unmapped.map((c) => c.id), [], 'All 172 champions must be explicitly mapped in tactics_engine.js');
+  for (const [profileName, list] of Object.entries(ITEM_BUILDS)) {
+    assert.ok(!list[0].name.includes('靴') && !list[0].name.includes('胫甲'), `${profileName} first item must be a core item, not boots`);
+  }
+  for (const c of champions) {
+    const profile = resolveBuildProfile({ champId: c.id, role: c.roles[0] || 'MID', champArchetype: c.archetype });
+    assert.ok(ITEM_BUILDS[profile], `${c.id} resolved to valid build profile ${profile}`);
+  }
+
+  // 6. 中单选择「强压换血寻单杀」1v1 必须匹配对位中单且镜头在中路，绝不会变成跟打野单挑
+  const mech = resolveSeasonMechanics('S15', '2025-03-15');
+  const mkTeam = (tag) =>
+    ROLES.map((r, i) => ({
+      role: r,
+      ign: `${tag}_${r}`,
+      fullName: `${tag} ${r}`,
+      ovr: 88,
+      condition: 88,
+      proficiency: 90,
+      isProtagonist: tag === 'BLG' && r === 'MID',
+      champId: ['Gnar', 'Vi', 'Leblanc', 'Ashe', 'Leona'][i],
+      champName: ['纳尔', '蔚', '乐芙兰', '艾希', '蕾欧娜'][i],
+      champIcon: '',
+      champArchetype: ['bruiser', 'engage', 'assassin', 'hypercarry', 'engage'][i],
+    }));
+  const sim1v1 = createSimState({
+    matchMeta: { blueTag: 'BLG', redTag: 'TES' },
+    mechanics: mech,
+    bluePlayers: mkTeam('BLG'),
+    redPlayers: mkTeam('TES'),
+    userSide: 'BLUE',
+    userRole: 'MID',
+    seed: 12345,
+  });
+  const stepRes = stepSimNode(sim1v1, 'AGGRESSIVE_LANE');
+  assert.equal(stepRes.ok, true);
+  assert.equal(stepRes.skirmish.fighters.length, 2, '1v1 must have exactly 2 fighters');
+  assert.ok(stepRes.skirmish.fighters.every((f) => f.role === 'MID'), '1v1 MID lane trade must be MID vs MID');
+  assert.ok(stepRes.skirmish.areaLabel.includes('中路'), '1v1 MID lane trade must focus on mid lane');
+
+  // 7. 跨时代装备防穿越校验（S5经典 / S9老商城 / S12神话 / S15现代）
+  const s5MidEarly = computePlayerItems({ champId: 'Orianna', role: 'MID', gold: 2400 }, 5);
+  assert.ok(s5MidEarly.every((x) => x.icon.includes('/6.24.1/')), 'S5 must use classic 6.24.1 item icons');
+  assert.ok(s5MidEarly.some((x) => x.name === '和谐圣杯'), 'S5 2.4k Orianna should hold Chalice of Harmony component');
+  const s5MidCore = computePlayerItems({ champId: 'Orianna', role: 'MID', gold: 2600 }, 5);
+  assert.ok(s5MidCore.some((x) => x.name === '雅典娜的邪恶圣杯'), 'S5 2.6k Orianna should complete Athene Unholy Grail');
+  const s5Jug = computePlayerItems({ champId: 'LeeSin', role: 'JUG', gold: 500 }, 5);
+  assert.ok(s5Jug.some((x) => x.name === '猎人的宽刃刀' && x.cost <= 450), 'S5 AD jungler must start with 350g Hunter Machete');
+  const s5Sup = computePlayerItems({ champId: 'Thresh', role: 'SUP', gold: 500 }, 5);
+  assert.ok(s5Sup.some((x) => x.name === '圣物之盾' && x.cost <= 450), 'S5 tank support must start with Relic Shield');
+  assert.ok(!s5MidCore.some((x) => ['焚天', '影焰', '卢登的伙伴', '云游图鉴', '焰爪猫幼崽'].includes(x.name)), 'S5 must never contain modern items');
+
+  // S8 打野出门必须带 350g 宽刃刀/护身符，绝不会出门就带 2625g 战士附魔打野刀！
+  const s8AdJug = computePlayerItems({ champId: 'LeeSin', role: 'JUG', gold: 500 }, 8);
+  assert.ok(s8AdJug.some((x) => x.name === '猎人的宽刃刀' && x.cost <= 450), 'S8 AD jungler must start with 350g Machete');
+  assert.ok(!s8AdJug.some((x) => x.name.includes('附魔')), 'S8 500g jungler must NEVER start with completed jungle enchant');
+  const s8ApJug = computePlayerItems({ champId: 'Elise', role: 'JUG', gold: 500 }, 8);
+  assert.ok(s8ApJug.some((x) => x.name === '猎人的护身符' && x.cost <= 450), 'S8 AP jungler must start with 350g Talisman');
+
+  const s9Mid = computePlayerItems({ champId: 'Leblanc', role: 'MID', gold: 5000 }, 9);
+  assert.ok(s9Mid.some((x) => x.name === '卢登的回声') && s9Mid[0].icon.includes('/9.24.2/'), 'S9 must use Luden Echo + 9.24.2 icons');
+
+  const s12Top = computePlayerItems({ champId: 'Aatrox', role: 'TOP', gold: 5000 }, 12);
+  assert.ok(s12Top.some((x) => x.name.includes('渴血战斧')) && s12Top[0].icon.includes('/13.24.1/'), 'S12 must use Goredrinker Mythic + 13.24.1 icons');
+
+  // 8. 英雄分路防离谱选人校验（杜绝盖伦打ADC、泰隆打辅助、莎弥拉打辅助等）
+  assert.ok(!championsById.Garen.roles.includes('ADC'), 'Garen must not be ADC');
+  assert.ok(!championsById.Talon.roles.includes('SUP'), 'Talon must not be SUP');
+  assert.ok(championsById.Samira.roles.includes('ADC') && !championsById.Samira.roles.includes('SUP'), 'Samira must be ADC');
+  assert.ok(!championsById.Kayle.roles.includes('JUG'), 'Kayle must not be JUG');
+});
+
+test('S1-S16 全面防时空错乱校验：英雄上线年份 + 节点机制文案 + 野区资源', () => {
+  // 1. S8 BP 不能出现 S9+ 新英雄（如萨勒芬妮/厄斐琉斯/奎桑提/梅尔），且 AI 自动 BP 绝不选未来英雄
+  const bpS8 = createBpState({ banCountPerTeam: 5, seasonNum: 8, userSide: 'BLUE' });
+  assert.equal(canSelectChampion(bpS8, 'Kaisa', championsById), true, 'KaiSa (S8) must be selectable in S8');
+  assert.equal(canSelectChampion(bpS8, 'Seraphine', championsById), false, 'Seraphine (S10) must be blocked in S8');
+  assert.equal(canSelectChampion(bpS8, 'Aphelios', championsById), false, 'Aphelios (S9) must be blocked in S8');
+  assert.equal(canSelectChampion(bpS8, 'Mel', championsById), false, 'Mel (S15) must be blocked in S8');
+  while (!bpS8.finished) {
+    const mv = pickAiBpMove(bpS8, champions, { rng: () => 0.37 });
+    assert.ok(mv, 'AI must always find a valid S8 champion');
+    assert.ok(championsById[mv].releaseSeason <= 8, `AI picked future champ ${mv} (S${championsById[mv].releaseSeason}) in S8`);
+    const r = applyBpAction(bpS8, mv, championsById);
+    assert.equal(r.ok, true);
+  }
+
+  // 2. S5 节点文案绝不出现 先锋/一血塔/镀层/听牌龙/龙魂/巢虫/厄塔汗/远古巨龙
+  const s5Mech = resolveSeasonMechanics('S5', '2015-08-15');
+  const s5Sim = createSimState({
+    matchMeta: { blueTag: 'EDG', redTag: 'SKT' },
+    mechanics: s5Mech,
+    bluePlayers: ROLES.map((r) => ({ role: r, ign: `B_${r}`, champId: 'Ahri' })),
+    redPlayers: ROLES.map((r) => ({ role: r, ign: `R_${r}`, champId: 'Zed' })),
+  });
+  const s5NodeText = JSON.stringify(s5Sim.nodes);
+  for (const forbidden of ['镀层', '先锋', '一血塔', '听牌龙', '龙魂', '巢虫', '厄塔汗', '远古巨龙']) {
+    assert.ok(!s5NodeText.includes(forbidden), `S5 nodes must not mention "${forbidden}"`);
+  }
+
+  // 3. S8 节点文案有先锋，但绝不出现 镀层/听牌龙/龙魂/巢虫/厄塔汗
+  const s8Mech = resolveSeasonMechanics('S8', '2018-03-15');
+  const s8Sim = createSimState({
+    matchMeta: { blueTag: 'IG', redTag: 'RNG' },
+    mechanics: s8Mech,
+    bluePlayers: ROLES.map((r) => ({ role: r, ign: `B_${r}`, champId: 'Ahri' })),
+    redPlayers: ROLES.map((r) => ({ role: r, ign: `R_${r}`, champId: 'Zed' })),
+  });
+  const s8NodeText = JSON.stringify(s8Sim.nodes);
+  assert.ok(s8NodeText.includes('先锋'), 'S8 nodes should include Rift Herald');
+  for (const forbidden of ['镀层', '听牌龙', '龙魂', '巢虫', '厄塔汗']) {
+    assert.ok(!s8NodeText.includes(forbidden), `S8 nodes must not mention "${forbidden}"`);
+  }
+
+  // 4. 蝴蝶效应选手转会实时解析校验（所属战队.首发 + 世界.选手状态）
+  const liveParsed = parseLiveRosterOverrides({
+    所属战队: { 战队名称: 'RNG', 首发: { 上单: 'TheShy', 射手: 'Uzi' } },
+    世界: {
+      选手状态: {
+        Faker: 'EDG/中单/首发/跨赛区重磅转会',
+        Clearlove7: 'EDG/打野/退役',
+      },
+    },
+  });
+  assert.equal(liveParsed.ownLineup.TOP, 'TheShy', 'Live own lineup must read transferred TOP');
+  assert.equal(liveParsed.transfersByTeam.EDG?.MID, 'Faker', 'Butterfly transfer must place Faker into EDG MID');
+  assert.equal(liveParsed.transfersByTeam.EDG?.JUG, undefined, 'Retired player must not overwrite starter');
+});
+
+test('V2.0 全联盟活数据库：逐赛季真实十维、双轨历史分歧点隔离与正文 AI 静默注入', () => {
+  const db = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/esports_db.json'), 'utf8'));
+  const idx = buildLiveDbIndex(db);
+  assert.equal(db.peopleCount, 840);
+  assert.equal(db.clubCount, 87);
+  assert.deepEqual(db.people.homme.types, ['选手', '教练'], 'Homme must merge player+coach profiles');
+  assert.equal(championsById.Fiddlesticks.releaseSeason, 1, 'Fiddlesticks must be S1');
+
+  // Uzi S7 = 94 OVR, S8 = 96 OVR, 绝活含薇恩(99)
+  const uziS7 = resolvePlayerSeasonProfile({ db, index: idx, ign: 'Uzi', seasonId: 'S7', role: 'ADC' });
+  const uziS8 = resolvePlayerSeasonProfile({ db, index: idx, ign: 'Uzi', seasonId: 'S8', role: 'ADC' });
+  assert.equal(uziS7.foundInDb, true);
+  assert.equal(uziS7.ovr, 94, 'Uzi S7 OVR must match original card 94');
+  assert.equal(uziS8.ovr, 96, 'Uzi S8 OVR must match original card 96');
+  assert.ok(uziS7.signatures.some((s) => s.id === 'Vayne' && s.prof === 99), 'Uzi must have Vayne 99 signature');
+
+  // 重大变故才改 OVR
+  const uziInj = resolvePlayerSeasonProfile({
+    db, index: idx, ign: 'Uzi', seasonId: 'S7', role: 'ADC',
+    overlay: { startYear: 2017, playerChanges: { uzi: { ovrDelta: -6, majorEvents: ['手伤复发'] } } },
+  });
+  assert.equal(uziInj.ovr, 88, 'Major injury -6 must reduce OVR from 94 to 88');
+
+  // 双轨历史分歧点：2017 开局即使推进到 2018，也不得出现 2017/2023/2026 原历史事件，且不留空标题，曾用ID保留
+  const yushuang = db.people['余霜'];
+  const filtered2018 = filterProfileByDivergence(yushuang.summary, { startYear: 2017, currentYear: 2018 });
+  assert.ok(!filtered2018.includes('2026年') && !filtered2018.includes('2023年'), 'Must strip >= startYear future timeline lines');
+  const scout2017 = filterProfileByDivergence(db.people.scout.summary, { startYear: 2017, currentYear: 2017 });
+  assert.ok(scout2017.includes('曾用与现用ID:') && scout2017.includes('Scout'), 'Scout 曾用与现用ID must be preserved in S7');
+  assert.ok(!/黑料争议:\s*$/.test(scout2017) && !/口头禅与语录:\s*$/.test(scout2017), 'Empty filtered section headers must be pruned');
+
+  // 静默注入：正文提到“小狗”自动命中 Uzi + RNG 俱乐部
+  const inj = buildAiContextInjection({
+    db, index: idx, overlay: { startYear: 2017, playerChanges: {}, customPeople: {}, archiveEvents: [] },
+    recentText: '赛后采访里大家都在聊小狗这把的薇恩操作太离谱了',
+    blueTag: 'RNG', redTag: 'EDG', seasonId: 'S7', currentYear: 2017,
+  });
+  assert.ok(inj.matchedPeople.includes('Uzi'), 'Nickname 小狗 must match Uzi for AI prompt injection');
+  assert.ok(inj.matchedClubs.includes('RNG') && inj.matchedClubs.includes('EDG'));
+  assert.ok(inj.text.includes('<esports_live_db'));
+
+  // S1-S16 当日值班排班器：S7 必须只抽到 S7 当年真实在岗解说与主持，且同一天结果稳定
+  const d1 = pickDailyBroadcastTeam(seasons.S7, '2017-10-15');
+  const d2 = pickDailyBroadcastTeam(seasons.S7, '2017-10-15');
+  assert.deepEqual(d1, d2, 'Same date must produce deterministic broadcast schedule');
+  assert.ok(seasons.S7.hosts.includes(d1.host), `S7 host ${d1.host} must be from S7 real host roster`);
+  assert.ok(d1.casters.length >= 2 && d1.casters.every((c) => seasons.S7.cast.includes(c)));
+
+  // 4天精准生涯事件计时器：隔 2 天不触发，隔 5 天精准触发
+  const ov = { startYear: 2017, lastEventDate: '2017-10-10', playerChanges: {}, customPeople: {}, archiveEvents: [] };
+  assert.equal(evaluateCareerEventTimer(ov, '2017-10-12', 4).shouldTrigger, false);
+  const fired = evaluateCareerEventTimer(ov, '2017-10-15', 4);
+  assert.equal(fired.shouldTrigger, true);
+  assert.equal(fired.daysSince, 5);
+  assert.ok(fired.promptLine.includes('导演计时提醒'));
+});
+
+test('英雄熟练度6档系数、英雄池数值解析与大心脏机制接入', () => {
+  // 1. 解析角色卡英雄池深度（数字+括号标签 / 纯文本档位 / 越界截断）
+  const parsed = parseHeroProficiencyMap({
+    阿兹尔: '96（绝活）',
+    发条: '91（招牌）',
+    阿狸: 86,
+    妖姬: '入门',
+    亚索: '108',
+    提莫: '12',
+  });
+  assert.deepEqual(parsed, {
+    阿兹尔: 96,
+    发条: 91,
+    阿狸: 86,
+    妖姬: 70,
+    亚索: 100,
+    提莫: 50,
+  });
+
+  // 2. 严格对齐 [选手]能力体系 6 档熟练度系数
+  assert.equal(getProficiencyFactor(97), 1.10);
+  assert.equal(getProficiencyFactor(95), 1.10);
+  assert.equal(getProficiencyFactor(92), 1.06);
+  assert.equal(getProficiencyFactor(86), 1.03);
+  assert.equal(getProficiencyFactor(78), 1.00);
+  assert.equal(getProficiencyFactor(68), 0.92);
+  assert.equal(getProficiencyFactor(57), 0.85);
+
+  // 3. createSimState 保留主角熟练度与大心脏 clutchBonus
+  const mech = resolveSeasonMechanics('S15', '2025-03-15');
+  const mkTeam = (tag, clutchVal) =>
+    ROLES.map((r) => ({
+      role: r,
+      ign: `${tag}_${r}`,
+      ovr: 85,
+      condition: 90,
+      proficiency: r === 'MID' ? 96 : 80,
+      clutchBonus: r === 'MID' ? clutchVal : 0,
+      champId: 'Ahri',
+      champName: '阿狸',
+    }));
+  const sim = createSimState({
+    matchMeta: { blueTag: 'BLG', redTag: 'TES' },
+    mechanics: mech,
+    bluePlayers: mkTeam('BLG', 0.15),
+    redPlayers: mkTeam('TES', 0),
+    seed: 2026,
+  });
+  const blueMid = sim.teams.BLUE.players.find((p) => p.role === 'MID');
+  assert.equal(blueMid.proficiency, 96);
+  assert.equal(blueMid.clutchBonus, 0.15);
+
+  // 4. 伴侣自动关联注入与三档 NTL 开关隔离校验
+  const db = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/esports_db.json'), 'utf8'));
+  const idx = buildLiveDbIndex(db);
+  const injNtl = buildAiContextInjection({
+    db, index: idx, overlay: { startYear: 2018, playerChanges: {}, customPeople: {}, archiveEvents: [] },
+    recentText: '赛后 Uzi 和 Rookie 在休息室聊天',
+    blueTag: 'RNG', redTag: 'IG', seasonId: 'S8', currentYear: 2018, ntlMode: 'NTL驱动',
+  });
+  assert.ok(injNtl.matchedPartners.includes('奥咪咪'), 'Uzi must auto-link 奥咪咪 in NTL驱动 mode');
+  assert.ok(injNtl.text.includes('[关联伴侣·奥咪咪') && injNtl.text.includes('高能模式'));
+
+  const injPure = buildAiContextInjection({
+    db, index: idx, overlay: { startYear: 2018, playerChanges: {}, customPeople: {}, archiveEvents: [] },
+    recentText: '赛后 Uzi 和 Rookie 在休息室聊天',
+    blueTag: 'RNG', redTag: 'IG', seasonId: 'S8', currentYear: 2018, ntlMode: '纯电竞',
+  });
+  assert.deepEqual(injPure.matchedPartners, [], '纯电竞 mode must NOT auto-link partners');
+  assert.ok(!injPure.text.includes('NTL'));
+
+  // 5. 四档性转模式联动校验（选手全员性转自动暂停嫂子团 + 战败性转惩罚赛后触发）
+  const injGbAll = buildAiContextInjection({
+    db, index: idx, overlay: { startYear: 2018, playerChanges: {}, customPeople: {}, archiveEvents: [] },
+    recentText: 'Faker 和 Uzi 在后台碰面了',
+    blueTag: 'RNG', redTag: 'T1', seasonId: 'S8', currentYear: 2018, ntlMode: 'NTL驱动', genderBendMode: '选手全员性转',
+  });
+  assert.deepEqual(injGbAll.matchedPartners, [], '选手全员性转 must suppress male-player partner auto-links');
+  assert.ok(injGbAll.text.includes('性转平行宇宙：选手全员性转') && injGbAll.text.includes('大魔王学姐'));
+
+  const injGbDefeat = buildAiContextInjection({
+    db, index: idx, overlay: { startYear: 2018, playerChanges: {}, customPeople: {}, archiveEvents: [] },
+    recentText: 'Faker 和 Uzi 在后台碰面了',
+    blueTag: 'RNG', redTag: 'T1', seasonId: 'S8', currentYear: 2018, ntlMode: '自然暗流', genderBendMode: '战败性转惩罚',
+  });
+  assert.ok(injGbDefeat.matchedPartners.includes('奥咪咪'), '战败性转惩罚 keeps original world + partners before defeat');
+  assert.ok(injGbDefeat.text.includes('战败性转惩罚模式'));
+
+  sim.finished = true;
+  sim.winner = 'BLUE';
+  const dirDefeat = compileMatchDirective({ sim, bp: null, championsById, genderBendMode: '战败性转惩罚' });
+  assert.ok(dirDefeat.includes('战败性转惩罚已触发'), 'Match report must trigger defeat gender-bend punishment when mode is enabled');
+});

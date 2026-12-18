@@ -1,0 +1,1890 @@
+/**
+ * 《电竞之路》V3.0 · 1:1 英雄联盟暗金海克斯客户端 + 完整符文重铸树/老符文页 + 抗吧流动弹幕 + 战斗特写动画
+ */
+
+import {
+  ROLES,
+  ROLE_CN,
+  resolveSeasonMechanics,
+  buildRosterStats,
+  calcOvr,
+} from '../engine/match_rules.js';
+import {
+  createBpState,
+  getCurrentBpStep,
+  getUnavailableChampIds,
+  applyBpAction,
+  undoBpAction,
+  swapPickRoles,
+  pickAiBpMove,
+} from '../engine/bp_engine.js';
+import {
+  createSimState,
+  stepSimNode,
+  formatPlayerFullName,
+  RIFT_TOWERS,
+} from '../engine/sim_engine.js';
+import {
+  SUMMONER_SPELLS,
+  RUNE_TREES,
+  STAT_SHARDS,
+  CLASSIC_RUNE_SLOTS,
+  CLASSIC_KEYSTONES,
+  getDefaultLoadout,
+  formatLoadoutSummary,
+} from '../engine/loadout_data.js';
+import {
+  compileBpDirective,
+  compileMatchDirective,
+  buildMvuSyncPatch,
+} from '../engine/report_compiler.js';
+import {
+  pickSeasonCasters,
+  reactToBpMove,
+  reactToSimEvent,
+} from '../engine/live_commentary.js';
+import { soundEngine } from '../engine/sound_engine.js';
+import { preloadMatchSpells, getCachedChampionSpells } from '../engine/spell_loader.js';
+import { detectTeamCombos, evaluateTeamTacticalBonus } from '../engine/tactics_engine.js';
+import {
+  buildLiveDbIndex,
+  resolvePlayerSeasonProfile,
+  filterProfileByDivergence,
+  buildAiContextInjection,
+} from '../engine/live_db.js';
+import {
+  readProtagonistContext,
+  copyText,
+  sendDirectiveToSillyTavern,
+  loadArchiveOverlay,
+  saveArchiveOverlay,
+  getRecentChatText,
+  applyLiveDbExtensionPrompt,
+  subscribeStLiveDbHook,
+} from './st_bridge.js';
+
+const SPLASH_CDN = 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/';
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export class EsportsMatchApp {
+  constructor({ seasons, champions, seasonMeta = {}, highlightIndex = {}, esportsDb = { people: {}, clubs: {} }, mountRoot = document.body }) {
+    this.seasons = seasons;
+    this.champions = champions;
+    this.seasonMeta = seasonMeta;
+    this.highlightIndex = highlightIndex;
+    this.esportsDb = esportsDb || { people: {}, clubs: {} };
+    this.liveDbIndex = buildLiveDbIndex(this.esportsDb);
+    this.championsById = Object.fromEntries(champions.map((c) => [c.id, c]));
+    this.mountRoot = mountRoot;
+
+    // 5 幕：SETUP -> BP (BP中显示英雄池，BP完成自动切为1:1符文整备台) -> BP_REPORT -> SIM (全景地图/特写战斗) -> MATCH_REPORT
+    this.stage = 'SETUP';
+    this.simViewMode = 'MAP'; // MAP | SKIRMISH
+    this.isOpen = false;
+    this.showManualOverride = false;
+    this.danmakuEnabled = true;
+    this.roleFilter = 'ALL';
+    this.searchQuery = '';
+    this.swapSelection = null;
+    this.activeLoadoutRole = null;
+    this.loadouts = { BLUE: {}, RED: {} };
+
+    this.bpExtraNote = '';
+    this.bpDirective = '';
+    this.matchExtraNote = '';
+    this.matchDirective = '';
+
+    this.liveComments = [];
+    this.flyingDanmaku = []; // { id, text, top, dur, color }
+    this.danmakuSeq = 0;
+
+    this.series = {
+      bo: 'BO3',
+      gameNum: 1,
+      scoreBlue: 0,
+      scoreRed: 0,
+      fearlessUsedIds: [],
+    };
+    this.spellsByChampId = {};
+    this.skirmishTimers = [];
+    this.skirmishFrameIdx = 0;
+    this.activeCinematic = null; // 仅用于纯净无真人脸的开战/水晶胜负过场
+    this.showStatsDrawer = false;
+    this.customRosterOverrides = { BLUE: {}, RED: {} };
+    this.showDbPanel = false;
+    this.dbTab = 'PEOPLE'; // PEOPLE | CLUBS
+    this.dbTypeFilter = 'ALL'; // ALL | 选手 | 教练 | 解说 | 女
+    this.dbSearch = '';
+    this.dbSelectedKey = null;
+    this.lastInjectionInfo = { matchedPeople: [], matchedClubs: [], text: '' };
+
+    this.ctx = readProtagonistContext();
+    this.config = this.buildDefaultConfig(this.ctx);
+    const initYear = Number(String(this.config.date || '').slice(0, 4)) || (2010 + resolveSeasonMechanics(this.config.seasonId, this.config.date).seasonNum);
+    this.overlay = loadArchiveOverlay(initYear);
+    this.bp = null;
+    this.sim = null;
+  }
+
+  initLiveDbAutoInjection() {
+    this.refreshLiveDbInjection();
+    subscribeStLiveDbHook(() => this.refreshLiveDbInjection());
+  }
+
+  refreshLiveDbInjection() {
+    const fresh = readProtagonistContext();
+    if (fresh.fromLiveCard) {
+      this.ctx = fresh;
+      const yr = Number(String(fresh.date || '').slice(0, 4)) || 2025;
+      this.overlay = loadArchiveOverlay(yr);
+    }
+    const curYear = Number(String(this.config.date || '').slice(0, 4)) || 2025;
+    const bluePlayers = this.getTeamPlayers(this.config.blueTeamTag, 'BLUE');
+    const redPlayers = this.getTeamPlayers(this.config.redTeamTag, 'RED');
+    const recentText = getRecentChatText(2);
+    const info = buildAiContextInjection({
+      db: this.esportsDb,
+      index: this.liveDbIndex,
+      overlay: this.overlay,
+      recentText,
+      blueTag: this.config.blueTeamTag,
+      redTag: this.config.redTeamTag,
+      bluePlayers,
+      redPlayers,
+      seasonId: this.config.seasonId,
+      seasonObj: this.seasons[this.config.seasonId] || null,
+      dateStr: this.config.date,
+      currentYear: curYear,
+      ntlMode: this.ctx.ntlMode || '自然暗流',
+      genderBendMode: this.ctx.genderBendMode || '关闭',
+    });
+    if (info.eventTimer?.shouldTrigger && this.config.date) {
+      this.overlay.lastEventDate = String(this.config.date).slice(0, 10);
+      saveArchiveOverlay(this.overlay);
+    }
+    this.lastInjectionInfo = info;
+    applyLiveDbExtensionPrompt(info.text);
+    return info;
+  }
+
+  getCombinedTargetSignatures() {
+    const set = new Set(this.ctx.signatures || []);
+    const userPlayers = this.getTeamPlayers(
+      this.config.userSide === 'BLUE' ? this.config.blueTeamTag : this.config.redTeamTag,
+      this.config.userSide
+    );
+    for (const p of userPlayers) {
+      for (const sg of p.signatures || []) {
+        if (sg.prof >= 93) set.add(sg.id);
+      }
+    }
+    return [...set];
+  }
+
+  buildDefaultConfig(ctx) {
+    const sId = this.seasons[ctx.seasonId] ? ctx.seasonId : 'S15';
+    const seasonObj = this.seasons[sId];
+    const teams = seasonObj?.teams || [];
+    const userTeamObj =
+      teams.find((t) => t.tag.toUpperCase() === String(ctx.teamTag || '').toUpperCase()) ||
+      teams[0] ||
+      { tag: 'BLG', tier: '顶级豪门', roster: null };
+    const enemyTeamObj =
+      teams.find((t) => t.tag.toUpperCase() === String(ctx.opponentTag || '').toUpperCase() && t.tag !== userTeamObj.tag) ||
+      teams.find((t) => t.tag !== userTeamObj.tag) ||
+      { tag: 'TES', tier: '顶级豪门', roster: null };
+
+    const mech = resolveSeasonMechanics(sId, ctx.date);
+    return {
+      seasonId: sId,
+      date: ctx.date || `${seasonObj?.year || 2025}-03-15`,
+      tournament: `${seasonObj?.name || sId} 常规赛`,
+      bo: 'BO3',
+      fearless: mech.fearlessDefault,
+      userSide: 'BLUE',
+      userRole: ctx.role || 'MID',
+      userIgn: ctx.ign || 'Starlight',
+      blueTeamTag: userTeamObj.tag,
+      redTeamTag: enemyTeamObj.tag,
+    };
+  }
+
+  mount() {
+    if (this.launcherEl) return;
+    this.launcherEl = document.createElement('button');
+    this.launcherEl.type = 'button';
+    this.launcherEl.className = 'em-launcher';
+    this.launcherEl.innerHTML = `<span>⚔️</span><span>赛场 BP · 比赛模拟器</span>`;
+    this.launcherEl.addEventListener('click', () => {
+      soundEngine.playClick();
+      this.open();
+    });
+    this.mountRoot.appendChild(this.launcherEl);
+
+    this.overlayEl = document.createElement('div');
+    this.overlayEl.className = 'em-overlay';
+    this.overlayEl.innerHTML = `<div class="em-danmaku-layer" id="em-danmaku-root"></div><div class="em-shell" id="em-shell"></div>`;
+    this.overlayEl.addEventListener('click', (e) => {
+      if (e.target === this.overlayEl) this.close();
+    });
+    this.mountRoot.appendChild(this.overlayEl);
+    this.shellEl = this.overlayEl.querySelector('#em-shell');
+    this.danmakuRoot = this.overlayEl.querySelector('#em-danmaku-root');
+
+    this.bgmInput = document.createElement('input');
+    this.bgmInput.type = 'file';
+    this.bgmInput.accept = 'audio/*';
+    this.bgmInput.multiple = true;
+    this.bgmInput.style.display = 'none';
+    this.bgmInput.addEventListener('change', (e) => {
+      const count = soundEngine.importFiles(e.target.files);
+      if (count > 0) {
+        this.toast(`已导入 ${count} 首本地战歌并开始播放！`);
+        this.render();
+      }
+      this.bgmInput.value = '';
+    });
+    this.mountRoot.appendChild(this.bgmInput);
+    this.render();
+  }
+
+  emAsset(rel) {
+    return new URL(`../assets/em/${rel}`, import.meta.url).href;
+  }
+
+  getTeamLogoHtml(tag) {
+    const t = String(tag || '').toUpperCase();
+    const fn = this.highlightIndex?.teamIcons?.[t];
+    if (!fn) return '';
+    return `<img class="em-team-logo" src="${esc(this.emAsset('teams/' + fn))}" alt="${esc(t)}" />`;
+  }
+
+  showBpRatingStamp(tier = 'perfect') {
+    if (!this.overlayEl) return;
+    document.querySelectorAll('.em-bp-rating-stamp').forEach((n) => n.remove());
+    const img = document.createElement('img');
+    img.className = 'em-bp-rating-stamp';
+    img.src = this.emAsset(`icons/bp_${tier}.png`);
+    img.addEventListener('animationend', () => img.remove());
+    this.overlayEl.appendChild(img);
+  }
+
+  playCinematicOverlay({ url, label, onDone = null }) {
+    this.activeCinematic = { url, label, onDone };
+    this.render();
+  }
+
+  closeCinematic() {
+    const cb = this.activeCinematic?.onDone;
+    this.activeCinematic = null;
+    if (typeof cb === 'function') cb();
+    this.render();
+  }
+
+  clearSkirmishTimers() {
+    (this.skirmishTimers || []).forEach((t) => clearTimeout(t));
+    this.skirmishTimers = [];
+  }
+
+  playSkirmishTimeline() {
+    this.clearSkirmishTimers();
+    const sk = this.sim?.lastSkirmish;
+    if (!sk || !Array.isArray(sk.frames) || !sk.frames.length) return;
+    this.skirmishFrameIdx = 0;
+    this.render();
+    sk.frames.forEach((fr, idx) => {
+      if (idx === 0) return;
+      const tid = setTimeout(() => {
+        if (this.stage !== 'SIM' || this.simViewMode !== 'SKIRMISH') return;
+        this.skirmishFrameIdx = idx;
+        if (fr.beat) soundEngine.playCombatBeat(fr.beat);
+        if (idx === sk.frames.length - 1) {
+          setTimeout(() => soundEngine.playAnnouncerCallout(sk.calloutType), 220);
+        }
+        this.render();
+      }, fr.delay);
+      this.skirmishTimers.push(tid);
+    });
+  }
+
+  dispose() {
+    this.clearSkirmishTimers();
+    soundEngine.dispose();
+    this.launcherEl?.remove();
+    this.overlayEl?.remove();
+    this.bgmInput?.remove();
+    this.launcherEl = null;
+    this.overlayEl = null;
+  }
+
+  open() {
+    this.isOpen = true;
+    const fresh = readProtagonistContext();
+    if (fresh.fromLiveCard && this.stage === 'SETUP') {
+      this.ctx = fresh;
+      this.config = this.buildDefaultConfig(fresh);
+    }
+    this.overlayEl?.classList.add('em-open');
+    this.render();
+  }
+
+  close() {
+    this.isOpen = false;
+    this.overlayEl?.classList.remove('em-open');
+  }
+
+  toast(msg) {
+    document.querySelectorAll('.em-toast').forEach((n) => n.remove());
+    const el = document.createElement('div');
+    el.className = 'em-toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  pushLiveReaction({ comments = [], danmaku = [] }) {
+    if (comments.length) {
+      this.liveComments = [...comments, ...this.liveComments].slice(0, 6);
+    }
+    if (danmaku.length && this.danmakuEnabled && this.danmakuRoot) {
+      const colors = ['#ffffff', '#ffd875', '#7ce6ff', '#ff9aa7', '#a3ffac'];
+      danmaku.forEach((text, i) => {
+        const el = document.createElement('div');
+        el.className = 'em-danmaku-fly';
+        el.textContent = text;
+        const lane = (++this.danmakuSeq) % 5;
+        el.style.top = `${6 + lane * 28}px`;
+        el.style.color = colors[this.danmakuSeq % colors.length];
+        el.style.animationDuration = `${(9.5 + (i % 3) * 1.8).toFixed(1)}s`;
+        el.style.animationDelay = `${(i * 0.75).toFixed(2)}s`;
+        el.addEventListener('animationend', () => el.remove());
+        this.danmakuRoot.appendChild(el);
+      });
+    }
+  }
+
+  getTeamPlayers(tag, side) {
+    const seasonObj = this.seasons[this.config.seasonId];
+    const teamObj = (seasonObj?.teams || []).find((t) => t.tag.toUpperCase() === String(tag || '').toUpperCase()) || { tag, tier: '中游', roster: null };
+    const isUserTeam = side === this.config.userSide;
+    const tagKey = String(tag || '').toUpperCase();
+    const liveTransferMap = this.ctx?.transfersByTeam?.[tagKey] || {};
+    const liveOwnMap = isUserTeam ? (this.ctx?.ownLineup || {}) : {};
+    const manualMap = this.customRosterOverrides?.[side] || {};
+
+    return ROLES.map((role, idx) => {
+      const isProtag = isUserTeam && role === this.config.userRole;
+      let ign = '';
+      let source = 'history';
+      if (isProtag) {
+        ign = this.config.userIgn;
+        source = 'protag';
+      } else if (manualMap[role]) {
+        ign = manualMap[role];
+        source = 'manual';
+      } else if (liveOwnMap[role]) {
+        ign = liveOwnMap[role];
+        source = 'live';
+      } else if (liveTransferMap[role]) {
+        ign = liveTransferMap[role];
+        source = 'butterfly';
+      } else {
+        ign = teamObj.roster?.[role] || `${role}选手`;
+      }
+      let ability;
+      let ovr;
+      let signatures = [];
+      let dbBacked = false;
+      if (isProtag && Object.keys(this.ctx.ability || {}).length) {
+        ability = this.ctx.ability;
+        ovr = calcOvr(ability, role);
+      } else {
+        const prof = resolvePlayerSeasonProfile({
+          db: this.esportsDb,
+          index: this.liveDbIndex,
+          ign,
+          seasonId: this.config.seasonId,
+          role,
+          tier: teamObj.tier,
+          seedBias: (idx % 3) - 1,
+          overlay: this.overlay,
+        });
+        ability = prof.ability;
+        ovr = prof.ovr;
+        signatures = prof.signatures || [];
+        dbBacked = prof.foundInDb;
+      }
+      return {
+        role,
+        teamTag: tag,
+        ign,
+        source,
+        dbBacked,
+        signatures,
+        fullName: formatPlayerFullName(tag, ign),
+        isProtagonist: isProtag,
+        ability,
+        ovr,
+        condition: isProtag ? this.ctx.condition : 90,
+        proficiency: isProtag ? 85 : (signatures[0]?.prof || 84),
+        signatureProfMap: isProtag ? (this.ctx.signatureProfMap || {}) : {},
+        mechanicsBonus: isProtag ? (this.ctx.mechanicsBonus || {}) : {},
+      };
+    });
+  }
+
+  ensureDefaultLoadouts() {
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    for (const side of ['BLUE', 'RED']) {
+      if (!this.loadouts[side]) this.loadouts[side] = {};
+      for (const slot of this.bp.picks[side]) {
+        const champ = slot.champId ? this.championsById[slot.champId] : null;
+        if (!this.loadouts[side][slot.role]) {
+          this.loadouts[side][slot.role] = getDefaultLoadout(slot.role, champ?.archetype || 'balanced', mech.seasonNum);
+        }
+      }
+    }
+  }
+
+  startBpStage() {
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    const bluePlayers = this.getTeamPlayers(this.config.blueTeamTag, 'BLUE');
+    const redPlayers = this.getTeamPlayers(this.config.redTeamTag, 'RED');
+
+    this.bp = createBpState({
+      banCountPerTeam: mech.banCountPerTeam,
+      seasonNum: mech.seasonNum,
+      fearless: this.config.fearless,
+      fearlessUsedIds: this.series.fearlessUsedIds,
+      userSide: this.config.userSide,
+      blueTeam: { tag: this.config.blueTeamTag, players: bluePlayers },
+      redTeam: { tag: this.config.redTeamTag, players: redPlayers },
+    });
+    this.loadouts = { BLUE: {}, RED: {} };
+    this.ensureDefaultLoadouts();
+    this.activeLoadoutRole = this.config.userRole;
+    this.swapSelection = null;
+
+    const casters = pickSeasonCasters(this.seasons[this.config.seasonId]);
+    this.pushLiveReaction({
+      comments: [{ speaker: casters[0], text: `欢迎来到 ${this.config.tournament}！蓝方 ${this.config.blueTeamTag} 对阵红方 ${this.config.redTeamTag}，BP 正式开始！` }],
+      danmaku: [`前排瓜子板凳就位`, `${this.config.blueTeamTag}输了直接游泳`, `抗吧清算预热开始`, `开BP了！别头铁啊教练`],
+    });
+
+    this.stage = 'BP';
+    soundEngine.playBpIntro();
+    const isAnthem = this.config.bo === 'BO5' && this.series.gameNum === 5 && (parseInt(String(this.config.seasonId || 'S15').replace(/\D/g, ''), 10) || 15) >= 2;
+    soundEngine.playOfficialBpMusic(isAnthem ? 'silverScrapes' : 'bpBan');
+    this.render();
+    this.maybeAutoEnemyBp();
+  }
+
+  handleBpStepSideEffects(step, champId) {
+    const champ = this.championsById[champId];
+    if (step.type === 'BAN') {
+      soundEngine.playBan(step.side !== this.bp.userSide, champ?.key);
+    } else {
+      soundEngine.playPick(champ?.key);
+      const isAnthem = this.config.bo === 'BO5' && this.series.gameNum === 5 && (parseInt(String(this.config.seasonId || 'S15').replace(/\D/g, ''), 10) || 15) >= 2;
+      soundEngine.playOfficialBpMusic(isAnthem ? 'silverScrapes' : (this.bp.finished ? 'bpFinal' : 'bpPick'));
+      const slot = this.bp.picks[step.side].find((s) => s.champId === champId);
+      if (slot) {
+        const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+        this.loadouts[step.side][slot.role] = getDefaultLoadout(slot.role, champ?.archetype || 'balanced', mech.seasonNum);
+      }
+    }
+
+    const casters = pickSeasonCasters(this.seasons[this.config.seasonId]);
+    const teamTag = step.side === 'BLUE' ? this.config.blueTeamTag : this.config.redTeamTag;
+    const enemyTag = step.side === 'BLUE' ? this.config.redTeamTag : this.config.blueTeamTag;
+    const isProtagSig = (this.ctx.signatures || []).includes(champ?.name);
+    const opSet = new Set(this.seasonMeta[this.config.seasonId] || []);
+    if (step.side === this.bp.userSide) {
+      if (step.type === 'PICK' && detectTeamCombos(this.bp.picks[step.side]).length > 0) {
+        this.showBpRatingStamp('perfect');
+      } else if (opSet.has(champId)) {
+        this.showBpRatingStamp('brilliant');
+      } else if (step.type === 'BAN' && isProtagSig) {
+        this.showBpRatingStamp('nice');
+      }
+    }
+    this.pushLiveReaction(
+      reactToBpMove({ step, champ, teamTag, enemyTag, isProtagSig, fearless: this.bp.fearless, casters })
+    );
+  }
+
+  maybeAutoEnemyBp() {
+    if (this.stage !== 'BP' || !this.bp || this.bp.finished) return;
+    const step = getCurrentBpStep(this.bp);
+    if (step && step.side !== this.bp.userSide) {
+      setTimeout(() => {
+        if (this.stage !== 'BP' || !this.bp || this.bp.finished) return;
+        const cur = getCurrentBpStep(this.bp);
+        if (cur && cur.side !== this.bp.userSide) {
+          const move = pickAiBpMove(this.bp, this.champions, {
+            protagonistSignatures: this.getCombinedTargetSignatures(),
+            opChampIds: this.seasonMeta[this.config.seasonId] || [],
+          });
+          if (move) {
+            const res = applyBpAction(this.bp, move, this.championsById);
+            if (res.ok) this.handleBpStepSideEffects(res.step, move);
+            this.render();
+            this.maybeAutoEnemyBp();
+          }
+        }
+      }, 360);
+    }
+  }
+
+  enterBpReportStage() {
+    if (!this.bp?.finished) return;
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    this.bpDirective = compileBpDirective({
+      bp: this.bp,
+      loadouts: this.loadouts,
+      matchMeta: {
+        tournament: this.config.tournament,
+        round: `第 ${this.series.gameNum} 局`,
+        bo: this.config.bo,
+        blueTag: this.config.blueTeamTag,
+        redTag: this.config.redTeamTag,
+      },
+      mechanics: mech,
+      championsById: this.championsById,
+      seasonInfo: this.seasons[this.config.seasonId],
+      extraNote: this.bpExtraNote,
+    });
+    this.stage = 'BP_REPORT';
+    soundEngine.playClick();
+    this.render();
+  }
+
+  async startSimStage() {
+    if (!this.bp?.finished) return;
+    const allIds = [...this.bp.picks.BLUE, ...this.bp.picks.RED].map((s) => s.champId).filter(Boolean);
+    this.toast('正在拉取本局 10 位英雄官方 Q/W/E/R 真实技能图标与中文技能名…');
+    this.spellsByChampId = await preloadMatchSpells(allIds);
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    const mapPickPlayers = (slots) =>
+      slots.map((s) => {
+        const c = this.championsById[s.champId];
+        const cName = c?.name || s.champId;
+        let pickedProf = Number(s.player.proficiency) || 80;
+        if (s.player.isProtagonist) {
+          const pMap = s.player.signatureProfMap || {};
+          const hasPool = Object.keys(pMap).length > 0;
+          const exact = pMap[cName] ?? pMap[s.champId];
+          if (Number.isFinite(exact)) {
+            pickedProf = exact;
+          } else {
+            pickedProf = hasPool ? 72 : 80;
+          }
+        } else if (Array.isArray(s.player.signatures) && s.player.signatures.length) {
+          const hit = s.player.signatures.find((sg) => sg && (sg.name === cName || sg.name === s.champId));
+          pickedProf = hit && Number.isFinite(Number(hit.prof)) ? Number(hit.prof) : 84;
+        }
+        return {
+          ...s.player,
+          champId: s.champId,
+          champName: cName,
+          champIcon: c?.icon || '',
+          champArchetype: c?.archetype || 'balanced',
+          proficiency: pickedProf,
+          clutchBonus: Number(s.player.mechanicsBonus?.clutch) || 0,
+        };
+      });
+
+    this.sim = createSimState({
+      matchMeta: {
+        tournament: this.config.tournament,
+        round: `第 ${this.series.gameNum} 局`,
+        bo: this.config.bo,
+        blueTag: this.config.blueTeamTag,
+        redTag: this.config.redTeamTag,
+      },
+      mechanics: mech,
+      bluePlayers: mapPickPlayers(this.bp.picks.BLUE),
+      redPlayers: mapPickPlayers(this.bp.picks.RED),
+      userSide: this.config.userSide,
+      userRole: this.config.userRole,
+      opChampIds: this.seasonMeta[this.config.seasonId] || [],
+      loadouts: this.loadouts,
+    });
+    this.simViewMode = 'MAP';
+
+    const casters = pickSeasonCasters(this.seasons[this.config.seasonId]);
+    this.pushLiveReaction({
+      comments: [{ speaker: casters[0], text: `双方十位英雄进入 ${this.sim.mapAsset.eraLabel}，比赛正式打响！` }],
+      danmaku: [`欢迎来到英雄联盟！`, `一级团打起来！别怂！`, `串子已就位，坐等下饭操作`],
+    });
+    this.stage = 'SIM';
+    soundEngine.playWelcomeToRift();
+    this.playCinematicOverlay({
+      url: this.emAsset('core_videos/begin_fight.mp4'),
+      label: `⚔️ ${this.config.blueTeamTag} vs ${this.config.redTeamTag} · 进入召唤师峡谷`,
+    });
+  }
+
+  enterMatchReportStage() {
+    if (!this.sim?.finished) return;
+    if (this.sim.winner === 'BLUE') this.series.scoreBlue += 1;
+    else this.series.scoreRed += 1;
+    for (const s of [...this.bp.picks.BLUE, ...this.bp.picks.RED]) {
+      if (s.champId && !this.series.fearlessUsedIds.includes(s.champId)) {
+        this.series.fearlessUsedIds.push(s.champId);
+      }
+    }
+    this.matchDirective = compileMatchDirective({
+      sim: this.sim,
+      bp: this.bp,
+      championsById: this.championsById,
+      seasonInfo: this.seasons[this.config.seasonId],
+      extraNote: this.matchExtraNote,
+      genderBendMode: this.ctx.genderBendMode || '关闭',
+    });
+    soundEngine.playPhysicalImpact(true);
+    setTimeout(() => {
+      soundEngine.playAnnouncerCallout(this.sim.winner === this.sim.userSide ? 'VICTORY' : 'DEFEAT');
+    }, 650);
+    this.stage = 'MATCH_REPORT';
+    const userWon = this.sim.winner === this.sim.userSide;
+    this.activeCinematic = {
+      type: 'NEXUS_END',
+      userWon,
+      winnerSide: this.sim.winner,
+      winnerTag: this.sim.teams[this.sim.winner].tag,
+      mapUrl: new URL(`../assets/${this.sim.mapAsset.file}`, import.meta.url).href,
+    };
+    this.render();
+  }
+
+  getKeystoneMeta(lo, seasonNum) {
+    if (!lo) return { name: '征服者', desc: '', icon: RUNE_TREES.Precision.keystones[3].icon };
+    if (seasonNum < 8 || lo.mode === 'CLASSIC') {
+      return CLASSIC_KEYSTONES.find((k) => k.id === lo.keystoneId) || CLASSIC_KEYSTONES[0];
+    }
+    const tree = RUNE_TREES[lo.primaryTree] || RUNE_TREES.Precision;
+    return tree.keystones.find((k) => k.id === lo.keystoneId) || tree.keystones[0];
+  }
+
+  renderTopBroadcast() {
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    const step = this.bp ? getCurrentBpStep(this.bp) : null;
+    const renderBans = (side) => {
+      const arr = this.bp ? this.bp.bans[side] : Array(mech.banCountPerTeam).fill(null);
+      return arr
+        .map((cid, idx) => {
+          const c = cid ? this.championsById[cid] : null;
+          const active = step && step.type === 'BAN' && step.side === side && step.slot === idx;
+          return `<div class="em-top-ban-slot ${active ? 'active-turn' : ''}" title="${c ? esc(c.name) : 'Ban'}">
+            ${c ? `<img src="${esc(c.icon)}" /><div class="em-ban-slash"></div>` : `B${idx + 1}`}
+          </div>`;
+        })
+        .join('');
+    };
+
+    const titles = {
+      SETUP: '赛前备战大厅 · 自动同步角色卡赛季与阵容',
+      BP: this.bp?.finished
+        ? '最后 20 秒整备与分路 · 调整召唤师技能、当季符文与换位'
+        : `赛场 BP 对弈 · 当前：${step?.side === 'BLUE' ? '蓝方' : '红方'} ${step?.phase || ''}`,
+      BP_REPORT: '第 1 轮导演战报 · 发送 BP 与符文给酒馆 AI',
+      SIM: this.simViewMode === 'SKIRMISH'
+        ? `⚔️ 赛场高光特写镜头 · ${this.sim?.minute || 0}:00`
+        : `🗺️ 召唤师峡谷实时指挥 · ${this.sim?.minute || 0}:00（${this.sim?.mapAsset?.eraLabel || ''}）`,
+      MATCH_REPORT: '第 2 轮导演战报 · 发送赛后数据与 MVP 给酒馆 AI',
+    };
+
+    return `
+      <div class="em-top-broadcast">
+        <div class="em-team-hdr">
+          <div class="em-team-line">
+            ${this.getTeamLogoHtml(this.config.blueTeamTag)}
+            <span class="em-team-pill blue">${esc(this.config.blueTeamTag)} · 蓝色方${this.config.userSide === 'BLUE' ? '（玩家）' : '（AI）'}</span>
+          </div>
+          <div class="em-top-bans">${renderBans('BLUE')}</div>
+        </div>
+
+        <div class="em-center-hdr">
+          <div class="em-meta-strip">📅 ${esc(mech.date)} · ${esc(this.config.tournament)} · ${esc(mech.seasonId)} · ${mech.banCountPerTeam * 2}-Ban</div>
+          <div class="em-phase-title">${titles[this.stage] || ''}</div>
+          <div class="em-toolbar-row">
+            <span class="em-score-pill">${esc(this.config.bo)} · 第 ${this.series.gameNum} 局｜${esc(this.config.blueTeamTag)} ${this.series.scoreBlue} : ${this.series.scoreRed} ${esc(this.config.redTeamTag)}${this.config.bo === 'BO5' && this.series.gameNum === 5 && (parseInt(String(this.config.seasonId || 'S15').replace(/\D/g, ''), 10) || 15) >= 2 ? ' · 🔥 战歌响起' : ''}</span>
+            <button class="em-btn" data-act="toggle-db-panel">📚 联盟资料库 (${Object.keys(this.esportsDb?.people || {}).length})</button>
+            <button class="em-btn" data-act="toggle-sfx">${soundEngine.sfxEnabled ? '🔊 音效/语音' : '🔇 静音'}</button>
+            <button class="em-btn" data-act="toggle-bgm">${soundEngine.bgmEnabled ? '🎵 官方BP曲' : '🎵 音乐关'}</button>
+            <button class="em-btn" data-act="import-bgm">📂 换本地BGM</button>
+            <button class="em-btn" data-act="toggle-danmaku">${this.danmakuEnabled ? '💬 弹幕开' : '💬 弹幕关'}</button>
+            <button class="em-btn" data-act="close">✕ 收起</button>
+          </div>
+        </div>
+
+        <div class="em-team-hdr right">
+          <div class="em-team-line">
+            <span class="em-team-pill red">${esc(this.config.redTeamTag)} · 红色方${this.config.userSide === 'RED' ? '（玩家）' : '（AI）'}</span>
+            ${this.getTeamLogoHtml(this.config.redTeamTag)}
+          </div>
+          <div class="em-top-bans">${renderBans('RED')}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderDanmakuOverlay() {
+    if (!this.danmakuEnabled || !this.flyingDanmaku.length || !['BP', 'SIM'].includes(this.stage)) return '';
+    return `
+      <div class="em-danmaku-layer">
+        ${this.flyingDanmaku
+          .map(
+            (d) => `<div class="em-danmaku-fly" style="top:${d.top}px;color:${d.color};animation-duration:${d.dur}s;animation-delay:${d.delay}s;">${esc(d.text)}</div>`
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  render() {
+    if (!this.shellEl) return;
+    let bodyHtml = '';
+    if (this.stage === 'SETUP') bodyHtml = this.renderSetup();
+    else if (this.stage === 'BP') bodyHtml = this.renderBpThreeCol();
+    else if (this.stage === 'BP_REPORT') bodyHtml = this.renderBpReport();
+    else if (this.stage === 'SIM') bodyHtml = this.renderSimStage();
+    else bodyHtml = this.renderMatchReport();
+
+    const latestCaster = this.liveComments[0];
+    const footerHtml = `
+      <div class="em-footer-bar">
+        <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          ${
+            latestCaster
+              ? `<span style="color:#ff4d5a;font-weight:900;margin-right:6px;">● LIVE</span><strong style="color:#dfc184;">${esc(latestCaster.speaker)}：</strong><span style="color:#dce5f2;">${esc(latestCaster.text)}</span>`
+              : `<span style="color:#8d9aab;">《电竞之路》赛场模拟客户端 · S1-S16 时代装备/地图/符文/官方语音就绪</span>`
+          }
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0;">
+          ${this.stage === 'SETUP' ? `<button class="em-btn em-btn-gold" style="padding:7px 20px;" data-act="start-bp">进入赛场 BP 棋盘 →</button>` : ''}
+          ${this.stage === 'BP' && this.bp?.finished ? `<button class="em-btn em-btn-gold" style="padding:7px 18px;" data-act="to-bp-report">确认最终分路 · 生成第 1 轮 BP 战报 →</button>` : ''}
+          ${this.stage === 'BP' && this.bp?.finished ? `<button class="em-btn em-btn-blue" style="padding:7px 14px;" data-act="start-sim">跳过发BP直接开打 →</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    const bpBgHtml = this.stage === 'BP'
+      ? `<video class="em-bp-bg-video" src="${esc(this.emAsset('core_videos/bp_bg.mp4'))}" autoplay loop muted playsinline></video>`
+      : '';
+    const cinematicHtml = this.activeCinematic
+      ? this.activeCinematic.type === 'NEXUS_END'
+        ? (() => {
+            const c = this.activeCinematic;
+            // 蓝方赢则红方右上角基地爆炸(86%,14%)；红方赢则蓝方左下角基地爆炸(14%,86%)
+            const nx = c.winnerSide === 'BLUE' ? 86 : 14;
+            const ny = c.winnerSide === 'BLUE' ? 14 : 86;
+            const isWin = c.userWon;
+            return `<div class="em-nexus-overlay ${isWin ? 'victory' : 'defeat'}">
+              <img class="em-nexus-map" src="${esc(c.mapUrl)}" style="transform-origin:${nx}% ${ny}%;" alt="基地爆炸" />
+              <div class="em-nexus-flash"></div>
+              <div class="em-nexus-ring r1"></div>
+              <div class="em-nexus-ring r2"></div>
+              <div class="em-nexus-crystal"></div>
+              <div class="em-nexus-crest">
+                <div class="em-nexus-emblem">${isWin ? 'VICTORY' : 'DEFEAT'}</div>
+                <div class="em-nexus-sub">${isWin ? '胜 利' : '失 败'} · ${esc(c.winnerTag)} 摧毁敌方水晶枢纽</div>
+                <button class="em-btn ${isWin ? 'em-btn-gold' : 'em-btn-red'}" style="margin-top:18px;padding:9px 26px;font-size:14px;font-weight:900;" data-act="skip-cinematic">继续查看 MVP 与赛后战报 →</button>
+              </div>
+            </div>`;
+          })()
+        : `<div class="em-cinematic-layer">
+             <video class="em-cinematic-video" id="em-cinematic-vid" src="${esc(this.activeCinematic.url)}" autoplay playsinline></video>
+             <div class="em-cinematic-hud">
+               <span class="em-cinematic-tag">${esc(this.activeCinematic.label)}</span>
+               <button class="em-btn em-btn-gold" data-act="skip-cinematic">⏭ 跳过过场动画</button>
+             </div>
+           </div>`
+      : '';
+
+    const dbModalHtml = this.showDbPanel ? this.renderDbPanelOverlay() : '';
+    this.shellEl.innerHTML = `${bpBgHtml}${this.renderTopBroadcast()}<div class="em-body" style="z-index:1;">${bodyHtml}</div>${footerHtml}${dbModalHtml}${cinematicHtml}`;
+    const cVid = this.shellEl.querySelector('#em-cinematic-vid');
+    if (cVid) {
+      cVid.addEventListener('ended', () => this.closeCinematic());
+      cVid.addEventListener('error', () => this.closeCinematic());
+    }
+    this.bindEvents();
+  }
+
+  renderDbPanelOverlay() {
+    const peopleObj = this.esportsDb?.people || {};
+    const clubsObj = this.esportsDb?.clubs || {};
+    const curYear = Number(String(this.config.date || '').slice(0, 4)) || 2025;
+    const startYear = Number(this.overlay?.startYear) || curYear;
+    const q = this.dbSearch.trim().toLowerCase();
+
+    let listHtml = '';
+    let detailHtml = '<div style="color:#8d9aab;padding:24px;text-align:center;">点击左侧任意人物或俱乐部查看完整活档案与逐赛季十维</div>';
+
+    if (this.dbTab === 'PEOPLE') {
+      const items = Object.entries(peopleObj)
+        .filter(([, p]) => {
+          if (this.dbTypeFilter !== 'ALL' && !(p.types || []).includes(this.dbTypeFilter)) return false;
+          if (!q) return true;
+          return (
+            String(p.id || '').toLowerCase().includes(q) ||
+            String(p.name || '').toLowerCase().includes(q) ||
+            (p.aliases || []).some((a) => String(a).toLowerCase().includes(q))
+          );
+        })
+        .slice(0, 80);
+
+      if (!this.dbSelectedKey || !peopleObj[this.dbSelectedKey]) {
+        this.dbSelectedKey = items[0]?.[0] || null;
+      }
+
+      listHtml = items
+        .map(([k, p]) => {
+          const active = k === this.dbSelectedKey;
+          const ch = this.overlay?.playerChanges?.[k];
+          return `<div data-act="db-select" data-key="${esc(k)}" style="padding:7px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.06);background:${active ? 'rgba(200,170,110,0.22)' : 'transparent'};display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong style="color:${active ? '#ffd875' : '#e6d5b2'};">${esc(p.id)}</strong>
+              ${p.name ? `<span style="color:#8d9aab;font-size:11px;margin-left:5px;">${esc(p.name)}</span>` : ''}
+            </div>
+            <span style="font-size:10.5px;color:#7ce6ff;">${esc((p.types || []).join('/'))}${ch?.ovrDelta ? ` (${ch.ovrDelta > 0 ? '+' : ''}${ch.ovrDelta})` : ''}</span>
+          </div>`;
+        })
+        .join('') || '<div style="padding:16px;color:#8d9aab;">未找到匹配人物</div>';
+
+      const sel = this.dbSelectedKey ? peopleObj[this.dbSelectedKey] : null;
+      if (sel) {
+        const ch = this.overlay?.playerChanges?.[this.dbSelectedKey] || {};
+        const prof = resolvePlayerSeasonProfile({
+          db: this.esportsDb,
+          index: this.liveDbIndex,
+          ign: sel.id,
+          seasonId: this.config.seasonId,
+          role: sel.role || 'MID',
+          overlay: this.overlay,
+        });
+        const filteredBio = filterProfileByDivergence(sel.summary, {
+          startYear,
+          currentYear: curYear,
+          majorEvents: ch.majorEvents || [],
+        });
+        const sigText = (prof.signatures || []).map((s) => `${s.name}(${s.prof})`).join(' · ') || '无记录';
+        detailHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <strong style="font-size:18px;color:#ffd875;">${esc(sel.id)}</strong>
+              <span style="color:#b2bfd0;margin-left:8px;">${esc(sel.name || '')} · ${esc((sel.types || []).join('/'))} · ${esc(sel.birth || '')}</span>
+            </div>
+            ${prof.foundInDb ? `<span style="padding:3px 10px;border:1px solid #dfc184;border-radius:4px;color:#ffd875;font-weight:900;">${esc(this.config.seasonId)} OVR ${prof.ovr}</span>` : ''}
+          </div>
+          ${
+            (sel.types || []).includes('选手')
+              ? `<div style="margin-bottom:8px;padding:8px;background:rgba(10,200,249,0.08);border:1px solid rgba(10,200,249,0.28);border-radius:4px;font-size:11.5px;">
+                  <div style="color:#7ce6ff;font-weight:800;margin-bottom:4px;">当季十维属性（读取自原卡逐赛季十维表）：</div>
+                  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;color:#e6d5b2;">
+                    ${Object.entries(prof.ability).map(([k, v]) => `<span>${k} <strong>${v}</strong></span>`).join('')}
+                  </div>
+                  <div style="margin-top:6px;color:#dfc184;">绝活英雄：${esc(sigText)}</div>
+                  <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span style="color:#9ba7b8;">记录重大变故（平时保持稳定）：</span>
+                    <button class="em-btn" style="padding:2px 8px;font-size:11px;" data-act="db-major-event" data-key="${esc(this.dbSelectedKey)}" data-delta="3" data-label="大赛夺冠/状态爆棚(+3)">🏆 夺冠爆棚 +3</button>
+                    <button class="em-btn" style="padding:2px 8px;font-size:11px;" data-act="db-major-event" data-key="${esc(this.dbSelectedKey)}" data-delta="-6" data-label="严重伤病困扰(-6)">🩹 重伤困扰 -6</button>
+                    <button class="em-btn" style="padding:2px 8px;font-size:11px;" data-act="db-major-event" data-key="${esc(this.dbSelectedKey)}" data-delta="-4" data-label="高龄/长期低迷(-4)">📉 状态下滑 -4</button>
+                    <button class="em-btn" style="padding:2px 8px;font-size:11px;" data-act="db-major-event" data-key="${esc(this.dbSelectedKey)}" data-delta="0" data-label="恢复原卡基准">↩ 恢复基准</button>
+                  </div>
+                </div>`
+              : ''
+          }
+          <div style="font-size:12px;color:#dce5f2;white-space:pre-wrap;line-height:1.55;max-height:240px;overflow-y:auto;padding:8px;background:rgba(0,0,0,0.35);border-radius:4px;">${esc(filteredBio)}</div>
+        `;
+      }
+    } else {
+      const items = Object.entries(clubsObj).filter(([k, c]) => !q || k.toLowerCase().includes(q) || String(c.fullName || '').toLowerCase().includes(q));
+      if (!this.dbSelectedKey || !clubsObj[this.dbSelectedKey]) this.dbSelectedKey = items[0]?.[0] || null;
+      listHtml = items
+        .map(([k, c]) => `<div data-act="db-select" data-key="${esc(k)}" style="padding:7px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.06);background:${k === this.dbSelectedKey ? 'rgba(200,170,110,0.22)' : 'transparent'};">
+          <strong style="color:${k === this.dbSelectedKey ? '#ffd875' : '#e6d5b2'};">${esc(c.tag)}</strong>
+          <span style="color:#8d9aab;font-size:11px;margin-left:6px;">${esc(c.region || '')}</span>
+        </div>`)
+        .join('');
+      const selC = this.dbSelectedKey ? clubsObj[this.dbSelectedKey] : null;
+      if (selC) {
+        const filteredClub = filterProfileByDivergence(selC.summary, { startYear, currentYear: curYear });
+        detailHtml = `
+          <div style="font-size:17px;font-weight:900;color:#ffd875;margin-bottom:8px;">${esc(selC.tag)} · ${esc(selC.fullName)}</div>
+          <div style="font-size:12px;color:#dce5f2;white-space:pre-wrap;line-height:1.55;max-height:340px;overflow-y:auto;padding:8px;background:rgba(0,0,0,0.35);border-radius:4px;">${esc(filteredClub)}</div>
+        `;
+      }
+    }
+
+    const injPeople = (this.lastInjectionInfo?.matchedPeople || []).join('、') || '暂无';
+    const injClubs = (this.lastInjectionInfo?.matchedClubs || []).join('、') || '暂无';
+
+    return `
+      <div style="position:absolute;inset:0;z-index:88;background:rgba(3,8,18,0.96);display:flex;flex-direction:column;padding:14px;box-sizing:border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(200,170,110,0.4);padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="color:#ffd875;font-size:16px;">📚 全联盟活资料库（840 人物 · 87 俱乐部）</strong>
+            <button class="em-btn ${this.dbTab === 'PEOPLE' ? 'em-btn-gold' : ''}" data-act="db-tab" data-tab="PEOPLE">人物档案</button>
+            <button class="em-btn ${this.dbTab === 'CLUBS' ? 'em-btn-gold' : ''}" data-act="db-tab" data-tab="CLUBS">俱乐部档案</button>
+            <span style="font-size:11px;color:#8ceaff;">🦋 历史分歧点：${startYear} 年（自动屏蔽 ≥${startYear} 原历史赛果）</span>
+          </div>
+          <button class="em-btn" data-act="toggle-db-panel">✕ 关闭资料库</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="em-db-search" class="em-textarea" style="width:260px;padding:5px 10px;" value="${esc(this.dbSearch)}" placeholder="搜 ID / 真名 / 外号 / 黑称 / 队名..." />
+          ${
+            this.dbTab === 'PEOPLE'
+              ? ['ALL', '选手', '教练', '解说', '女'].map((t) => `<button class="em-btn ${this.dbTypeFilter === t ? 'em-btn-blue' : ''}" data-act="db-type" data-type="${t}">${t === 'ALL' ? '全部' : t === '女' ? '女主持/嘉宾' : t}</button>`).join('')
+              : ''
+          }
+          <span style="margin-left:auto;font-size:11px;color:#9ba7b8;">👁️ 本轮已静默注入 AI：人物[${esc(injPeople)}] · 俱乐部[${esc(injClubs)}]</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:250px 1fr;gap:12px;flex:1;min-height:0;">
+          <div style="border:1px solid rgba(200,170,110,0.3);border-radius:4px;overflow-y:auto;background:rgba(6,14,28,0.85);">${listHtml}</div>
+          <div style="border:1px solid rgba(200,170,110,0.3);border-radius:4px;padding:12px;overflow-y:auto;background:rgba(6,14,28,0.85);">${detailHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderSetup() {
+    const seasonObj = this.seasons[this.config.seasonId] || {};
+    const teams = seasonObj.teams || [];
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    const bluePlayers = this.getTeamPlayers(this.config.blueTeamTag, 'BLUE');
+    const redPlayers = this.getTeamPlayers(this.config.redTeamTag, 'RED');
+
+    const seasonOpts = Object.keys(this.seasons)
+      .map((s) => `<option value="${s}" ${s === this.config.seasonId ? 'selected' : ''}>${s} (${this.seasons[s].year} · ${esc(this.seasons[s].identity || this.seasons[s].name)})</option>`)
+      .join('');
+    const teamOpts = (sel) =>
+      teams.map((t) => `<option value="${esc(t.tag)}" ${t.tag === sel ? 'selected' : ''}>${esc(t.tag)}（${esc(t.tier)}）</option>`).join('');
+
+    const renderRosterRow = (p, side) => {
+      const tagColor = side === 'BLUE' ? '#6fe3ff' : '#ff8c9b';
+      const badge =
+        p.source === 'butterfly'
+          ? `<span style="font-size:10px;color:#ffd875;margin-left:5px;" title="已从活卡【世界.选手状态】自动同步蝴蝶效应转会">🦋转会</span>`
+          : p.source === 'live'
+            ? `<span style="font-size:10px;color:#7ce6ff;margin-left:5px;" title="已从活卡【所属战队.首发】实时同步">●活卡</span>`
+            : '';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.06);background:${p.isProtagonist ? 'rgba(200,170,110,0.16)' : 'transparent'};">
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;">
+          <strong style="color:${tagColor};flex-shrink:0;">[${ROLE_CN[p.role]}]</strong>
+          ${
+            p.isProtagonist
+              ? `<span>${esc(p.fullName)} ★主角</span>`
+              : `<span style="color:#8d9aab;font-size:11.5px;">${esc(p.teamTag)}</span><input type="text" data-roster-side="${side}" data-roster-role="${p.role}" value="${esc(p.ign)}" title="若剧情发生未录入变量的临时转会/替补，可直接点此改名" style="background:rgba(255,255,255,0.05);border:1px solid rgba(200,170,110,0.28);color:#f3e6c8;border-radius:3px;padding:2px 6px;font-size:12.5px;width:118px;font-weight:700;" />${badge}`
+          }
+        </div>
+        <span style="color:#dfc184;font-weight:800;flex-shrink:0;">OVR ${p.ovr}</span>
+      </div>`;
+    };
+
+    return `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div class="em-center-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:14px;font-weight:900;color:#7ce6ff;">蓝方 ${esc(this.config.blueTeamTag)} 首发名单</span>
+            <span style="font-size:10.5px;color:#8d9aab;">自动读活卡转会 · 支持直接改名</span>
+          </div>
+          ${bluePlayers.map((p) => renderRosterRow(p, 'BLUE')).join('')}
+        </div>
+        <div class="em-center-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:14px;font-weight:900;color:#ff8c9b;">红方 ${esc(this.config.redTeamTag)} 首发名单</span>
+            <span style="font-size:10.5px;color:#8d9aab;">自动读活卡转会 · 支持直接改名</span>
+          </div>
+          ${redPlayers.map((p) => renderRosterRow(p, 'RED')).join('')}
+        </div>
+      </div>
+
+      <div class="em-center-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:12.5px;color:#dfc184;">
+            <strong>当前赛季机制（自动读变量锁定）：</strong>
+            ${mech.summaryTags.map((t) => `<span style="padding:2px 7px;margin-left:5px;border:1px solid #0ac8f9;color:#8ceaff;font-size:11px;border-radius:3px;">${esc(t)}</span>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="em-btn" data-act="sync-card">↻ 同步角色卡变量</button>
+            <button class="em-btn" data-act="toggle-manual">${this.showManualOverride ? '▲ 收起手动调整' : '⚙️ 手动切换赛季/对阵（预览用）'}</button>
+          </div>
+        </div>
+        ${
+          this.showManualOverride
+            ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;">
+                <div><label style="font-size:11px;color:#9ba7b8;">赛季 (S1–S16)</label><select data-cfg="seasonId" class="em-textarea" style="padding:5px;">${seasonOpts}</select></div>
+                <div><label style="font-size:11px;color:#9ba7b8;">日期</label><input type="text" data-cfg="date" class="em-textarea" style="padding:5px;" value="${esc(this.config.date)}" /></div>
+                <div><label style="font-size:11px;color:#9ba7b8;">赛制 / 阵营</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                    <select data-cfg="bo" class="em-textarea" style="padding:5px;"><option value="BO1" ${this.config.bo === 'BO1' ? 'selected' : ''}>BO1</option><option value="BO3" ${this.config.bo === 'BO3' ? 'selected' : ''}>BO3</option><option value="BO5" ${this.config.bo === 'BO5' ? 'selected' : ''}>BO5</option></select>
+                    <select data-cfg="userSide" class="em-textarea" style="padding:5px;"><option value="BLUE" ${this.config.userSide === 'BLUE' ? 'selected' : ''}>蓝方</option><option value="RED" ${this.config.userSide === 'RED' ? 'selected' : ''}>红方</option></select>
+                  </div>
+                </div>
+                <div><label style="font-size:11px;color:#9ba7b8;">蓝方战队</label><select data-cfg="blueTeamTag" class="em-textarea" style="padding:5px;">${teamOpts(this.config.blueTeamTag)}</select></div>
+                <div><label style="font-size:11px;color:#9ba7b8;">红方战队</label><select data-cfg="redTeamTag" class="em-textarea" style="padding:5px;">${teamOpts(this.config.redTeamTag)}</select></div>
+                <div><label style="font-size:11px;color:#9ba7b8;">主角 ID / 位置</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                    <input type="text" data-cfg="userIgn" class="em-textarea" style="padding:5px;" value="${esc(this.config.userIgn)}" />
+                    <select data-cfg="userRole" class="em-textarea" style="padding:5px;">${ROLES.map((r) => `<option value="${r}" ${r === this.config.userRole ? 'selected' : ''}>${ROLE_CN[r]}</option>`).join('')}</select>
+                  </div>
+                </div>
+              </div>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
+  renderBpThreeCol() {
+    const bp = this.bp;
+    const step = getCurrentBpStep(bp);
+    const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+    const spellIcon = (id) => SUMMONER_SPELLS.find((s) => s.id === id)?.icon || SUMMONER_SPELLS[0].icon;
+
+    const renderRosterCol = (side) => {
+      const isRed = side === 'RED';
+      const picks = bp.picks[side];
+      return `
+        <div class="em-roster-col">
+          ${picks
+            .map((slot, idx) => {
+              const c = slot.champId ? this.championsById[slot.champId] : null;
+              const lo = this.loadouts[side]?.[slot.role];
+              const ks = this.getKeystoneMeta(lo, mech.seasonNum);
+              const isTurn = step && step.type === 'PICK' && step.side === side && !slot.champId && picks.findIndex((x) => !x.champId) === idx;
+              const isSelected = side === bp.userSide && this.activeLoadoutRole === slot.role && bp.finished;
+              const isSwapSrc = this.swapSelection && this.swapSelection.side === side && this.swapSelection.role === slot.role;
+              const bgStyle = c ? `background-image:url('${SPLASH_CDN}${encodeURIComponent(c.id)}_0.jpg')` : '';
+              return `
+                <div class="em-player-card ${isRed ? 'red' : ''} ${isTurn ? 'active-turn' : ''} ${isSelected ? 'selected' : ''} ${isSwapSrc ? 'swap-src' : ''}" style="${bgStyle}" data-act="select-prep-role" data-side="${side}" data-role="${slot.role}">
+                  <div class="em-hero-circle">${c ? `<img src="${esc(c.icon)}" />` : ROLE_CN[slot.role]}</div>
+                  <div class="em-card-info">
+                    <div class="em-card-champ">${c ? esc(c.name) : '等待选用'}</div>
+                    <div class="em-card-ign">[${ROLE_CN[slot.role]}] ${esc(slot.player.fullName)} (${slot.player.ovr})${slot.player.isProtagonist ? ' ★' : ''}</div>
+                    ${
+                      lo
+                        ? `<div class="em-card-loadout">
+                            <img src="${esc(spellIcon(lo.spellD))}" /><img src="${esc(spellIcon(lo.spellF))}" />
+                            <img class="rune-ico" src="${esc(ks.icon)}" />
+                            <span style="font-size:10.5px;color:#e6d5b2;">${esc(ks.name)}</span>
+                          </div>`
+                        : ''
+                    }
+                  </div>
+                  ${side === bp.userSide && c ? `<button class="em-swap-mini" data-act="swap-btn" data-side="${side}" data-role="${slot.role}">⇄ 换位</button>` : ''}
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    };
+
+    const centerHtml = bp.finished ? this.renderRunePrepCenter(mech) : this.renderChampPoolCenter();
+    return `
+      <div class="em-three-col">
+        ${renderRosterCol('BLUE')}
+        <div class="em-center-stage">${centerHtml}</div>
+        ${renderRosterCol('RED')}
+      </div>
+    `;
+  }
+
+  renderChampPoolCenter() {
+    const bp = this.bp;
+    const used = getUnavailableChampIds(bp);
+    const fearlessSet = new Set(bp.fearless ? bp.fearlessLocked : []);
+    const opSet = new Set(this.seasonMeta[this.config.seasonId] || []);
+    const myCombos = detectTeamCombos(bp.picks[bp.userSide]);
+    const q = this.searchQuery.trim().toLowerCase();
+    const maxSeason = bp.seasonNum || 16;
+    const eraPool = this.champions.filter((c) => (Number(c.releaseSeason) || 1) <= maxSeason);
+    const filtered = eraPool.filter((c) => {
+      if (this.roleFilter !== 'ALL' && !c.roles.includes(this.roleFilter)) return false;
+      if (!q) return true;
+      return c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || (c.aliases || []).some((a) => a.toLowerCase().includes(q));
+    });
+
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          ${['ALL', ...ROLES].map((r) => `<button class="em-btn ${this.roleFilter === r ? 'em-btn-blue' : ''}" data-act="bp-role" data-role="${r}">${r === 'ALL' ? '全部' : ROLE_CN[r]}</button>`).join('')}
+          <span style="font-size:11px;color:#8d9aab;margin-left:4px;">S${maxSeason} 可选池 ${eraPool.length}/${this.champions.length}</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="em-btn" data-act="bp-undo" ${bp.history.length ? '' : 'disabled'}>↩ 撤销</button>
+          <button class="em-btn" data-act="bp-ai-step">🤖 AI 帮选</button>
+          <button class="em-btn em-btn-gold" data-act="bp-auto-finish">⚡ 一键完成 BP 进入符文整备</button>
+        </div>
+      </div>
+      <input type="text" id="em-champ-search" class="em-textarea" style="padding:6px 10px;margin-bottom:8px;" value="${esc(this.searchQuery)}" placeholder="搜索英雄名或绰号（如：青钢影、沙皇、小炮、瞎子）" />
+      ${myCombos.length ? `<div style="margin-bottom:7px;font-size:11.5px;color:#ffd875;padding:4px 8px;background:rgba(200,170,110,0.16);border:1px solid #dfc184;">✨ 已激活经典赛场羁绊：${myCombos.map((cb) => `<strong>${esc(cb.name)}</strong>（${esc(cb.desc)} +${cb.bonus}）`).join(' ｜ ')}</div>` : ''}
+      <div class="em-champ-grid">
+        ${filtered
+          .map((c) => {
+            const isUsed = used.has(c.id);
+            const isFearless = fearlessSet.has(c.id);
+            const isOp = opSet.has(c.id);
+            return `
+              <div class="em-champ-tile ${isUsed ? 'disabled' : ''}" data-act="bp-pick" data-champ="${esc(c.id)}" title="${esc(c.name)}${isOp ? '（当季版本 OP）' : ''}">
+                ${isFearless ? `<span class="em-fearless-tag">全局锁</span>` : isOp ? `<span class="em-fearless-tag" style="background:#c8aa6e;color:#060d18;font-weight:900;">OP</span>` : ''}
+                <img src="${esc(c.icon)}" loading="lazy" />
+                <div class="em-champ-name">${esc(c.name)}</div>
+              </div>`;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  /**
+   * 1:1 复刻参考图中央「赛前整备 · 完整符文重铸树 / 老赛季符文页镶嵌」
+   */
+  renderRunePrepCenter(mech) {
+    const userSide = this.bp.userSide;
+    const activeRole = this.activeLoadoutRole || this.config.userRole;
+    const picks = this.bp.picks[userSide];
+    const activeSlot = picks.find((s) => s.role === activeRole) || picks[0];
+    const lo = this.loadouts[userSide][activeRole];
+    const spellIcon = (id) => SUMMONER_SPELLS.find((s) => s.id === id)?.icon || SUMMONER_SPELLS[0].icon;
+
+    const topPlayerBar = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div>
+          <span style="font-size:15px;font-weight:900;color:#dfc184;">✦ 赛前整备</span>
+          <span style="font-size:11.5px;color:#8d9aab;margin-left:8px;">${mech.seasonNum >= 8 ? `${mech.seasonId} 符文重铸 · 五系主副符文 + 独立三行属性碎片` : `${mech.seasonId} 经典天赋基石 + 老版符文页镶嵌`}</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="em-btn" data-act="reset-loadout">恢复推荐</button>
+        </div>
+      </div>
+      <div class="em-prep-players">
+        ${picks
+          .map((s) => {
+            const c = this.championsById[s.champId];
+            const sLo = this.loadouts[userSide][s.role];
+            const ks = this.getKeystoneMeta(sLo, mech.seasonNum);
+            return `
+              <div class="em-prep-ptab ${s.role === activeRole ? 'active' : ''}" data-act="select-prep-role" data-side="${userSide}" data-role="${s.role}">
+                <img src="${esc(c?.icon || '')}" />
+                <div style="min-width:0;">
+                  <div style="font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ROLE_CN[s.role]}·${esc(s.player.ign)}</div>
+                  <div style="font-size:10px;color:#c8aa6e;">${esc(ks.name)}</div>
+                </div>
+              </div>`;
+          })
+          .join('')}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;padding:6px 10px;background:#060e1b;border:1px solid rgba(200,170,110,0.25);">
+        <span style="font-size:12px;font-weight:800;color:#fff;">[${ROLE_CN[activeRole]}] ${esc(activeSlot.player.fullName)}</span>
+        <span style="font-size:11px;color:#9ba7b8;">召唤师技能 (D/F)：</span>
+        ${SUMMONER_SPELLS.map((sp) => `<button class="em-btn ${lo.spellF === sp.id || lo.spellD === sp.id ? 'em-btn-gold' : ''}" style="padding:2px 6px;display:inline-flex;align-items:center;gap:4px;" data-act="set-spellf" data-spell="${esc(sp.id)}"><img src="${esc(sp.icon)}" style="width:16px;height:16px;" />${esc(sp.name)}</button>`).join('')}
+      </div>
+    `;
+
+    // S1–S7 老赛季：经典天赋 + 符文页镶嵌
+    if (mech.seasonNum < 8 || lo.mode === 'CLASSIC') {
+      const ks = this.getKeystoneMeta(lo, mech.seasonNum);
+      const cl = lo.classic || {};
+      return `
+        ${topPlayerBar}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="em-rune-col">
+            <div style="font-size:12.5px;font-weight:800;color:#dfc184;margin-bottom:8px;">老赛季三系基石天赋（S1–S7）</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+              ${CLASSIC_KEYSTONES.map((k) => `
+                <div class="em-prep-ptab ${lo.keystoneId === k.id ? 'active' : ''}" data-act="set-classic-ks" data-ks="${esc(k.id)}">
+                  <img src="${esc(k.icon)}" />
+                  <div><div style="font-size:11.5px;font-weight:800;">${esc(k.name)}</div><div style="font-size:10px;color:#9ba7b8;">${esc(k.tree)}</div></div>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="em-rune-col">
+            <div style="font-size:12.5px;font-weight:800;color:#dfc184;margin-bottom:8px;">老版符文页镶嵌（印记×9 / 符印×9 / 雕纹×9 / 精华×3）</div>
+            ${[
+              ['mark', '🔴 红色印记 ×9', CLASSIC_RUNE_SLOTS.marks],
+              ['seal', '🟡 黄色符印 ×9', CLASSIC_RUNE_SLOTS.seals],
+              ['glyph', '🔵 蓝色雕纹 ×9', CLASSIC_RUNE_SLOTS.glyphs],
+              ['quint', '🟣 紫色大精华 ×3', CLASSIC_RUNE_SLOTS.quints],
+            ]
+              .map(
+                ([field, label, opts]) => `
+                <div style="margin-bottom:8px;">
+                  <div style="font-size:11px;color:#9ba7b8;margin-bottom:3px;">${label}</div>
+                  <select class="em-textarea" style="padding:5px;" data-classic-slot="${field}">
+                    ${opts.map((o) => `<option value="${esc(o)}" ${cl[field] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+                  </select>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // S8–S16 现代完整五系符文重铸树
+    const pTree = RUNE_TREES[lo.primaryTree] || RUNE_TREES.Precision;
+    const sTree = RUNE_TREES[lo.secondaryTree] || RUNE_TREES.Resolve;
+    const ks = this.getKeystoneMeta(lo, mech.seasonNum);
+
+    return `
+      ${topPlayerBar}
+      <div class="em-tree-tabs">
+        ${Object.values(RUNE_TREES)
+          .map(
+            (t) => `<button class="em-tree-tab ${t.id === pTree.id ? 'active' : ''}" data-act="set-ptree" data-tree="${t.id}"><img src="${esc(t.icon)}" />${esc(t.name)}</button>`
+          )
+          .join('')}
+      </div>
+      <div class="em-rune-builder-grid">
+        <div class="em-rune-col">
+          <div style="font-size:12px;font-weight:800;color:${pTree.color};margin-bottom:4px;">主系 · ${esc(pTree.name)}（每行选一枚）</div>
+          <div class="em-rune-row">
+            ${pTree.keystones.map((k) => `<div class="em-rune-node keystone ${lo.keystoneId === k.id ? 'active' : ''}" data-act="set-ks" data-ks="${k.id}"><img src="${esc(k.icon)}" /><span>${esc(k.name)}</span></div>`).join('')}
+          </div>
+          ${pTree.rows
+            .map(
+              (row, rIdx) => `<div class="em-rune-row">${row.map((r) => `<div class="em-rune-node ${lo.primaryMinors?.[rIdx] === r.id ? 'active' : ''}" data-act="set-pminor" data-row="${rIdx}" data-rune="${r.id}"><img src="${esc(r.icon)}" /><span>${esc(r.name)}</span></div>`).join('')}</div>`
+            )
+            .join('')}
+        </div>
+
+        <div class="em-rune-col">
+          <div style="font-size:12px;font-weight:800;color:${sTree.color};margin-bottom:6px;">副系 · ${esc(sTree.name)}（任选两枚）</div>
+          <div style="display:flex;gap:6px;justify-content:space-around;margin-bottom:6px;">
+            ${Object.values(RUNE_TREES)
+              .filter((t) => t.id !== pTree.id)
+              .map((t) => `<button class="em-btn ${t.id === sTree.id ? 'em-btn-gold' : ''}" style="padding:3px 7px;font-size:11px;" data-act="set-stree" data-tree="${t.id}">${esc(t.name)}</button>`)
+              .join('')}
+          </div>
+          ${sTree.rows
+            .map(
+              (row, rIdx) => `<div class="em-rune-row">${row.map((r) => `<div class="em-rune-node ${(lo.secondaryMinors || []).includes(r.id) ? 'active' : ''}" data-act="set-sminor" data-row="${rIdx}" data-rune="${r.id}"><img src="${esc(r.icon)}" /><span>${esc(r.name)}</span></div>`).join('')}</div>`
+            )
+            .join('')}
+          <div style="margin-top:10px;border-top:1px solid rgba(200,170,110,0.2);padding-top:8px;">
+            <div style="font-size:11px;color:#c8aa6e;font-weight:800;">属性碎片（三行独立选择）</div>
+            ${STAT_SHARDS.map(
+              (sh, sIdx) => `
+              <div class="em-shard-row">
+                <span style="font-size:10.5px;color:#8d9aab;">${sh.row}</span>
+                ${sh.options.map((o) => `<button class="em-shard-btn ${lo.shards?.[sIdx] === o.id ? 'active' : ''}" data-act="set-shard" data-row="${sIdx}" data-shard="${o.id}">${o.short}</button>`).join('')}
+              </div>`
+            ).join('')}
+          </div>
+        </div>
+
+        <div class="em-keystone-sanctuary">
+          <div style="font-size:11px;color:#c8aa6e;">${esc(pTree.name)} · 基石符文</div>
+          <img src="${esc(ks.icon)}" />
+          <div style="font-size:16px;font-weight:900;color:#fff5dc;">${esc(ks.name)}</div>
+          <div style="font-size:11.5px;color:#b2bfd0;line-height:1.5;margin:8px 0 12px;">${esc(ks.desc || '')}</div>
+          <div style="font-size:11px;color:#9ba7b8;text-align:left;border-top:1px solid rgba(200,170,110,0.25);padding-top:8px;line-height:1.55;">
+            ${esc(formatLoadoutSummary(lo, mech.seasonNum))}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderBpReport() {
+    return `
+      <div class="em-center-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:14px;font-weight:900;color:#dfc184;">📋 第 1 轮导演战报：BP 与完整符文页（发给 AI 写赛前 BP 博弈与握手，AI 会自动停笔）</span>
+          <div style="display:flex;gap:8px;">
+            <button class="em-btn" data-act="back-to-bp">← 返回微调符文/分路</button>
+            <button class="em-btn em-btn-gold" data-act="start-sim">⚔️ 进入召唤师峡谷 · 开始比赛 →</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input type="text" id="em-bp-extra" class="em-textarea" style="padding:6px 10px;" value="${esc(this.bpExtraNote)}" placeholder="可选：补充赛前剧情要求（如：赛前放狠话、解说调侃某手科研选人）" />
+          <button class="em-btn" data-act="rebuild-bp-report">刷新战报</button>
+        </div>
+        <textarea class="em-textarea" id="em-bp-directive-box" rows="18" style="font-family:Consolas,monospace;line-height:1.55;">${esc(this.bpDirective)}</textarea>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:10px;">
+          <button class="em-btn" data-act="copy-bp-report">📋 一键复制 BP 战报</button>
+          <button class="em-btn em-btn-blue" data-act="send-bp-report">🚀 一键发送 BP 战报给酒馆 AI</button>
+        </div>
+      </div>
+    `;
+  }
+
+  renderSimStage() {
+    const sim = this.sim;
+    const b = sim.teams.BLUE;
+    const r = sim.teams.RED;
+    const myTeam = sim.teams[sim.userSide];
+    const curNode = !sim.finished ? sim.nodes[sim.nodeIndex] : null;
+    const goldDiff = b.gold - r.gold;
+    const mapUrl = new URL(`../assets/${sim.mapAsset.file}`, import.meta.url).href;
+
+    const renderMainCanvas = () => {
+      if (this.simViewMode === 'SKIRMISH' && sim.lastSkirmish) {
+        const sk = sim.lastSkirmish;
+        const frame = sk.frames[Math.min(this.skirmishFrameIdx, sk.frames.length - 1)] || sk.frames[0];
+        const isFinalFrame = this.skirmishFrameIdx >= sk.frames.length - 1;
+        // 直接放大真实的召唤师峡谷地形（锁定到本次战斗坐标），保证 100% 在真实峡谷地面交锋，绝不跑出地图边缘
+        const fx = Math.min(82, Math.max(18, Number(sk.focusX) || 50));
+        const fy = Math.min(82, Math.max(18, Number(sk.focusY) || 50));
+
+        // 找出当前拍释放技能的主角，弹出英雄原画 Cut-in 技能横幅（纯英雄原画，绝无真人脸穿帮！）
+        let activeCaster = null;
+        let activeSpell = null;
+        for (const f of sk.fighters) {
+          const st = frame.states[f.id];
+          if (st?.cast) {
+            activeCaster = f;
+            activeSpell = st.cast;
+            break;
+          }
+        }
+        const cutinHtml =
+          activeCaster && activeSpell
+            ? `<div class="em-cutin-banner ${activeCaster.side === 'RED' ? 'red' : ''}" style="background-image:url('${SPLASH_CDN}${encodeURIComponent(activeCaster.champId)}_0.jpg');">
+                 <img class="em-cutin-spell-ico" src="${esc(activeSpell.icon)}" />
+                 <div>
+                   <div style="font-size:11px;color:#ffd875;font-weight:800;">${esc(activeCaster.fullName)} · ${esc(activeCaster.champName)}</div>
+                   <div style="font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 8px #000;">[${esc(activeSpell.key)}] ${esc(activeSpell.name)}</div>
+                 </div>
+               </div>`
+            : '';
+
+        const flashGhosts = sk.fighters
+          .map((f) => {
+            const st = frame.states[f.id];
+            if (!st?.flashGhost) return '';
+            return `<div style="position:absolute;left:${st.flashGhost.x}%;top:${st.flashGhost.y}%;width:44px;height:44px;border-radius:999px;transform:translate(-50%,-50%);border:2px dashed #ffd875;background:rgba(255,216,117,0.24);z-index:5;"></div>`;
+          })
+          .join('');
+
+        const heroNodes = sk.fighters
+          .map((f) => {
+            const st = frame.states[f.id];
+            return `
+            <div class="em-bt-hero ${f.side === 'RED' ? 'red' : ''} ${f.isProtagonist ? 'protag' : ''} ${!st.alive ? 'dead' : ''} ${st.hit ? 'hit-shake' : ''} ${st.lunge ? 'lunging' : ''}" style="left:${st.x}%;top:${st.y}%;">
+              <div class="em-bt-nametag">${esc(f.fullName)}</div>
+              <div class="em-bt-hp">
+                <div class="em-bt-hp-delay" style="width:${st.hp}%;"></div>
+                <div class="em-bt-hp-fill" style="width:${st.hp}%;"></div>
+                <div class="em-bt-hp-ticks"></div>
+              </div>
+              <div class="em-bt-avatar">
+                <img src="${esc(f.champIcon)}" alt="${esc(f.champName)}" />
+                ${!st.alive ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff4d5a;font-size:20px;font-weight:900;text-shadow:0 0 6px #000;">✕</div>` : ''}
+              </div>
+              ${st.cast ? `<div class="em-bt-skill-badge"><img src="${esc(st.cast.icon)}" /><span>[${esc(st.cast.key)}] ${esc(st.cast.name)}</span></div>` : ''}
+              ${st.dmg > 0 ? `<div class="em-bt-dmg">-${st.dmg}!</div>` : ''}
+            </div>`;
+          })
+          .join('');
+
+        return `
+          <img class="em-bt-map-zoom" src="${esc(mapUrl)}" style="transform-origin:${fx}% ${fy}%;transform:scale(2.35);" alt="召唤师峡谷实战特写" />
+          <div class="em-bt-vignette"></div>
+          <div class="em-bt-hud-top">
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <span class="em-bt-pill">⚔️ 实战特写 · ${esc(sk.areaLabel)}（第 ${this.skirmishFrameIdx + 1}/${sk.frames.length} 拍）</span>
+              <div class="em-bt-step-bar">
+                ${sk.frames.map((_, idx) => `<div class="em-bt-step-dot ${idx === this.skirmishFrameIdx ? 'active' : idx < this.skirmishFrameIdx ? 'done' : ''}"></div>`).join('')}
+              </div>
+            </div>
+            ${
+              isFinalFrame
+                ? `<span class="em-bt-pill" style="border-color:${sk.winnerSide === 'BLUE' ? '#0ac8f9' : '#e84057'};color:#fff5dc;">${esc(sk.headline)} ｜ 我方经济 ${sk.userGoldDelta >= 0 ? '+' : ''}${(sk.userGoldDelta / 1000).toFixed(1)}k</span>`
+                : `<span class="em-bt-pill" style="color:#8ceaff;">交锋进行中…</span>`
+            }
+          </div>
+          ${cutinHtml}
+          ${flashGhosts}
+          ${heroNodes}
+          <div class="em-bt-footer">
+            <div style="padding:6px 12px;background:rgba(4,10,20,0.92);border-left:3px solid #dfc184;font-size:13px;color:#fff5dc;max-width:66%;font-weight:700;">
+              ${esc(frame.caption)}
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              <button class="em-btn" data-act="replay-skirmish">🔄 重播本波交锋</button>
+              <button class="em-btn em-btn-gold" data-act="back-to-map">${sim.finished ? '🏆 返回终局全景 →' : '🗺️ 返回全景继续指挥 →'}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 全景地图态势
+      return `
+        <div style="display:flex;align-items:center;justify-content:center;gap:22px;width:100%;height:100%;padding:10px;box-sizing:border-box;">
+          <div class="em-minimap-large" style="width:min(385px, 94%);">
+            <img class="bg" src="${esc(mapUrl)}" alt="召唤师峡谷" />
+            <img class="em-obj-icon" src="${esc(this.emAsset('icons/baron.png'))}" style="left:38.5%;top:34%;" title="纳什男爵坑" />
+            <img class="em-obj-icon" src="${esc(this.emAsset('icons/dragon_fiery.png'))}" style="left:66.5%;top:64%;" title="元素小龙坑" />
+            ${RIFT_TOWERS.BLUE.map((t, i) => `<img class="em-tower-img ${i < r.towers ? 'destroyed' : ''}" src="${esc(this.emAsset('icons/tower_blue.png'))}" style="left:${t.x}%;top:${t.y}%;" />`).join('')}
+            ${RIFT_TOWERS.RED.map((t, i) => `<img class="em-tower-img ${i < b.towers ? 'destroyed' : ''}" src="${esc(this.emAsset('icons/tower_red.png'))}" style="left:${t.x}%;top:${t.y}%;" />`).join('')}
+            ${[...b.players, ...r.players]
+              .map(
+                (p) => `<div class="em-map-hero ${p.side === 'RED' ? 'red' : ''} ${p.isProtagonist ? 'protag' : ''} ${!p.alive ? 'dead' : ''}" style="left:${p.x}%;top:${p.y}%;" title="${esc(p.fullName)} (${esc(p.champName)}) ${p.k}/${p.d}/${p.a}"><img src="${esc(p.champIcon)}" /></div>`
+              )
+              .join('')}
+          </div>
+          <div style="max-width:340px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:13px;font-weight:900;color:#dfc184;">🗺️ ${esc(sim.mapAsset.eraLabel)}</div>
+            <div style="font-size:12px;color:#b2bfd0;line-height:1.5;">
+              ${curNode ? `即将进入 <strong style="color:#fff5dc;">${curNode.minute} 分钟 · ${esc(curNode.title)}</strong>，核心争夺：<strong style="color:#7ce6ff;">${esc(curNode.objective)}</strong>。请在下方选择战术决策卡开战！` : `本局比赛已结束！点击下方按钮查看 MVP 并生成第 2 轮赛后导演战报。`}
+            </div>
+            ${sim.lastSkirmish ? `<button class="em-btn" style="align-self:flex-start;" data-act="show-skirmish">🎬 回看上波实战特写</button>` : ''}
+            <div style="max-height:175px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+              ${sim.events.slice(-3).reverse().map((ev) => `<div style="font-size:11.5px;padding:6px 8px;background:rgba(255,255,255,0.05);border-left:2.5px solid #c8aa6e;line-height:1.45;">${esc(ev.summary)}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const drawerHtml = this.showStatsDrawer
+      ? `<div class="em-stats-drawer">
+           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+             <strong style="color:#dfc184;">📊 10 人实时 KDA 与出装面板</strong>
+             <button class="em-btn" style="padding:2px 8px;" data-act="toggle-stats">✕ 关闭</button>
+           </div>
+           <table class="em-stats-table">
+             <thead><tr><th>选手</th><th>KDA</th><th>装备</th><th>经济</th></tr></thead>
+             <tbody>
+               ${[...b.players, ...r.players]
+                 .map(
+                   (p) => `<tr style="background:${p.isProtagonist ? 'rgba(200,170,110,0.18)' : 'transparent'};">
+                     <td style="color:${p.side === 'BLUE' ? '#7ce6ff' : '#ff8c9b'};font-weight:700;white-space:nowrap;">${esc(p.fullName)}${p.isProtagonist ? '★' : ''}</td>
+                     <td><strong>${p.k}/${p.d}/${p.a}</strong></td>
+                     <td><div style="display:flex;gap:3px;flex-wrap:wrap;align-items:center;">${(p.items || []).map((it) => `<img src="${esc(it.icon)}" title="${esc(it.name)}${it.kind === 'completed' ? '（成装）' : it.kind === 'starter' ? '（出门装）' : it.kind === 'consumable' ? '（消耗品/真眼）' : '（散件）'}" style="width:19px;height:19px;border-radius:2px;border:1px solid ${it.isCompleted ? '#dfc184' : 'rgba(130,150,175,0.45)'};opacity:${it.isCompleted ? '1' : '0.88'};" />`).join('') || '<span style="color:#5b6778;">散件</span>'}</div></td>
+                     <td>${(p.gold / 1000).toFixed(1)}k</td>
+                   </tr>`
+                 )
+                 .join('')}
+             </tbody>
+           </table>
+         </div>`
+      : '';
+
+    return `
+      <div class="em-battle-screen">
+        <div class="em-battle-topbar">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+            ${this.getTeamLogoHtml(b.tag)}
+            <strong style="color:#7ce6ff;font-size:15px;">${esc(b.tag)}</strong>
+            <span style="color:#b2bfd0;">塔 ${b.towers} · 龙 ${b.dragons}${sim.mechanics.hasGrubs ? ` · 虫 ${b.grubs}` : ''} · 大龙 ${b.barons} · ${(b.gold / 1000).toFixed(1)}k</span>
+          </div>
+          <div style="text-align:center;">
+            <span style="font-size:20px;font-weight:900;color:#7ce6ff;">${b.kills}</span>
+            <span style="color:#dfc184;margin:0 8px;font-weight:900;">${sim.minute}:00</span>
+            <span style="font-size:20px;font-weight:900;color:#ff8c9b;">${r.kills}</span>
+            <span style="font-size:11px;color:#ffd875;margin-left:10px;">${goldDiff >= 0 ? b.tag : r.tag} +${(Math.abs(goldDiff) / 1000).toFixed(1)}k</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px;">
+            <span style="color:#b2bfd0;">${(r.gold / 1000).toFixed(1)}k · 大龙 ${r.barons}${sim.mechanics.hasGrubs ? ` · 虫 ${r.grubs}` : ''} · 龙 ${r.dragons} · 塔 ${r.towers}</span>
+            <strong style="color:#ff8c9b;font-size:15px;">${esc(r.tag)}</strong>
+            ${this.getTeamLogoHtml(r.tag)}
+          </div>
+        </div>
+
+        <div class="em-battle-stage-wide">
+          ${renderMainCanvas()}
+          ${drawerHtml}
+        </div>
+
+        <div class="em-battle-deck">
+          <div class="em-my5-strip">
+            ${myTeam.players
+              .map(
+                (p) => `<div class="em-my5-cell ${p.isProtagonist ? 'protag' : ''}" title="${esc(p.fullName)} · ${esc(p.champName)} · ${(p.items || []).map((x) => x.name).join('+') || '散件'}">
+                  <img src="${esc(p.champIcon)}" />
+                  <div style="color:${p.isProtagonist ? '#ffd875' : '#e6d5b2'};font-weight:700;">${p.k}/${p.d}/${p.a}</div>
+                  <div style="color:#8d9aab;font-size:9.5px;">${(p.items || []).filter((x) => x.isCompleted).length}成装/${(p.items || []).length}格</div>
+                </div>`
+              )
+              .join('')}
+          </div>
+
+          ${
+            curNode
+              ? `<div class="em-tactic-cards-row">
+                   ${curNode.choices
+                     .map((ch) => {
+                       const prev = evaluateTeamTacticalBonus({
+                         team: myTeam,
+                         nodeIndex: sim.nodeIndex,
+                         choiceId: ch.id,
+                         opChampIds: sim.opChampIds,
+                         loadouts: sim.loadouts?.[sim.userSide] || {},
+                         seasonNum: sim.mechanics?.seasonNum,
+                       });
+                       const hintHtml = prev.tags.length
+                         ? `<div style="font-size:10.5px;color:${prev.bonus >= 0 ? '#ffd875' : '#ff8c9b'};margin-top:4px;">⚡ ${esc(prev.tags.slice(0, 2).join(' · '))}</div>`
+                         : '';
+                       return `<button class="em-tactic-card" data-act="sim-choice" data-choice="${esc(ch.id)}">
+                         <div>
+                           <div style="font-size:13px;font-weight:900;color:#fff5dc;">${esc(ch.label)}</div>
+                           <div style="font-size:11px;color:#9ba7b8;margin-top:2px;line-height:1.35;">${esc(ch.desc)}</div>
+                         </div>
+                         ${hintHtml}
+                       </button>`;
+                     })
+                     .join('')}
+                 </div>`
+              : `<button class="em-btn em-btn-gold" style="font-size:15px;font-weight:900;" data-act="to-match-report">🏆 ${esc(sim.teams[sim.winner].tag)} 获胜！查看 MVP 并生成第 2 轮赛后战报 →</button>`
+          }
+
+          <button class="em-btn" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;" data-act="toggle-stats">
+            <span style="font-size:16px;">📊</span>
+            <span>${this.showStatsDrawer ? '收起数据' : '详细KDA/装备'}</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  renderMatchReport() {
+    const sim = this.sim;
+    const winTag = sim.teams[sim.winner].tag;
+    const mvp = sim.mvp;
+    const maxWins = this.config.bo === 'BO5' ? 3 : this.config.bo === 'BO3' ? 2 : 1;
+    const seriesOver = this.series.scoreBlue >= maxWins || this.series.scoreRed >= maxWins;
+    const mvpSplash = mvp?.champId ? `background-image:url('${SPLASH_CDN}${encodeURIComponent(mvp.champId)}_0.jpg')` : '';
+
+    return `
+      <div style="position:relative;padding:18px 20px;border:1.5px solid #dfc184;background-size:cover;background-position:center 20%;margin-bottom:10px;${mvpSplash}">
+        <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;background:rgba(5,11,22,0.78);padding:12px 16px;">
+          <div>
+            <div style="font-size:20px;font-weight:900;color:#fff5dc;">🏆 ${esc(winTag)} 赢得第 ${this.series.gameNum} 局胜利！（${this.series.scoreBlue} : ${this.series.scoreRed}）</div>
+            ${mvp ? `<div style="font-size:13.5px;color:#ffd875;margin-top:4px;font-weight:700;">本局 MVP：${esc(mvp.fullName)}（${esc(mvp.roleCn)} · ${esc(mvp.champName)}）｜KDA ${esc(mvp.kda)}｜评分 ${mvp.rating}</div>` : ''}
+          </div>
+          <div style="display:flex;gap:8px;">
+            ${!seriesOver ? `<button class="em-btn em-btn-blue" data-act="next-game">进入第 ${this.series.gameNum + 1} 局（全局锁池）</button>` : ''}
+            <button class="em-btn" data-act="new-series">开启新系列赛</button>
+          </div>
+        </div>
+      </div>
+      <div class="em-center-stage">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input type="text" id="em-match-extra" class="em-textarea" style="padding:6px 10px;" value="${esc(this.matchExtraNote)}" placeholder="可选：补充赛后采访、更衣室剧情或热搜词条" />
+          <button class="em-btn" data-act="rebuild-match-report">刷新战报</button>
+        </div>
+        <textarea class="em-textarea" id="em-match-directive-box" rows="15" style="font-family:Consolas,monospace;line-height:1.55;">${esc(this.matchDirective)}</textarea>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:10px;">
+          <button class="em-btn" data-act="copy-match-report">📋 一键复制赛后战报</button>
+          <button class="em-btn em-btn-gold" data-act="send-match-report">🚀 一键发送赛后战报并同步变量</button>
+        </div>
+      </div>
+    `;
+  }
+
+  bindEvents() {
+    this.shellEl.querySelectorAll('[data-cfg]').forEach((el) => {
+      el.addEventListener('change', (e) => {
+        const key = el.getAttribute('data-cfg');
+        let val = e.target.value;
+        if (key === 'fearless') val = val === 'true';
+        this.config[key] = val;
+        if (key === 'blueTeamTag') this.customRosterOverrides.BLUE = {};
+        if (key === 'redTeamTag') this.customRosterOverrides.RED = {};
+        if (key === 'seasonId') {
+          this.customRosterOverrides = { BLUE: {}, RED: {} };
+          const s = this.seasons[val];
+          if (s) {
+            this.config.date = `${s.year}-03-15`;
+            this.config.tournament = `${s.name} 常规赛`;
+            this.config.fearless = resolveSeasonMechanics(val, this.config.date).fearlessDefault;
+            if (s.teams?.length >= 2) {
+              this.config.blueTeamTag = s.teams[0].tag;
+              this.config.redTeamTag = s.teams[1].tag;
+            }
+          }
+        }
+        this.render();
+      });
+    });
+
+    this.shellEl.querySelectorAll('[data-roster-side]').forEach((el) => {
+      el.addEventListener('change', (e) => {
+        const side = el.getAttribute('data-roster-side');
+        const role = el.getAttribute('data-roster-role');
+        const v = String(e.target.value || '').trim();
+        if (side && role) {
+          if (v) this.customRosterOverrides[side][role] = v;
+          else delete this.customRosterOverrides[side][role];
+          this.render();
+        }
+      });
+    });
+
+    this.shellEl.querySelectorAll('[data-classic-slot]').forEach((el) => {
+      el.addEventListener('change', (e) => {
+        const field = el.getAttribute('data-classic-slot');
+        const role = this.activeLoadoutRole || this.config.userRole;
+        const lo = this.loadouts[this.bp.userSide][role];
+        if (lo?.classic) lo.classic[field] = e.target.value;
+        soundEngine.playClick();
+      });
+    });
+
+    const searchInput = this.shellEl.querySelector('#em-champ-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        this.searchQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        this.render();
+        const nextInput = this.shellEl.querySelector('#em-champ-search');
+        if (nextInput) { nextInput.focus(); nextInput.setSelectionRange(pos, pos); }
+      });
+    }
+
+    const dbSearchInput = this.shellEl.querySelector('#em-db-search');
+    if (dbSearchInput) {
+      dbSearchInput.addEventListener('input', (e) => {
+        this.dbSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        this.render();
+        const nextDb = this.shellEl.querySelector('#em-db-search');
+        if (nextDb) { nextDb.focus(); nextDb.setSelectionRange(pos, pos); }
+      });
+    }
+
+    this.shellEl.querySelectorAll('[data-act]').forEach((el) => {
+      el.addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        const act = el.getAttribute('data-act');
+        if (act === 'close') return this.close();
+        if (act === 'skip-cinematic') return this.closeCinematic();
+        if (act === 'toggle-stats') { this.showStatsDrawer = !this.showStatsDrawer; soundEngine.playClick(); return this.render(); }
+        if (act === 'toggle-db-panel') {
+          this.showDbPanel = !this.showDbPanel;
+          if (this.showDbPanel) this.refreshLiveDbInjection();
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'db-tab') { this.dbTab = el.getAttribute('data-tab'); this.dbSelectedKey = null; return this.render(); }
+        if (act === 'db-type') { this.dbTypeFilter = el.getAttribute('data-type'); this.dbSelectedKey = null; return this.render(); }
+        if (act === 'db-select') { this.dbSelectedKey = el.getAttribute('data-key'); return this.render(); }
+        if (act === 'db-major-event') {
+          const key = el.getAttribute('data-key');
+          const delta = Number(el.getAttribute('data-delta')) || 0;
+          const label = el.getAttribute('data-label') || '';
+          if (key) {
+            if (!this.overlay.playerChanges) this.overlay.playerChanges = {};
+            if (delta === 0) {
+              delete this.overlay.playerChanges[key];
+              this.toast('已恢复该选手原卡赛季十维基准');
+            } else {
+              const cur = this.overlay.playerChanges[key] || { ovrDelta: 0, majorEvents: [] };
+              cur.ovrDelta = Math.max(-15, Math.min(10, (cur.ovrDelta || 0) + delta));
+              cur.majorEvents = [...(cur.majorEvents || []), `${this.config.date} ${label}`].slice(-5);
+              this.overlay.playerChanges[key] = cur;
+              this.toast(`已记录重大变故：${label}（已绑定当前存档）`);
+            }
+            saveArchiveOverlay(this.overlay);
+            this.refreshLiveDbInjection();
+          }
+          return this.render();
+        }
+        if (act === 'toggle-sfx') { soundEngine.sfxEnabled = !soundEngine.sfxEnabled; if (soundEngine.sfxEnabled) soundEngine.playClick(); return this.render(); }
+        if (act === 'toggle-bgm') { soundEngine.toggleBgm(); return this.render(); }
+        if (act === 'import-bgm') return this.bgmInput?.click();
+        if (act === 'toggle-danmaku') { this.danmakuEnabled = !this.danmakuEnabled; return this.render(); }
+        if (act === 'toggle-manual') { this.showManualOverride = !this.showManualOverride; return this.render(); }
+        if (act === 'sync-card') {
+          this.ctx = readProtagonistContext();
+          this.config = this.buildDefaultConfig(this.ctx);
+          this.toast(this.ctx.fromLiveCard ? '已同步角色卡变量！' : '独立预览模式：已刷新默认档案。');
+          return this.render();
+        }
+        if (act === 'start-bp') return this.startBpStage();
+        if (act === 'bp-role') { this.roleFilter = el.getAttribute('data-role'); return this.render(); }
+        if (act === 'bp-pick') {
+          const cid = el.getAttribute('data-champ');
+          const res = applyBpAction(this.bp, cid, this.championsById);
+          if (!res.ok) return this.toast(res.reason);
+          this.handleBpStepSideEffects(res.step, cid);
+          this.render();
+          return this.maybeAutoEnemyBp();
+        }
+        if (act === 'bp-undo') { undoBpAction(this.bp); return this.render(); }
+        if (act === 'bp-ai-step') {
+          const move = pickAiBpMove(this.bp, this.champions, {
+            protagonistSignatures: this.getCombinedTargetSignatures(),
+            opChampIds: this.seasonMeta[this.config.seasonId] || [],
+          });
+          if (move) {
+            const res = applyBpAction(this.bp, move, this.championsById);
+            if (res.ok) this.handleBpStepSideEffects(res.step, move);
+            this.render();
+            this.maybeAutoEnemyBp();
+          }
+          return;
+        }
+        if (act === 'bp-auto-finish') {
+          let lastStep = null, lastMove = null;
+          while (!this.bp.finished) {
+            const move = pickAiBpMove(this.bp, this.champions, {
+            protagonistSignatures: this.getCombinedTargetSignatures(),
+            opChampIds: this.seasonMeta[this.config.seasonId] || [],
+          });
+            if (!move) break;
+            const res = applyBpAction(this.bp, move, this.championsById);
+            if (res.ok) { lastStep = res.step; lastMove = move; }
+          }
+          if (lastStep && lastMove) this.handleBpStepSideEffects(lastStep, lastMove);
+          this.ensureDefaultLoadouts();
+          return this.render();
+        }
+        if (act === 'select-prep-role') {
+          const side = el.getAttribute('data-side');
+          const role = el.getAttribute('data-role');
+          if (side === this.bp?.userSide) {
+            this.activeLoadoutRole = role;
+            soundEngine.playClick();
+            this.render();
+          }
+          return;
+        }
+        if (act === 'swap-btn') {
+          const side = el.getAttribute('data-side');
+          const role = el.getAttribute('data-role');
+          if (!this.swapSelection) {
+            this.swapSelection = { side, role };
+            this.toast('请点击同方另一位选手的【换位】按钮完成交换');
+          } else if (this.swapSelection.side === side && this.swapSelection.role !== role) {
+            swapPickRoles(this.bp, side, this.swapSelection.role, role);
+            this.swapSelection = null;
+            soundEngine.playSwap();
+            this.toast('已完成英雄分路交换！');
+          } else {
+            this.swapSelection = null;
+          }
+          return this.render();
+        }
+        // 完整符文重铸树 & 老符文交互
+        const curRole = this.activeLoadoutRole || this.config.userRole;
+        const curLo = this.bp ? this.loadouts[this.bp.userSide]?.[curRole] : null;
+        if (act === 'set-ptree' && curLo) {
+          const tId = el.getAttribute('data-tree');
+          const t = RUNE_TREES[tId];
+          curLo.primaryTree = tId;
+          curLo.keystoneId = t.keystones[0].id;
+          curLo.primaryMinors = [t.rows[0][0].id, t.rows[1][0].id, t.rows[2][0].id];
+          if (curLo.secondaryTree === tId) {
+            const alt = Object.keys(RUNE_TREES).find((x) => x !== tId);
+            curLo.secondaryTree = alt;
+            curLo.secondaryMinors = [RUNE_TREES[alt].rows[0][0].id, RUNE_TREES[alt].rows[1][0].id];
+          }
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'set-ks' && curLo) { curLo.keystoneId = el.getAttribute('data-ks'); soundEngine.playClick(); return this.render(); }
+        if (act === 'set-classic-ks' && curLo) { curLo.keystoneId = el.getAttribute('data-ks'); soundEngine.playClick(); return this.render(); }
+        if (act === 'set-pminor' && curLo) {
+          curLo.primaryMinors[Number(el.getAttribute('data-row'))] = el.getAttribute('data-rune');
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'set-stree' && curLo) {
+          const tId = el.getAttribute('data-tree');
+          curLo.secondaryTree = tId;
+          curLo.secondaryMinors = [RUNE_TREES[tId].rows[0][0].id, RUNE_TREES[tId].rows[1][0].id];
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'set-sminor' && curLo) {
+          const rId = el.getAttribute('data-rune');
+          const list = (curLo.secondaryMinors || []).filter((x) => x !== rId);
+          list.push(rId);
+          curLo.secondaryMinors = list.slice(-2);
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'set-shard' && curLo) {
+          curLo.shards[Number(el.getAttribute('data-row'))] = el.getAttribute('data-shard');
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'set-spellf' && curLo) {
+          const sp = el.getAttribute('data-spell');
+          if (sp === 'Flash') { curLo.spellD = 'Flash'; } else { curLo.spellF = sp; }
+          soundEngine.playSpell(sp);
+          return this.render();
+        }
+        if (act === 'reset-loadout' && this.bp) {
+          const mech = resolveSeasonMechanics(this.config.seasonId, this.config.date);
+          const slot = this.bp.picks[this.bp.userSide].find((s) => s.role === curRole);
+          const c = slot?.champId ? this.championsById[slot.champId] : null;
+          this.loadouts[this.bp.userSide][curRole] = getDefaultLoadout(curRole, c?.archetype || 'balanced', mech.seasonNum);
+          soundEngine.playClick();
+          return this.render();
+        }
+
+        if (act === 'to-bp-report') return this.enterBpReportStage();
+        if (act === 'back-to-bp') { this.stage = 'BP'; return this.render(); }
+        if (act === 'rebuild-bp-report') { this.bpExtraNote = this.shellEl.querySelector('#em-bp-extra')?.value || ''; return this.enterBpReportStage(); }
+        if (act === 'copy-bp-report') {
+          const r = await copyText(this.shellEl.querySelector('#em-bp-directive-box')?.value || this.bpDirective);
+          return this.toast(r.ok ? '第 1 轮 BP 战报已复制！' : '复制失败');
+        }
+        if (act === 'send-bp-report') {
+          const r = await sendDirectiveToSillyTavern(this.shellEl.querySelector('#em-bp-directive-box')?.value || this.bpDirective, null);
+          return this.toast(r.message);
+        }
+        if (act === 'start-sim') return this.startSimStage();
+        if (act === 'sim-choice') {
+          const choiceId = el.getAttribute('data-choice');
+          const res = stepSimNode(this.sim, choiceId, this.spellsByChampId);
+          if (res.ok) {
+            this.showStatsDrawer = false;
+            this.simViewMode = 'SKIRMISH';
+            const casters = pickSeasonCasters(this.seasons[this.config.seasonId]);
+            this.pushLiveReaction(reactToSimEvent({ event: res.event, sim: this.sim, casters }));
+            this.playSkirmishTimeline();
+          }
+          return;
+        }
+        if (act === 'back-to-map') {
+          this.clearSkirmishTimers();
+          this.simViewMode = 'MAP';
+          soundEngine.playClick();
+          return this.render();
+        }
+        if (act === 'show-skirmish' || act === 'replay-skirmish') {
+          this.simViewMode = 'SKIRMISH';
+          this.playSkirmishTimeline();
+          return;
+        }
+        if (act === 'to-match-report') return this.enterMatchReportStage();
+        if (act === 'rebuild-match-report') {
+          this.matchExtraNote = this.shellEl.querySelector('#em-match-extra')?.value || '';
+          this.matchDirective = compileMatchDirective({ sim: this.sim, bp: this.bp, championsById: this.championsById, seasonInfo: this.seasons[this.config.seasonId], extraNote: this.matchExtraNote, genderBendMode: this.ctx.genderBendMode || '关闭' });
+          return this.render();
+        }
+        if (act === 'copy-match-report') {
+          const r = await copyText(this.shellEl.querySelector('#em-match-directive-box')?.value || this.matchDirective);
+          return this.toast(r.ok ? '第 2 轮赛后战报已复制！' : '复制失败');
+        }
+        if (act === 'send-match-report') {
+          const r = await sendDirectiveToSillyTavern(this.shellEl.querySelector('#em-match-directive-box')?.value || this.matchDirective, buildMvuSyncPatch(this.sim));
+          this.toast(r.message);
+          if (r.ok) this.close();
+          return;
+        }
+        if (act === 'next-game') { this.series.gameNum += 1; this.bpExtraNote = ''; this.matchExtraNote = ''; return this.startBpStage(); }
+        if (act === 'new-series') { this.series = { bo: this.config.bo, gameNum: 1, scoreBlue: 0, scoreRed: 0, fearlessUsedIds: [] }; this.stage = 'SETUP'; return this.render(); }
+      });
+    });
+  }
+}

@@ -1,0 +1,57 @@
+/**
+ * Riot Data Dragon 真实英雄 Q/W/E/R 官方技能名与官方技能图标加载器
+ * 运行时按需并发拉取本场 10 位英雄的完整技能数据（带内存缓存，离线自动兜底）
+ */
+
+const DDRAGON_VER = '16.11.1';
+const CHAMP_DETAIL_URL = (id) => `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/data/zh_CN/champion/${encodeURIComponent(id)}.json`;
+const SPELL_ICON_URL = (file) => `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/spell/${file}`;
+const FALLBACK_FLASH = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/spell/SummonerFlash.png`;
+
+const spellCache = new Map();
+
+export async function fetchChampionSpells(champId) {
+  if (!champId) return getFallbackSpells();
+  if (spellCache.has(champId)) return spellCache.get(champId);
+  if (typeof fetch !== 'function') return getFallbackSpells();
+
+  try {
+    const resp = await fetch(CHAMP_DETAIL_URL(champId));
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    const raw = json?.data?.[champId]?.spells || [];
+    const keys = ['Q', 'W', 'E', 'R'];
+    const parsed = raw.slice(0, 4).map((sp, i) => ({
+      key: keys[i],
+      name: sp.name || `${keys[i]}技能`,
+      icon: sp.image?.full ? SPELL_ICON_URL(sp.image.full) : FALLBACK_FLASH,
+    }));
+    if (parsed.length === 4) {
+      spellCache.set(champId, parsed);
+      return parsed;
+    }
+  } catch (_) {}
+
+  const fb = getFallbackSpells();
+  spellCache.set(champId, fb);
+  return fb;
+}
+
+export async function preloadMatchSpells(champIds = []) {
+  const unique = [...new Set(champIds.filter(Boolean))];
+  const entries = await Promise.all(unique.map(async (id) => [id, await fetchChampionSpells(id)]));
+  return Object.fromEntries(entries);
+}
+
+export function getCachedChampionSpells(champId) {
+  return spellCache.get(champId) || getFallbackSpells();
+}
+
+function getFallbackSpells() {
+  return [
+    { key: 'Q', name: '主力技能', icon: FALLBACK_FLASH },
+    { key: 'W', name: '位移/强化', icon: FALLBACK_FLASH },
+    { key: 'E', name: '控制技能', icon: FALLBACK_FLASH },
+    { key: 'R', name: '终极技能', icon: FALLBACK_FLASH },
+  ];
+}

@@ -1,0 +1,2390 @@
+[
+  {
+    "id": "Akali",
+    "name": "阿卡丽",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "TOP"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Akali.png",
+    "key": "84",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Akshan",
+    "name": "阿克尚",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Akshan.png",
+    "key": "166",
+    "releaseSeason": 11
+  },
+  {
+    "id": "Ahri",
+    "name": "阿狸",
+    "aliases": [
+      "狐狸",
+      "九尾妖狐"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ahri.png",
+    "key": "103",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Alistar",
+    "name": "阿利斯塔",
+    "aliases": [
+      "牛头",
+      "牛头酋长"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Alistar.png",
+    "key": "12",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Aurora",
+    "name": "阿萝拉",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Aurora.png",
+    "key": "893",
+    "releaseSeason": 14
+  },
+  {
+    "id": "Amumu",
+    "name": "阿木木",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Amumu.png",
+    "key": "32",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Azir",
+    "name": "阿兹尔",
+    "aliases": [
+      "沙皇",
+      "沙漠皇帝"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Azir.png",
+    "key": "268",
+    "releaseSeason": 4
+  },
+  {
+    "id": "Ekko",
+    "name": "艾克",
+    "aliases": [],
+    "roles": [
+      "JUG",
+      "MID"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ekko.png",
+    "key": "245",
+    "releaseSeason": 5
+  },
+  {
+    "id": "Anivia",
+    "name": "艾尼维亚",
+    "aliases": [
+      "凤凰",
+      "冰鸟",
+      "冰晶凤凰"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Anivia.png",
+    "key": "34",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Irelia",
+    "name": "艾瑞莉娅",
+    "aliases": [
+      "刀妹",
+      "刀锋舞者"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Irelia.png",
+    "key": "39",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Ivern",
+    "name": "艾翁",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ivern.png",
+    "key": "427",
+    "releaseSeason": 6
+  },
+  {
+    "id": "Ashe",
+    "name": "艾希",
+    "aliases": [
+      "寒冰",
+      "寒冰射手"
+    ],
+    "roles": [
+      "ADC",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ashe.png",
+    "key": "22",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Ambessa",
+    "name": "安蓓萨",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ambessa.png",
+    "key": "799",
+    "releaseSeason": 14
+  },
+  {
+    "id": "Annie",
+    "name": "安妮",
+    "aliases": [
+      "火女",
+      "黑暗之女"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Annie.png",
+    "key": "1",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Ornn",
+    "name": "奥恩",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ornn.png",
+    "key": "516",
+    "releaseSeason": 7
+  },
+  {
+    "id": "Olaf",
+    "name": "奥拉夫",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Olaf.png",
+    "key": "2",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Orianna",
+    "name": "奥莉安娜",
+    "aliases": [
+      "发条",
+      "发条魔灵"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Orianna.png",
+    "key": "61",
+    "releaseSeason": 1
+  },
+  {
+    "id": "AurelionSol",
+    "name": "奥瑞利安·索尔",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/AurelionSol.png",
+    "key": "136",
+    "releaseSeason": 6
+  },
+  {
+    "id": "Bard",
+    "name": "巴德",
+    "aliases": [
+      "星界游神"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Bard.png",
+    "key": "432",
+    "releaseSeason": 5
+  },
+  {
+    "id": "Belveth",
+    "name": "卑尔维斯",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Belveth.png",
+    "key": "200",
+    "releaseSeason": 12
+  },
+  {
+    "id": "Briar",
+    "name": "贝蕾亚",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Briar.png",
+    "key": "233",
+    "releaseSeason": 13
+  },
+  {
+    "id": "Poppy",
+    "name": "波比",
+    "aliases": [],
+    "roles": [
+      "TOP",
+      "JUG",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Poppy.png",
+    "key": "78",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Brand",
+    "name": "布兰德",
+    "aliases": [
+      "火男",
+      "复仇焰魂"
+    ],
+    "roles": [
+      "JUG",
+      "SUP",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Brand.png",
+    "key": "63",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Blitzcrank",
+    "name": "布里茨",
+    "aliases": [
+      "机器人",
+      "蒸汽机器人"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Blitzcrank.png",
+    "key": "53",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Braum",
+    "name": "布隆",
+    "aliases": [
+      "弗雷尔卓德之心"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Braum.png",
+    "key": "201",
+    "releaseSeason": 4
+  },
+  {
+    "id": "Thresh",
+    "name": "锤石",
+    "aliases": [
+      "魂锁典狱长"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Thresh.png",
+    "key": "412",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Tristana",
+    "name": "崔丝塔娜",
+    "aliases": [
+      "小炮",
+      "麦林炮手"
+    ],
+    "roles": [
+      "ADC",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Tristana.png",
+    "key": "18",
+    "releaseSeason": 1
+  },
+  {
+    "id": "TwistedFate",
+    "name": "崔斯特",
+    "aliases": [
+      "卡牌",
+      "卡牌大师"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/TwistedFate.png",
+    "key": "4",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Diana",
+    "name": "黛安娜",
+    "aliases": [
+      "皎月",
+      "皎月女神"
+    ],
+    "roles": [
+      "JUG",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Diana.png",
+    "key": "131",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Darius",
+    "name": "德莱厄斯",
+    "aliases": [
+      "诺手",
+      "诺克萨斯之手"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Darius.png",
+    "key": "122",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Draven",
+    "name": "德莱文",
+    "aliases": [
+      "荣耀行刑官"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Draven.png",
+    "key": "119",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Illaoi",
+    "name": "俄洛伊",
+    "aliases": [
+      "触手妈",
+      "章鱼妈",
+      "海兽祭司"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Illaoi.png",
+    "key": "420",
+    "releaseSeason": 5
+  },
+  {
+    "id": "Aphelios",
+    "name": "厄斐琉斯",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Aphelios.png",
+    "key": "523",
+    "releaseSeason": 9
+  },
+  {
+    "id": "Urgot",
+    "name": "厄加特",
+    "aliases": [
+      "螃蟹",
+      "无畏战车"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Urgot.png",
+    "key": "6",
+    "releaseSeason": 1
+  },
+  {
+    "id": "MissFortune",
+    "name": "厄运小姐",
+    "aliases": [
+      "女枪",
+      "赏金猎人"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/MissFortune.png",
+    "key": "21",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Fiora",
+    "name": "菲奥娜",
+    "aliases": [
+      "剑姬"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Fiora.png",
+    "key": "114",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Fizz",
+    "name": "菲兹",
+    "aliases": [
+      "鱼人",
+      "小鱼人",
+      "潮汐海灵"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Fizz.png",
+    "key": "105",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Fiddlesticks",
+    "name": "费德提克",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Fiddlesticks.png",
+    "key": "9",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Vladimir",
+    "name": "弗拉基米尔",
+    "aliases": [
+      "吸血鬼",
+      "猩红收割者"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Vladimir.png",
+    "key": "8",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Viego",
+    "name": "佛耶戈",
+    "aliases": [
+      "破败王",
+      "破败之王"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Viego.png",
+    "key": "234",
+    "releaseSeason": 11
+  },
+  {
+    "id": "Garen",
+    "name": "盖伦",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Garen.png",
+    "key": "86",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Graves",
+    "name": "格雷福斯",
+    "aliases": [
+      "男枪",
+      "法外狂徒"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Graves.png",
+    "key": "104",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Gwen",
+    "name": "格温",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Gwen.png",
+    "key": "887",
+    "releaseSeason": 11
+  },
+  {
+    "id": "Gragas",
+    "name": "古拉加斯",
+    "aliases": [
+      "酒桶"
+    ],
+    "roles": [
+      "TOP",
+      "JUG",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Gragas.png",
+    "key": "79",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Hecarim",
+    "name": "赫卡里姆",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Hecarim.png",
+    "key": "120",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Heimerdinger",
+    "name": "黑默丁格",
+    "aliases": [
+      "大头",
+      "大发明家"
+    ],
+    "roles": [
+      "MID",
+      "TOP",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Heimerdinger.png",
+    "key": "74",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Hwei",
+    "name": "彗",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Hwei.png",
+    "key": "910",
+    "releaseSeason": 13
+  },
+  {
+    "id": "Zilean",
+    "name": "基兰",
+    "aliases": [
+      "时光",
+      "时光守护者"
+    ],
+    "roles": [
+      "SUP",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zilean.png",
+    "key": "26",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Ziggs",
+    "name": "吉格斯",
+    "aliases": [
+      "炸弹人",
+      "爆破鬼才"
+    ],
+    "roles": [
+      "MID",
+      "ADC"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ziggs.png",
+    "key": "115",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Galio",
+    "name": "加里奥",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Galio.png",
+    "key": "3",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Janna",
+    "name": "迦娜",
+    "aliases": [
+      "风女",
+      "风暴之怒"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Janna.png",
+    "key": "40",
+    "releaseSeason": 1
+  },
+  {
+    "id": "JarvanIV",
+    "name": "嘉文四世",
+    "aliases": [
+      "皇子",
+      "德玛西亚皇子"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/JarvanIV.png",
+    "key": "59",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Jax",
+    "name": "贾克斯",
+    "aliases": [
+      "武器大师",
+      "武器"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Jax.png",
+    "key": "24",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Zed",
+    "name": "劫",
+    "aliases": [
+      "影流之主"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zed.png",
+    "key": "238",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Jayce",
+    "name": "杰斯",
+    "aliases": [],
+    "roles": [
+      "TOP",
+      "MID"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Jayce.png",
+    "key": "126",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Zyra",
+    "name": "婕拉",
+    "aliases": [],
+    "roles": [
+      "SUP",
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zyra.png",
+    "key": "143",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Jinx",
+    "name": "金克丝",
+    "aliases": [
+      "暴走萝莉"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Jinx.png",
+    "key": "222",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Jhin",
+    "name": "烬",
+    "aliases": [
+      "戏命师"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Jhin.png",
+    "key": "202",
+    "releaseSeason": 6
+  },
+  {
+    "id": "Karma",
+    "name": "卡尔玛",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Karma.png",
+    "key": "43",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Karthus",
+    "name": "卡尔萨斯",
+    "aliases": [
+      "死歌",
+      "死亡颂唱者"
+    ],
+    "roles": [
+      "JUG",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Karthus.png",
+    "key": "30",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Kalista",
+    "name": "卡莉丝塔",
+    "aliases": [
+      "滑板鞋",
+      "复仇之矛"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kalista.png",
+    "key": "429",
+    "releaseSeason": 4
+  },
+  {
+    "id": "Camille",
+    "name": "卡蜜尔",
+    "aliases": [
+      "青钢影"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Camille.png",
+    "key": "164",
+    "releaseSeason": 6
+  },
+  {
+    "id": "Kassadin",
+    "name": "卡萨丁",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kassadin.png",
+    "key": "38",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Kaisa",
+    "name": "卡莎",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kaisa.png",
+    "key": "145",
+    "releaseSeason": 8
+  },
+  {
+    "id": "Katarina",
+    "name": "卡特琳娜",
+    "aliases": [
+      "卡特",
+      "不祥之刃"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Katarina.png",
+    "key": "55",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Cassiopeia",
+    "name": "卡西奥佩娅",
+    "aliases": [
+      "蛇女",
+      "魔蛇之拥"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Cassiopeia.png",
+    "key": "69",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Khazix",
+    "name": "卡兹克",
+    "aliases": [
+      "螳螂",
+      "虚空掠夺者"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Khazix.png",
+    "key": "121",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Kayle",
+    "name": "凯尔",
+    "aliases": [
+      "天使",
+      "审判天使"
+    ],
+    "roles": [
+      "TOP",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kayle.png",
+    "key": "10",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Kennen",
+    "name": "凯南",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kennen.png",
+    "key": "85",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Caitlyn",
+    "name": "凯特琳",
+    "aliases": [
+      "女警",
+      "皮城女警"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Caitlyn.png",
+    "key": "51",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Kayn",
+    "name": "凯隐",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kayn.png",
+    "key": "141",
+    "releaseSeason": 7
+  },
+  {
+    "id": "Chogath",
+    "name": "科加斯",
+    "aliases": [
+      "大虫子",
+      "虚空恐惧"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Chogath.png",
+    "key": "31",
+    "releaseSeason": 1
+  },
+  {
+    "id": "KogMaw",
+    "name": "克格莫",
+    "aliases": [
+      "大嘴",
+      "深渊巨口"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/KogMaw.png",
+    "key": "96",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Kled",
+    "name": "克烈",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kled.png",
+    "key": "240",
+    "releaseSeason": 6
+  },
+  {
+    "id": "Corki",
+    "name": "库奇",
+    "aliases": [
+      "飞机",
+      "英勇投弹手"
+    ],
+    "roles": [
+      "MID",
+      "ADC"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Corki.png",
+    "key": "42",
+    "releaseSeason": 1
+  },
+  {
+    "id": "KSante",
+    "name": "奎桑提",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/KSante.png",
+    "key": "897",
+    "releaseSeason": 12
+  },
+  {
+    "id": "Quinn",
+    "name": "奎因",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Quinn.png",
+    "key": "133",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Lux",
+    "name": "拉克丝",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Lux.png",
+    "key": "99",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Rammus",
+    "name": "拉莫斯",
+    "aliases": [
+      "龙龟",
+      "披甲龙龟"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Rammus.png",
+    "key": "33",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Rumble",
+    "name": "兰博",
+    "aliases": [],
+    "roles": [
+      "TOP",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Rumble.png",
+    "key": "68",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Leblanc",
+    "name": "乐芙兰",
+    "aliases": [
+      "妖姬",
+      "诡术妖姬"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Leblanc.png",
+    "key": "7",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Rengar",
+    "name": "雷恩加尔",
+    "aliases": [
+      "狮子狗",
+      "傲之追猎者"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Rengar.png",
+    "key": "107",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Renekton",
+    "name": "雷克顿",
+    "aliases": [
+      "鳄鱼",
+      "荒漠屠夫"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Renekton.png",
+    "key": "58",
+    "releaseSeason": 1
+  },
+  {
+    "id": "RekSai",
+    "name": "雷克塞",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/RekSai.png",
+    "key": "421",
+    "releaseSeason": 4
+  },
+  {
+    "id": "Leona",
+    "name": "蕾欧娜",
+    "aliases": [
+      "日女",
+      "曙光女神"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Leona.png",
+    "key": "89",
+    "releaseSeason": 1
+  },
+  {
+    "id": "LeeSin",
+    "name": "李青",
+    "aliases": [
+      "瞎子",
+      "盲僧"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/LeeSin.png",
+    "key": "64",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Lissandra",
+    "name": "丽桑卓",
+    "aliases": [
+      "冰女",
+      "冰霜女巫"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Lissandra.png",
+    "key": "127",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Lillia",
+    "name": "莉莉娅",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Lillia.png",
+    "key": "876",
+    "releaseSeason": 10
+  },
+  {
+    "id": "Renata",
+    "name": "烈娜塔",
+    "aliases": [
+      "炼金男爵"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Renata.png",
+    "key": "888",
+    "releaseSeason": 12
+  },
+  {
+    "id": "Lucian",
+    "name": "卢锡安",
+    "aliases": [],
+    "roles": [
+      "ADC",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Lucian.png",
+    "key": "236",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Lulu",
+    "name": "璐璐",
+    "aliases": [
+      "仙灵女巫"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Lulu.png",
+    "key": "117",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Rakan",
+    "name": "洛",
+    "aliases": [],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Rakan.png",
+    "key": "497",
+    "releaseSeason": 7
+  },
+  {
+    "id": "Malzahar",
+    "name": "玛尔扎哈",
+    "aliases": [
+      "蚂蚱",
+      "虚空先知"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Malzahar.png",
+    "key": "90",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Maokai",
+    "name": "茂凯",
+    "aliases": [
+      "大树",
+      "扭曲树精"
+    ],
+    "roles": [
+      "JUG",
+      "SUP",
+      "TOP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Maokai.png",
+    "key": "57",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Mel",
+    "name": "梅尔",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Mel.png",
+    "key": "800",
+    "releaseSeason": 15
+  },
+  {
+    "id": "DrMundo",
+    "name": "蒙多医生",
+    "aliases": [
+      "蒙多"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/DrMundo.png",
+    "key": "36",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Milio",
+    "name": "米利欧",
+    "aliases": [
+      "明烛"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Milio.png",
+    "key": "902",
+    "releaseSeason": 13
+  },
+  {
+    "id": "Nocturne",
+    "name": "魔腾",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nocturne.png",
+    "key": "56",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Mordekaiser",
+    "name": "莫德凯撒",
+    "aliases": [
+      "铁男",
+      "铁铠冥魂"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Mordekaiser.png",
+    "key": "82",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Morgana",
+    "name": "莫甘娜",
+    "aliases": [],
+    "roles": [
+      "SUP",
+      "MID",
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Morgana.png",
+    "key": "25",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Malphite",
+    "name": "墨菲特",
+    "aliases": [
+      "石头人",
+      "熔岩巨兽"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Malphite.png",
+    "key": "54",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Gnar",
+    "name": "纳尔",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Gnar.png",
+    "key": "150",
+    "releaseSeason": 4
+  },
+  {
+    "id": "Naafiri",
+    "name": "纳亚菲利",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Naafiri.png",
+    "key": "950",
+    "releaseSeason": 13
+  },
+  {
+    "id": "Nami",
+    "name": "娜美",
+    "aliases": [
+      "唤潮鲛姬"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nami.png",
+    "key": "267",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Nidalee",
+    "name": "奈德丽",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nidalee.png",
+    "key": "76",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Nasus",
+    "name": "内瑟斯",
+    "aliases": [
+      "狗头",
+      "沙漠死神"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nasus.png",
+    "key": "75",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Neeko",
+    "name": "妮蔻",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Neeko.png",
+    "key": "518",
+    "releaseSeason": 8
+  },
+  {
+    "id": "Nilah",
+    "name": "尼菈",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nilah.png",
+    "key": "895",
+    "releaseSeason": 12
+  },
+  {
+    "id": "Nunu",
+    "name": "努努和威朗普",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nunu.png",
+    "key": "20",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Nautilus",
+    "name": "诺提勒斯",
+    "aliases": [
+      "泰坦",
+      "深海泰坦"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Nautilus.png",
+    "key": "111",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Pyke",
+    "name": "派克",
+    "aliases": [
+      "血港鬼影"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Pyke.png",
+    "key": "555",
+    "releaseSeason": 8
+  },
+  {
+    "id": "Pantheon",
+    "name": "潘森",
+    "aliases": [],
+    "roles": [
+      "TOP",
+      "JUG",
+      "MID",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Pantheon.png",
+    "key": "80",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Gangplank",
+    "name": "普朗克",
+    "aliases": [
+      "船长",
+      "海洋之灾"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Gangplank.png",
+    "key": "41",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Qiyana",
+    "name": "奇亚娜",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Qiyana.png",
+    "key": "246",
+    "releaseSeason": 9
+  },
+  {
+    "id": "Kindred",
+    "name": "千珏",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Kindred.png",
+    "key": "203",
+    "releaseSeason": 5
+  },
+  {
+    "id": "Rell",
+    "name": "芮尔",
+    "aliases": [
+      "镕铁少女"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Rell.png",
+    "key": "526",
+    "releaseSeason": 10
+  },
+  {
+    "id": "Riven",
+    "name": "锐雯",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Riven.png",
+    "key": "92",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Ryze",
+    "name": "瑞兹",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ryze.png",
+    "key": "13",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Shaco",
+    "name": "萨科",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Shaco.png",
+    "key": "35",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Seraphine",
+    "name": "萨勒芬妮",
+    "aliases": [],
+    "roles": [
+      "SUP",
+      "MID",
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Seraphine.png",
+    "key": "147",
+    "releaseSeason": 10
+  },
+  {
+    "id": "Sylas",
+    "name": "塞拉斯",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "JUG",
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Sylas.png",
+    "key": "517",
+    "releaseSeason": 9
+  },
+  {
+    "id": "Sion",
+    "name": "赛恩",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Sion.png",
+    "key": "14",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Senna",
+    "name": "赛娜",
+    "aliases": [],
+    "roles": [
+      "ADC",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Senna.png",
+    "key": "235",
+    "releaseSeason": 9
+  },
+  {
+    "id": "Sett",
+    "name": "瑟提",
+    "aliases": [
+      "腕豪"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Sett.png",
+    "key": "875",
+    "releaseSeason": 10
+  },
+  {
+    "id": "Sejuani",
+    "name": "瑟庄妮",
+    "aliases": [
+      "猪妹",
+      "北地之怒"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Sejuani.png",
+    "key": "113",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Samira",
+    "name": "莎弥拉",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Samira.png",
+    "key": "360",
+    "releaseSeason": 10
+  },
+  {
+    "id": "Shen",
+    "name": "慎",
+    "aliases": [],
+    "roles": [
+      "TOP",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Shen.png",
+    "key": "98",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Skarner",
+    "name": "斯卡纳",
+    "aliases": [
+      "蝎子",
+      "水晶先锋"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Skarner.png",
+    "key": "72",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Smolder",
+    "name": "斯莫德",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Smolder.png",
+    "key": "901",
+    "releaseSeason": 14
+  },
+  {
+    "id": "Swain",
+    "name": "斯维因",
+    "aliases": [
+      "乌鸦",
+      "策士统领"
+    ],
+    "roles": [
+      "MID",
+      "SUP",
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Swain.png",
+    "key": "50",
+    "releaseSeason": 1
+  },
+  {
+    "id": "MonkeyKing",
+    "name": "孙悟空",
+    "aliases": [
+      "猴子",
+      "齐天大圣"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/MonkeyKing.png",
+    "key": "62",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Sona",
+    "name": "娑娜",
+    "aliases": [
+      "琴女",
+      "琴瑟仙女"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Sona.png",
+    "key": "37",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Soraka",
+    "name": "索拉卡",
+    "aliases": [
+      "星妈",
+      "奶妈",
+      "众星之子"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Soraka.png",
+    "key": "16",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Taric",
+    "name": "塔里克",
+    "aliases": [],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Taric.png",
+    "key": "44",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Taliyah",
+    "name": "塔莉垭",
+    "aliases": [],
+    "roles": [
+      "JUG",
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Taliyah.png",
+    "key": "163",
+    "releaseSeason": 6
+  },
+  {
+    "id": "TahmKench",
+    "name": "塔姆",
+    "aliases": [
+      "蛤蟆",
+      "河流之王"
+    ],
+    "roles": [
+      "SUP",
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/TahmKench.png",
+    "key": "223",
+    "releaseSeason": 5
+  },
+  {
+    "id": "Tryndamere",
+    "name": "泰达米尔",
+    "aliases": [
+      "蛮王"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Tryndamere.png",
+    "key": "23",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Talon",
+    "name": "泰隆",
+    "aliases": [
+      "男刀",
+      "刀锋之影"
+    ],
+    "roles": [
+      "MID",
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Talon.png",
+    "key": "91",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Trundle",
+    "name": "特朗德尔",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Trundle.png",
+    "key": "48",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Teemo",
+    "name": "提莫",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Teemo.png",
+    "key": "17",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Twitch",
+    "name": "图奇",
+    "aliases": [
+      "老鼠",
+      "瘟疫之源"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Twitch.png",
+    "key": "29",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Vayne",
+    "name": "薇恩",
+    "aliases": [
+      "维恩",
+      "暗夜猎手"
+    ],
+    "roles": [
+      "ADC",
+      "TOP"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Vayne.png",
+    "key": "67",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Vex",
+    "name": "薇古丝",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Vex.png",
+    "key": "711",
+    "releaseSeason": 11
+  },
+  {
+    "id": "Varus",
+    "name": "韦鲁斯",
+    "aliases": [
+      "惩戒之箭"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Varus.png",
+    "key": "110",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Veigar",
+    "name": "维迦",
+    "aliases": [
+      "小法",
+      "邪恶小法师"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Veigar.png",
+    "key": "45",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Viktor",
+    "name": "维克托",
+    "aliases": [
+      "三只手",
+      "机械先驱"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Viktor.png",
+    "key": "112",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Velkoz",
+    "name": "维克兹",
+    "aliases": [
+      "大眼",
+      "虚空之眼"
+    ],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Velkoz.png",
+    "key": "161",
+    "releaseSeason": 4
+  },
+  {
+    "id": "Vi",
+    "name": "蔚",
+    "aliases": [
+      "皮城执法官"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Vi.png",
+    "key": "254",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Warwick",
+    "name": "沃里克",
+    "aliases": [],
+    "roles": [
+      "JUG",
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Warwick.png",
+    "key": "19",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Volibear",
+    "name": "沃利贝尔",
+    "aliases": [],
+    "roles": [
+      "TOP",
+      "JUG"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Volibear.png",
+    "key": "106",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Udyr",
+    "name": "乌迪尔",
+    "aliases": [],
+    "roles": [
+      "JUG",
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Udyr.png",
+    "key": "77",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Shyvana",
+    "name": "希瓦娜",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Shyvana.png",
+    "key": "102",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Sivir",
+    "name": "希维尔",
+    "aliases": [
+      "轮子妈",
+      "战争女神"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Sivir.png",
+    "key": "15",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Xayah",
+    "name": "霞",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Xayah.png",
+    "key": "498",
+    "releaseSeason": 7
+  },
+  {
+    "id": "Syndra",
+    "name": "辛德拉",
+    "aliases": [
+      "球女",
+      "暗黑元首"
+    ],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Syndra.png",
+    "key": "134",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Singed",
+    "name": "辛吉德",
+    "aliases": [
+      "炼金",
+      "炼金术师"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Singed.png",
+    "key": "27",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Zaahen",
+    "name": "亚恒",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zaahen.png",
+    "key": "904",
+    "releaseSeason": 15
+  },
+  {
+    "id": "Yasuo",
+    "name": "亚索",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Yasuo.png",
+    "key": "157",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Aatrox",
+    "name": "亚托克斯",
+    "aliases": [
+      "剑魔"
+    ],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "bruiser",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Aatrox.png",
+    "key": "266",
+    "releaseSeason": 3
+  },
+  {
+    "id": "Evelynn",
+    "name": "伊芙琳",
+    "aliases": [
+      "寡妇",
+      "痛苦之拥"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Evelynn.png",
+    "key": "28",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Elise",
+    "name": "伊莉丝",
+    "aliases": [
+      "蜘蛛",
+      "蜘蛛女皇"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Elise.png",
+    "key": "60",
+    "releaseSeason": 2
+  },
+  {
+    "id": "Ezreal",
+    "name": "伊泽瑞尔",
+    "aliases": [
+      "EZ",
+      "探险家"
+    ],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Ezreal.png",
+    "key": "81",
+    "releaseSeason": 1
+  },
+  {
+    "id": "MasterYi",
+    "name": "易",
+    "aliases": [
+      "剑圣",
+      "无极剑圣"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/MasterYi.png",
+    "key": "11",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Yone",
+    "name": "永恩",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "TOP"
+    ],
+    "archetype": "assassin",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Yone.png",
+    "key": "777",
+    "releaseSeason": 10
+  },
+  {
+    "id": "Yuumi",
+    "name": "悠米",
+    "aliases": [
+      "魔法猫咪"
+    ],
+    "roles": [
+      "SUP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Yuumi.png",
+    "key": "350",
+    "releaseSeason": 9
+  },
+  {
+    "id": "Yorick",
+    "name": "约里克",
+    "aliases": [],
+    "roles": [
+      "TOP"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Yorick.png",
+    "key": "83",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Yunara",
+    "name": "芸阿娜",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "balanced",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Yunara.png",
+    "key": "804",
+    "releaseSeason": 15
+  },
+  {
+    "id": "Xerath",
+    "name": "泽拉斯",
+    "aliases": [],
+    "roles": [
+      "MID",
+      "SUP"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Xerath.png",
+    "key": "101",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Zeri",
+    "name": "泽丽",
+    "aliases": [],
+    "roles": [
+      "ADC"
+    ],
+    "archetype": "hypercarry",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zeri.png",
+    "key": "221",
+    "releaseSeason": 12
+  },
+  {
+    "id": "Zac",
+    "name": "扎克",
+    "aliases": [],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zac.png",
+    "key": "154",
+    "releaseSeason": 3
+  },
+  {
+    "id": "XinZhao",
+    "name": "赵信",
+    "aliases": [
+      "赵信",
+      "德邦总管",
+      "菊花信"
+    ],
+    "roles": [
+      "JUG"
+    ],
+    "archetype": "engage",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/XinZhao.png",
+    "key": "5",
+    "releaseSeason": 1
+  },
+  {
+    "id": "Zoe",
+    "name": "佐伊",
+    "aliases": [],
+    "roles": [
+      "MID"
+    ],
+    "archetype": "poke",
+    "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Zoe.png",
+    "key": "142",
+    "releaseSeason": 7
+  }
+]
