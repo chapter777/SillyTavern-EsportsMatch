@@ -74,13 +74,16 @@ function esc(str) {
 }
 
 export class EsportsMatchApp {
-  constructor({ seasons, champions, seasonMeta = {}, highlightIndex = {}, esportsDb = { people: {}, clubs: {} }, mountRoot = document.body }) {
+  constructor({ seasons, champions, seasonMeta = {}, highlightIndex = {}, esportsDb = { people: {}, clubs: {} }, loadEsportsDb = null, mountRoot = document.body }) {
     this.seasons = seasons;
     this.champions = champions;
     this.seasonMeta = seasonMeta;
     this.highlightIndex = highlightIndex;
-    this.esportsDb = esportsDb || { people: {}, clubs: {} };
-    this.liveDbIndex = buildLiveDbIndex(this.esportsDb);
+    this.loadEsportsDb = loadEsportsDb;
+    this.liveDbLoaded = !loadEsportsDb;
+    this.liveDbLoadPromise = null;
+    this.esportsDb = this.liveDbLoaded ? (esportsDb || { people: {}, clubs: {} }) : { people: {}, clubs: {} };
+    this.liveDbIndex = this.liveDbLoaded ? buildLiveDbIndex(this.esportsDb) : { aliasToKeys: new Map() };
     this.championsById = Object.fromEntries(champions.map((c) => [c.id, c]));
     this.mountRoot = mountRoot;
 
@@ -89,7 +92,8 @@ export class EsportsMatchApp {
     this.simViewMode = 'MAP'; // MAP | SKIRMISH
     this.isOpen = false;
     this.showManualOverride = false;
-    this.danmakuEnabled = true;
+    // 手机低功耗默认：关闭持续弹幕动画，用户仍可在界面中手动开启
+    this.danmakuEnabled = false;
     this.roleFilter = 'ALL';
     this.searchQuery = '';
     this.swapSelection = null;
@@ -134,11 +138,38 @@ export class EsportsMatchApp {
   }
 
   initLiveDbAutoInjection() {
-    this.refreshLiveDbInjection();
-    subscribeStLiveDbHook(() => this.refreshLiveDbInjection());
+    // 不在扩展启动/切换聊天时扫描数据库；仅在用户真正发起生成时按需加载并注入。
+    subscribeStLiveDbHook(async () => {
+      await this.loadLiveDatabase();
+      this.refreshLiveDbInjection();
+    });
+  }
+
+  async loadLiveDatabase() {
+    if (this.liveDbLoaded) return this.esportsDb;
+    if (this.liveDbLoadPromise) return this.liveDbLoadPromise;
+    if (typeof this.loadEsportsDb !== 'function') {
+      this.liveDbLoaded = true;
+      return this.esportsDb;
+    }
+    this.liveDbLoadPromise = (async () => {
+      try {
+        this.esportsDb = await this.loadEsportsDb() || { people: {}, clubs: {} };
+        this.liveDbIndex = buildLiveDbIndex(this.esportsDb);
+      } catch (err) {
+        console.warn('[EsportsMatch] 活数据库延迟加载失败:', err);
+        this.esportsDb = { people: {}, clubs: {} };
+        this.liveDbIndex = { aliasToKeys: new Map() };
+        this.toast('活数据库加载失败，请检查扩展文件或网络后刷新酒馆。');
+      }
+      this.liveDbLoaded = true;
+      return this.esportsDb;
+    })();
+    return this.liveDbLoadPromise;
   }
 
   refreshLiveDbInjection() {
+    if (!this.liveDbLoaded) return this.lastInjectionInfo;
     const fresh = readProtagonistContext();
     if (fresh.fromLiveCard) {
       this.ctx = fresh;
@@ -324,7 +355,8 @@ export class EsportsMatchApp {
     this.overlayEl = null;
   }
 
-  open() {
+  async open() {
+    await this.loadLiveDatabase();
     this.isOpen = true;
     const fresh = readProtagonistContext();
     if (fresh.fromLiveCard && this.stage === 'SETUP') {
@@ -777,9 +809,8 @@ export class EsportsMatchApp {
       </div>
     `;
 
-    const bpBgHtml = this.stage === 'BP'
-      ? `<video class="em-bp-bg-video" src="${esc(this.emAsset('core_videos/bp_bg.mp4'))}" autoplay loop muted playsinline></video>`
-      : '';
+    // 手机低功耗：移除持续解码的循环背景视频，保留 CSS 静态背景与 BP 动画。
+    const bpBgHtml = '';
     const cinematicHtml = this.activeCinematic
       ? this.activeCinematic.type === 'NEXUS_END'
         ? (() => {
