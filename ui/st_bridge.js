@@ -364,7 +364,6 @@ export function subscribeStLiveDbHook(onRefresh) {
     const evTypes = stCtx?.event_types;
     if (evSrc && evTypes && typeof evSrc.on === 'function') {
       if (evTypes.GENERATION_STARTED) evSrc.on(evTypes.GENERATION_STARTED, onRefresh);
-      if (evTypes.CHAT_CHANGED) evSrc.on(evTypes.CHAT_CHANGED, onRefresh);
       return true;
     }
   } catch (_) {}
