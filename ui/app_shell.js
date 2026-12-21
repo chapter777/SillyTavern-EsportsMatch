@@ -139,9 +139,8 @@ export class EsportsMatchApp {
 
   initLiveDbAutoInjection() {
     // 不在扩展启动/切换聊天时扫描数据库；仅在用户真正发起生成时按需加载并注入。
-    subscribeStLiveDbHook(async () => {
-      await this.loadLiveDatabase();
-      this.refreshLiveDbInjection();
+    subscribeStLiveDbHook(() => {
+      if (this.liveDbLoaded) this.refreshLiveDbInjection();
     });
   }
 
@@ -358,6 +357,7 @@ export class EsportsMatchApp {
   async open() {
     await this.loadLiveDatabase();
     this.isOpen = true;
+    this.refreshLiveDbInjection();
     const fresh = readProtagonistContext();
     if (fresh.fromLiveCard && this.stage === 'SETUP') {
       this.ctx = fresh;
