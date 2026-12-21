@@ -126,12 +126,11 @@ export async function bootEsportsMatch({ autoOpen = false } = {}) {
     return appInstance;
   }
 
-  const [seasons, champions, seasonMeta, highlightIndex, esportsDb] = await Promise.all([
+  const [seasons, champions, seasonMeta, highlightIndex] = await Promise.all([
     loadJson('./data/seasons.json'),
     loadJson('./data/champions.json'),
     loadJson('./data/season_meta.json').catch(() => ({})),
     loadJson('./data/highlight_videos.json').catch(() => ({})),
-    loadJson('./data/esports_db.json').catch(() => ({ people: {}, clubs: {} })),
   ]);
 
   appInstance = new EsportsMatchApp({
@@ -139,7 +138,7 @@ export async function bootEsportsMatch({ autoOpen = false } = {}) {
     champions,
     seasonMeta,
     highlightIndex,
-    esportsDb,
+    loadEsportsDb: () => loadJson('./data/esports_db.json'),
     mountRoot: document.body,
   });
   appInstance.mount();
