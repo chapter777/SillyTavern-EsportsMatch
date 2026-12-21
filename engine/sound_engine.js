@@ -53,7 +53,8 @@ class SoundEngine {
     this.ctx = null;
     this.sfxEnabled = true;
     this.voiceEnabled = true;
-    this.bgmEnabled = true;
+    // 手机低功耗默认：不自动播放循环背景音乐；可在模拟器内手动开启。
+    this.bgmEnabled = false;
     this.sfxVolume = 0.72;
     this.bgmVolume = 0.28;
     this.bgmPlaying = false;
